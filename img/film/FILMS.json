@@ -1,0 +1,240 @@
+{
+  "about": "Alliance scroll films, Run 2 (2026-12-11). Made by make-film-frames.py from Flow Omni 1.2 Flash takes upscaled to 4K. Every set: 80 frames, NNN.webp (q64) + NNN.jpg, first/last.webp, poster.jpg, endblur.webp/jpg. -d 1280x720 full frame; -m 720x1280 phone window cut from the 4K frame along the path; -dh 1920x1080 and -mh 1080x1920 HD twins (WebP only, same frame numbers). <name>-poster.jpg = first frame 2560x1440; <name>-poster-m.jpg = its phone window 1080x1920. Log: media/flow/FLOW.md, Run 2.",
+  "films": {
+    "hero-winter": {
+      "frames": 80,
+      "folders": [
+        "hero-winter-d",
+        "hero-winter-m",
+        "hero-winter-dh",
+        "hero-winter-mh"
+      ],
+      "sizes": {
+        "d": "1280x720",
+        "m": "720x1280",
+        "dh": "1920x1080",
+        "mh": "1080x1920"
+      },
+      "webp_mb": {
+        "d": 8.5,
+        "m": 5.4
+      },
+      "source": "media/flow/films/hero-winter-4k.mp4 (take t3, 192 frames at 24 fps)",
+      "path": [
+        [
+          0,
+          0.44
+        ],
+        [
+          30,
+          0.42
+        ],
+        [
+          55,
+          0.34
+        ],
+        [
+          79,
+          0.28
+        ]
+      ],
+      "stops": [],
+      "notes": "Blue-hour dolly past the van's front corner toward the lit colonial; camera moves the whole way (snap to nearest frame, do not blend). Wrap correct in every checked frame. Phone window keeps the ALLIANCE logo in frame throughout; from about frame 70 the logo is as wide as the window, so its edges and the first phone digit touch the sides. Thin chimney smoke top centre (from the keyframe)."
+    },
+    "hero-summer": {
+      "frames": 80,
+      "folders": [
+        "hero-summer-d",
+        "hero-summer-m",
+        "hero-summer-dh",
+        "hero-summer-mh"
+      ],
+      "sizes": {
+        "d": "1280x720",
+        "m": "720x1280",
+        "dh": "1920x1080",
+        "mh": "1080x1920"
+      },
+      "webp_mb": {
+        "d": 16.4,
+        "m": 12.0
+      },
+      "source": "media/flow/films/hero-summer-4k.mp4 (take t3)",
+      "path": [
+        [
+          0,
+          0.93
+        ],
+        [
+          30,
+          0.93
+        ],
+        [
+          55,
+          0.92
+        ],
+        [
+          79,
+          0.91
+        ]
+      ],
+      "stops": [],
+      "notes": "July push-in on the van, same front three-quarter angle. A near maple branch dips into the top-left corner around frames 20-40 (desktop only; outside the phone window). Heaviest set (leaf detail): 16 MB desktop WebP. Phone window holds the logo, phone number and website; the logo just fits the window around frames 15-25."
+    },
+    "heat-room": {
+      "frames": 80,
+      "folders": [
+        "heat-room-d",
+        "heat-room-m",
+        "heat-room-dh",
+        "heat-room-mh"
+      ],
+      "sizes": {
+        "d": "1280x720",
+        "m": "720x1280",
+        "dh": "1920x1080",
+        "mh": "1080x1920"
+      },
+      "webp_mb": {
+        "d": 3.4,
+        "m": 4.7
+      },
+      "source": "media/flow/films/heat-room-4k.mp4 (take t1)",
+      "path": [
+        [
+          0,
+          0.76
+        ],
+        [
+          79,
+          0.76
+        ]
+      ],
+      "stops": [],
+      "loop": "Start and end keyframe are the same image (first-last difference under 1/255), so it can loop.",
+      "notes": "Right-hand sheer billows strongly over the window: it starts lifting around frame 12, is largest over frames 20-40 and settles through frame 70; it stays on its rod. Locked framing with a slow push. Phone window: twelve-pane window, moving curtain and radiator."
+    },
+    "cool-room": {
+      "frames": 80,
+      "folders": [
+        "cool-room-d",
+        "cool-room-m",
+        "cool-room-dh",
+        "cool-room-mh"
+      ],
+      "sizes": {
+        "d": "1280x720",
+        "m": "720x1280",
+        "dh": "1920x1080",
+        "mh": "1080x1920"
+      },
+      "webp_mb": {
+        "d": 3.6,
+        "m": 3.5
+      },
+      "source": "media/flow/films/cool-room-4k.mp4 (take t4)",
+      "path": [
+        [
+          0,
+          0.62
+        ],
+        [
+          79,
+          0.62
+        ]
+      ],
+      "stops": [
+        {
+          "frame": 16,
+          "what": "vane fully open (opens over frames 4-16)"
+        }
+      ],
+      "notes": "Wall unit's vane swings open (frames 4-16), then the sheer beside the window drifts, largest around frames 52-58, and settles. No vapour. Phone window: unit, sheer, window seat, hydrangeas."
+    },
+    "pool": {
+      "frames": 80,
+      "folders": [
+        "pool-d",
+        "pool-m",
+        "pool-dh",
+        "pool-mh"
+      ],
+      "sizes": {
+        "d": "1280x720",
+        "m": "720x1280",
+        "dh": "1920x1080",
+        "mh": "1080x1920"
+      },
+      "webp_mb": {
+        "d": 6.9,
+        "m": 6.6
+      },
+      "source": "media/flow/films/pool-4k-trim.mp4 = frames 0-112 of pool-4k.mp4 (take t3)",
+      "path": [
+        [
+          0,
+          0.66
+        ],
+        [
+          79,
+          0.66
+        ]
+      ],
+      "stops": [],
+      "notes": "TRIMMED: the set uses only the first 113 of 192 frames. Every take morphs the pool's near deck over the water later (t3: frames 118-127), so the set ends at frame 112 with the glass clear from the bottom up and a light haze left in the upper panes; the fully clear end is not used. The camera moves forward; snap, do not blend. Phone window: the window wall and deck."
+    },
+    "gauge": {
+      "frames": 80,
+      "folders": [
+        "gauge-d",
+        "gauge-m",
+        "gauge-dh",
+        "gauge-mh"
+      ],
+      "sizes": {
+        "d": "1280x720",
+        "m": "720x1280",
+        "dh": "1920x1080",
+        "mh": "1080x1920"
+      },
+      "webp_mb": {
+        "d": 9.4,
+        "m": 9.3
+      },
+      "source": "media/flow/films/gauge-in-4k.mp4 (take t2) then gauge-sweep-4k.mp4 (take t3), joined with a 0.17 s crossfade (380 frames)",
+      "path": [
+        [
+          0,
+          0.78
+        ],
+        [
+          10,
+          0.74
+        ],
+        [
+          22,
+          0.58
+        ],
+        [
+          34,
+          0.49
+        ],
+        [
+          79,
+          0.48
+        ]
+      ],
+      "stops": [
+        {
+          "frame": 40,
+          "what": "push-in ends; dial fills the frame, needle at far left"
+        },
+        {
+          "frame": 60,
+          "what": "needle settled straight up (sweep frames 44-59, tiny overshoot near 58)"
+        }
+      ],
+      "notes": "Frames 0-4 nearly still, push-in 5-40. The needle's slim tip goes clockwise from the stop pin at lower left to 12 o'clock and passes over the word ALLIANCE (between I and A at rest). Frames 41-79 are a locked camera, so blending neighbours is fine there. At rest from frame 40 the dial is wider than the phone window; the window is centred on it."
+    }
+  }
+}

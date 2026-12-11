@@ -1,0 +1,1262 @@
+<!doctype html>
+<html lang="en" data-season="heat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>What our technicians look at · Alliance Heating &amp; Air Conditioning (demo 5)</title>
+<meta name="description" content="Heating and cooling repairs, maintenance and new systems across Fairfield and New Haven counties and nearby New York, from a Bridgeport team.">
+<script>document.documentElement.classList.add('js');(function(){var q=location.search.match(/[?&]season=(heat|cool)\b/),m=new Date().getMonth();document.documentElement.dataset.season=q?q[1]:(m>=9||m<=3?'heat':'cool');})()</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Reference substitutes (as in the library rebuild): Heathergreen -> League Gothic at wdth 75, Reckless Neue -> Newsreader; Roboto Mono is the reference's own face. -->
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic:wdth@75..100&family=Newsreader:opsz,wght@6..72,400&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EBE6E0; --paper2:#DFD8CF; --ink:#1D2F6B; --red:#D3001F; --gold:#B48E46; --gold-l:#D4C19D;
+  --display:'League Gothic','Heathergreen',Impact,sans-serif;
+  --serif:'Newsreader','Reckless Neue',Georgia,serif;
+  --mono:'Roboto Mono',ui-monospace,monospace;
+  --ease-io:cubic-bezier(.645,.045,.355,1); --ease-out:cubic-bezier(.25,1,.5,1); --ease-in:cubic-bezier(.55,.055,.675,.19);
+  --p3out:cubic-bezier(.215,.61,.355,1); --p4out:cubic-bezier(.165,.84,.44,1); --p4io:cubic-bezier(.77,0,.175,1);
+  --hdr:72px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{font-family:var(--serif);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.disp{font-family:var(--display);font-stretch:75%;font-weight:400;text-transform:uppercase;line-height:.9}
+.mono{font-family:var(--mono);font-size:12px;line-height:15px;text-transform:uppercase;letter-spacing:.01em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:767px){:root{--hdr:60px}}
+@media (pointer:coarse){.notouch{display:none!important}}
+@media (hover:hover) and (pointer:fine){.touch{display:none!important}}
+
+/* ---------- Header: frosted bar, wordmark left, reference nav pills right ---------- */
+.hdr{position:fixed;top:0;left:0;right:0;height:var(--hdr);z-index:600;display:flex;align-items:center;justify-content:space-between;padding:0 27px;
+  background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(10px) saturate(1.15);backdrop-filter:blur(10px) saturate(1.15);border-bottom:1px solid rgba(29,47,107,.16)}
+.hdr .brand img{height:30px;width:auto}
+.hdr nav{display:flex;gap:10px}
+.pill{height:45px;border-radius:30px;display:flex;align-items:center;font-family:var(--mono);font-size:14px;line-height:18px;text-transform:uppercase;text-decoration:none;white-space:nowrap;position:relative;overflow:hidden;padding:0 20px}
+.pill .lbl{position:relative}
+.pill .lbl:after{content:"";position:absolute;left:50%;bottom:-13px;width:14px;height:6px;background:#fff;border-radius:12px 12px 0 0;transform:translate(-50%,120%);transition:transform .4s var(--ease-io)}
+.pill:hover .lbl:after,.pill:focus-visible .lbl:after{transform:translate(-50%,-2px)}
+.pill.call{background:rgba(211,0,31,.9);color:#fff}
+.pill.book{background:rgba(29,47,107,.88);color:var(--paper)}
+.pill .m{display:none}
+@media (max-width:767px){.hdr{padding:0 14px}.hdr .brand img{height:19px}.hdr nav{gap:7px}.pill{height:38px;font-size:12px;padding:0 14px}.pill .d{display:none}.pill .m{display:inline}}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* ---------- 1. Hero = the reference loader, scroll-driven (sticky stage, 2D transforms) ---------- */
+.z-hero{position:relative;height:250vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--paper)}
+.bgw{position:absolute;inset:0;animation:bgIn 1s linear both}
+.bgw .sc{position:absolute;inset:0;animation:bgScale 1.8s var(--ease-io) both}
+.bgw img{width:100%;height:100%;object-fit:cover;object-position:60% 34%;transform-origin:50% 50%}
+.bgw .feather{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(to top,rgba(14,18,34,.5),rgba(14,18,34,0))}
+@keyframes bgIn{from{opacity:0}to{opacity:1}}
+@keyframes bgScale{from{transform:scale(1.1)}to{transform:scale(1)}}
+.introduction{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:var(--hdr) 0 16vh;pointer-events:none}
+.title{display:flex;align-items:center;gap:44px;font-family:var(--display);font-stretch:75%;font-weight:400;text-transform:uppercase;color:var(--ink);font-size:min(10vw,150px,17vh);line-height:.88;position:relative}
+.title .tl{text-align:right;opacity:0}
+.title .tr{text-align:left;opacity:0}
+.title .tl>span,.title .tr>span{display:block}
+.picture-w{width:min(40vw,107vh);aspect-ratio:1080/300;flex-shrink:0;position:relative;top:4%}
+.desc{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);width:min(640px,calc(100% - 760px));min-width:420px;text-align:center;font-size:21px;line-height:26px;letter-spacing:-.009em;opacity:0}
+.corner{position:absolute;bottom:35px;color:var(--paper);transition:color .4s linear}
+.corner.l{left:35px}.corner.r{right:35px}
+.corner.onpaper{color:var(--ink)}
+.corner .stars{color:var(--gold);letter-spacing:1px}
+.cue{position:absolute;left:50%;bottom:35px;transform:translateX(-50%);color:var(--paper);font-family:var(--mono);font-size:14px;line-height:18px;text-transform:uppercase}
+.button-with-circle{position:absolute;left:50%;bottom:27vh;transform:translateX(-50%);z-index:2;height:37px;padding:0 62px 0 27px;border-radius:30px;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:16px;line-height:37px;text-decoration:none;white-space:nowrap;overflow:hidden;opacity:0;pointer-events:none;display:inline-block}
+.button-with-circle span{display:inline-block;transition:transform .5s var(--ease-io)}
+.button-circle-w{position:absolute;right:6px;top:6px;transition:transform .5s var(--ease-io)}
+.button-circle{width:25px;height:25px;border-radius:50%;background:var(--paper);position:relative}
+.button-circle:before{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%);transition:transform .4s var(--ease-in)}
+@media (hover:hover) and (pointer:fine){
+  .button-with-circle:hover .button-circle-w{transform:translateX(calc(var(--width) * -1 + 37px))}
+  .button-with-circle:hover span{transform:translateX(27px)}
+  .button-with-circle:hover .button-circle:before{transform:translate(-50%,-50%) scale(1.5)}
+}
+@media (max-width:767px){
+  .introduction{align-items:center;padding:var(--hdr) 24px 250px}
+  .title{flex-direction:column;align-items:stretch;gap:0;width:100%;font-size:min(24vw,13.5svh);line-height:.9}
+  .title .tl,.title .tr{display:flex;justify-content:space-between;text-align:left}
+  .title .tl>span,.title .tr>span{display:inline}
+  .picture-w{width:100%;aspect-ratio:330/175;margin:6px 0 10px;top:0}
+  .bgw img{object-position:85% 30%}
+  .desc{left:24px;right:24px;width:auto;min-width:0;transform:none;bottom:116px;font-size:16px;line-height:21px}
+  .button-with-circle{bottom:62px;font-size:15px}
+  .corner{left:24px!important;right:auto!important;font-size:11px}
+  .corner.l{bottom:36px}.corner.r{bottom:18px}
+  .cue{bottom:68px;font-size:12px}
+}
+
+/* ---------- 2. Services = pins on one real photo + gold story card ---------- */
+.pins-sec{padding:150px 30px 120px;position:relative}
+.ps-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:34px}
+.ps-head h2{font-size:125px;line-height:.86}
+.ps-head .tutline{display:flex;align-items:center;gap:20px;font-size:20px;line-height:24px;letter-spacing:-.009em;padding-bottom:10px}
+.ps-head .tutline i{display:block;width:44px;height:44px;border-radius:50%;background:var(--gold);position:relative;flex-shrink:0}
+.ps-head .tutline i:after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
+.pinframe{position:relative;border-radius:18px;overflow:hidden;height:min(56.25vw,calc(100vh - 250px));min-height:420px;background:var(--paper2)}
+.pinframe>img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;transition:transform 1.2s var(--ease-io)}
+.pinframe.zoom>img{transform:scale(1.12)}
+.pinframe .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 95% at 50% 45%,transparent 60%,rgba(0,0,0,.28) 100%)}
+.pins-w{position:absolute;inset:0;transition:opacity .4s linear}
+.pins-w.hidden{opacity:0}.pins-w.hidden .pin{pointer-events:none}
+.pin{position:absolute;left:var(--x);top:var(--y);margin:-18px 0 0 -18px;height:36px;max-width:36px;border:0;background:none;padding:0;cursor:pointer;white-space:nowrap;transition:max-width .8s var(--ease-io);--width:300px;text-align:left;font:inherit;color:inherit}
+.pin:after{content:"";position:absolute;inset:-12px}
+.pin>div{display:flex;align-items:center;gap:16px;background:var(--gold);border-radius:30px;transform:scale(.6);transform-origin:18px 18px;transition:transform .8s var(--ease-io);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.pin svg{flex-shrink:0;width:36px;height:36px;fill:none}
+.pin span{font-family:var(--mono);font-size:14px;line-height:18px;text-transform:uppercase;color:#fff;padding-right:24px;opacity:0;transition:opacity .4s linear}
+.pin svg circle:last-child{opacity:0;transition:opacity .4s linear}
+.pin.rv{left:auto;right:calc(100% - var(--x));margin:-18px -18px 0 0}
+.pin.rv>div{flex-direction:row-reverse;transform-origin:calc(100% - 18px) 18px}
+.pin.rv span{padding:0 0 0 24px}
+.pin:hover,.pin:focus-visible,.pinframe.expand .pin{max-width:var(--width);z-index:2}
+.pin:hover>div,.pin:focus-visible>div,.pinframe.expand .pin>div{transform:scale(1)}
+.pin:hover span,.pin:focus-visible span,.pinframe.expand .pin span{opacity:1;transition:opacity .4s linear .45s}
+.pin:hover svg circle:last-child,.pin:focus-visible svg circle:last-child,.pinframe.expand .pin svg circle:last-child{opacity:1}
+.pinframe.expand .pin{transition-delay:calc(var(--i) * .12s)}
+.pinframe.expand .pin>div{transition-delay:calc(var(--i) * .12s)}
+.pin:focus-visible{outline:none}.pin:focus-visible>div{outline:2px solid #fff;outline-offset:3px}
+@media (max-width:767px){
+  .pins-sec{padding:104px 15px 90px}
+  .ps-head{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:22px;padding:0 9px}
+  .ps-head h2{font-size:84px}
+  .ps-head .tutline{font-size:16px;line-height:20px;gap:14px;padding:0}
+  .ps-head .tutline i{width:32px;height:32px}
+  .pinframe{height:auto;min-height:0;aspect-ratio:1/1}
+  .pinframe>img{object-position:50% 50%}
+  .pin{left:var(--mx);top:var(--my);height:32px;max-width:32px;margin:-16px 0 0 -16px}
+  .pin.rv{left:var(--mx);right:auto;margin:-16px 0 0 -16px}
+  .pin.mrv{left:auto;right:calc(100% - var(--mx));margin:-16px -16px 0 0}
+  .pin.rv:not(.mrv)>div{flex-direction:row;transform-origin:16px 16px}.pin.rv:not(.mrv) span{padding:0 22px 0 0}
+  .pin.mrv>div{flex-direction:row-reverse;transform-origin:calc(100% - 16px) 16px}.pin.mrv span{padding:0 0 0 20px}
+  .pin svg{width:32px;height:32px}
+  .pin span{font-size:12px}
+  .pin>div{gap:10px}
+}
+
+/* gold story card (reference popin-detail) */
+.popin-detail{position:fixed;top:calc(var(--hdr) + 15px);right:15px;bottom:-15px;width:504px;background:var(--gold);color:var(--paper);border-radius:18px 18px 0 0;z-index:520;overflow:hidden;visibility:hidden;transform:translate(120%,20%) rotate(10deg)}
+.popin-detail.enter{visibility:visible;transition:transform 1.5s var(--ease-out);transform:none}
+.popin-detail.leave{visibility:visible;transition:transform .5s var(--ease-in),visibility 0s .5s;transform:translate(120%,20%) rotate(10deg)}
+.popin-detail header{height:90px;display:flex;align-items:center;padding:0 16px;gap:14px;position:relative}
+.popin-detail header .sp{flex:1}
+.cbtn{width:45px;height:45px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;border:0;flex-shrink:0}
+.cbtn svg{width:16px;height:16px}
+.hline{position:absolute;left:0;right:0;height:1px;background:currentColor;transform-origin:left;opacity:.9}
+.popin-detail header .hline{bottom:0}
+.popin-detail .scroller{position:absolute;inset:90px 0 0 0;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;padding-bottom:40px}
+.popin-detail .scroller::-webkit-scrollbar{display:none}
+.popin-detail h2{font-size:104px;line-height:.86;text-align:center;padding:34px 22px 0}
+.popin-detail .route{text-align:center;font-size:14px;margin:26px 0 24px}
+.popin-detail .pic{margin:0 30px;aspect-ratio:444/270;border-radius:18px;overflow:hidden}
+.popin-detail .pic img{width:100%;height:100%;object-fit:cover}
+.popin-detail blockquote{font-size:30px;line-height:34px;letter-spacing:-.009em;padding:30px 30px 34px}
+.popin-detail .meta{position:relative;display:flex;height:46px;font-family:var(--mono);font-size:14px;text-transform:uppercase}
+.popin-detail .meta div{flex:1;display:flex;align-items:center;justify-content:center}
+.popin-detail .meta .vline{position:absolute;left:50%;top:0;bottom:0;width:1px;background:currentColor;transform-origin:top}
+.popin-detail .meta .hline.t{top:0}.popin-detail .meta .hline.b{bottom:0}
+.popin-detail .go{display:table;margin:30px auto 0;position:relative;left:auto;bottom:auto;transform:none;opacity:1;pointer-events:all;background:#000;color:var(--paper)}
+.popin-detail .go .button-circle:before{background:#000}
+.popin-detail [data-oy]{opacity:0;transform:translateY(120px)}
+.popin-detail.mounted [data-oy]{opacity:1;transform:none;transition:opacity 1s linear var(--dl,0s),transform 1.3s var(--ease-out) var(--dl,0s)}
+.popin-detail [data-hl]{transform:scaleX(0)}.popin-detail.mounted [data-hl]{transform:scaleX(1);transition:transform 1.5s var(--ease-out) .2s}
+.popin-detail [data-vl]{transform:scaleY(0)}.popin-detail.mounted [data-vl]{transform:scaleY(1);transition:transform 1.5s var(--ease-out) .2s}
+@media (max-width:767px){
+  .popin-detail{left:10px;right:10px;width:auto;top:calc(var(--hdr) + 10px);transform:translate(8%,110%) rotate(10deg)}
+  .popin-detail.leave{transform:translate(8%,110%) rotate(10deg)}
+  .popin-detail header{height:70px}.popin-detail .scroller{top:70px}
+  .cbtn{width:40px;height:40px}
+  .popin-detail h2{font-size:68px;padding-top:24px}
+  .popin-detail .route{font-size:12px;margin:18px 0}
+  .popin-detail .pic{margin:0 18px}
+  .popin-detail blockquote{font-size:22px;line-height:26px;padding:22px 18px 24px}
+  .popin-detail .meta{font-size:12px}
+}
+
+/* ---------- 3. Route chapters: colour curtain + vertical magazine ---------- */
+.route{position:relative}
+.curtain{position:relative;height:170vh;background:linear-gradient(to bottom,var(--paper) 0,var(--bgL) 30vh,var(--bgL) calc(100% - 30vh),var(--paper) 100%)}
+.cstage{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cword{color:var(--bg);font-size:min(700px,40vw,calc(88vw / var(--n) / .235));line-height:83%;display:flex;overflow:hidden;padding:.04em 0 .02em;position:relative;top:-3%}
+.cword .l{display:inline-block;transform:translateY(105%);transition:transform 1s var(--p3out) calc(var(--i) * 55ms)}
+.cword.in .l{transform:none}
+.cword.out .l{transform:translateY(-105%);transition:transform 1s var(--p4io) calc(var(--i) * 50ms)}
+@media (max-width:767px){.cword{font-size:min(230px,calc(84vw / var(--n) / .235))}}
+
+.rhero{padding:110px 27px 90px;padding-right:12%}
+.rtag{margin-bottom:28px;color:var(--bg)}
+.rbig{display:inline;font-size:min(330px,31vh);line-height:min(280px,26.5vh);color:var(--ink)}
+.rbig .word{display:inline-block;overflow:hidden;padding-bottom:.05em;vertical-align:bottom}
+.rbig .char{display:inline-block;transform:translateY(100%);transition:transform 1.2s var(--p4out) var(--cd,0s)}
+.rbig.in .char{transform:none}
+.rbig img{display:inline-block;width:min(476px,44vh);aspect-ratio:476/270;object-fit:cover;border-radius:18px;margin:0 .08em;vertical-align:baseline;position:relative;top:3px}
+.rsmall{display:inline-block;vertical-align:top;max-width:min(560px,66vh);font-size:min(50px,5vh);line-height:1.08;letter-spacing:-.009em;margin-left:14px;margin-top:.4em}
+@media (max-width:767px){
+  .rhero{padding:80px 24px 60px}
+  .rbig{display:block;font-size:103px;line-height:90px}
+  .rbig img{width:140px;border-radius:10px;top:0;margin:0 .06em 0 0}
+  .rsmall{display:block;font-size:22px;line-height:26px;margin:22px 0 0;max-width:none}
+}
+.journal{display:flex;padding:40px 30px 90px;position:relative}
+.journal .col{flex:1;padding:0 44px;position:relative;min-width:0}
+.journal .col:first-child{padding-left:0}
+.journal .col:last-child{padding-right:0}
+.journal .vline{position:absolute;right:0;top:-16px;bottom:-16px;width:1px;background:var(--ink);opacity:.35;transform-origin:top;transform:scaleY(0);transition:transform 1.1s var(--p3out)}
+.journal .vline.in{transform:none}
+.journal h4{font-size:96px;line-height:.88;margin:16px 0 26px}
+.journal .sub{font-size:34px;line-height:38px;letter-spacing:-.009em;max-width:460px}
+.journal figure{flex:0 0 min(420px,30vw)}
+.journal figure img{width:100%;aspect-ratio:420/500;object-fit:cover;border-radius:4px}
+.journal figcaption{margin-top:12px}
+@media (max-width:767px){
+  .journal{flex-direction:column;padding:10px 24px 60px}
+  .journal .col{padding:28px 0 32px}
+  .journal .vline{left:0;right:0;top:auto;bottom:0;width:auto;height:1px;transform:scaleX(0);transform-origin:left}
+  .journal h4{font-size:72px;margin:12px 0 14px}
+  .journal .sub{font-size:24px;line-height:28px}
+  .journal figure{flex:none;padding-top:30px}
+  .journal figure img{aspect-ratio:1/1}
+}
+/* heating: image grid */
+.gridb{padding:20px 30px 120px}
+.gridb .tags{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;gap:10px}
+.gridb .tags i{width:7px;height:7px;border-radius:50%;background:var(--bg);display:block}
+.gridb .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gridb .tiles img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.gridb .tiles figcaption{margin-top:10px}
+@media (max-width:767px){.gridb{padding:10px 24px 90px}.gridb .tiles{gap:8px}.gridb .tiles figcaption{font-size:10px;line-height:13px}.gridb .tags{font-size:10px}}
+/* cooling: numbers block */
+.numbers{background:var(--bgL);padding:110px 30px 120px;display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:0}
+.numbers .num{position:relative;padding:0 40px}
+.numbers .num:first-child{padding-left:0}
+.numbers .num .hl{position:absolute;left:0;top:-22px;width:120px;height:1px;background:var(--bg)}
+.numbers .n{display:block;font-size:220px;line-height:.82;color:var(--bg)}
+.numbers .num .mono{display:block;margin-top:14px;max-width:220px}
+.numbers blockquote{font-size:28px;line-height:33px;letter-spacing:-.009em;padding-left:40px;border-left:1px solid rgba(29,47,107,.35)}
+.numbers cite{display:block;font-style:normal;margin-top:22px}
+@media (max-width:767px){
+  .numbers{grid-template-columns:1fr 1fr;padding:80px 24px 90px;row-gap:50px}
+  .numbers .num{padding:0 12px 0 0}
+  .numbers .n{font-size:150px}
+  .numbers blockquote{grid-column:1/-1;padding:0;border:0;font-size:22px;line-height:27px}
+}
+/* specialty: section-hole window with scrubbed drift */
+.hole{position:relative;height:84vh;border:solid var(--paper);border-width:100px 150px 125px;overflow:hidden;background:#222}
+.hole img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover}
+.hole-cap{text-align:center;margin:-96px 0 0;padding-bottom:120px;position:relative}
+@media (max-width:767px){.hole{height:50vh;border-width:30px}.hole-cap{margin-top:-16px;padding:0 24px 90px}}
+
+/* ---------- 4. Reviews (card/quote language, stacked) ---------- */
+.sec{padding:150px 30px}
+@media (max-width:767px){.sec{padding:104px 24px}}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:56px}
+.sec-head h2{font-size:125px;line-height:.86}
+@media (max-width:767px){.sec-head{flex-direction:column;align-items:flex-start;margin-bottom:34px;gap:12px}.sec-head h2{font-size:84px}}
+.rv-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px 60px}
+.rv blockquote{font-size:30px;line-height:35px;letter-spacing:-.009em;padding-bottom:30px}
+.rv .meta{position:relative;display:flex;height:46px;font-family:var(--mono);font-size:12px;text-transform:uppercase}
+.rv .meta span{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8px}
+.rv .meta .hline{background:var(--ink);opacity:.5}.rv .meta .hline.t{top:0}.rv .meta .hline.b{bottom:0}
+.rv .meta .vline{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--ink);opacity:.5}
+.rv .meta .stars{color:var(--gold);margin-right:6px;letter-spacing:1px}
+@media (max-width:767px){.rv-grid{grid-template-columns:1fr;gap:54px}.rv blockquote{font-size:22px;line-height:27px;padding-bottom:22px}.rv .meta{font-size:10.5px}}
+
+/* ---------- 5. What it costs + proof (gold, reference last-section feel) ---------- */
+.cost{background:linear-gradient(to bottom,var(--gold-l) 55%,#CDB68A 110%);padding:150px 30px 130px}
+.cost .top{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.cost h2{font-size:125px;line-height:.86;margin-bottom:30px}
+.cost .line{font-size:25px;line-height:30px;letter-spacing:-.009em;max-width:560px}
+.cost .lic{margin-top:26px}
+.cost blockquote{font-size:44px;line-height:48px;letter-spacing:-.012em}
+.cost cite{display:block;font-style:normal;margin-top:24px}
+.figs{display:grid;grid-template-columns:1fr 1fr;margin-top:110px;position:relative}
+.figs .hline{top:0;background:var(--ink);opacity:.45}
+.figs>div{padding:34px 40px 0 0;position:relative}
+.figs>div+div{padding-left:40px;border-left:1px solid rgba(29,47,107,.45)}
+.figs .n{display:block;font-size:180px;line-height:.82}
+.figs .mono{display:block;margin-top:14px}
+@media (max-width:767px){
+  .cost{padding:104px 24px 90px}
+  .cost .top{grid-template-columns:1fr;gap:50px}
+  .cost h2{font-size:84px;margin-bottom:20px}
+  .cost .line{font-size:20px;line-height:25px}
+  .cost blockquote{font-size:28px;line-height:32px}
+  .figs{margin-top:60px}.figs>div{padding:26px 10px 0 0}.figs>div+div{padding-left:18px}
+  .figs .n{font-size:118px}
+  .figs .mono{font-size:10.5px;line-height:14px}
+}
+
+/* ---------- 6. How it works (reference tutorial squares + rules) ---------- */
+.how .center{display:flex;justify-content:space-between;align-items:stretch}
+.how .lr{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px;padding:20px 30px}
+.how .sep{width:1px;background:rgba(29,47,107,.18)}
+.how svg{width:120px;height:auto;overflow:visible}
+.how h3{font-size:30px;line-height:34px;font-weight:400;letter-spacing:-.009em}
+.how p{font-size:19px;line-height:24px;letter-spacing:-.009em;max-width:330px;margin:10px auto 0;opacity:.85}
+@media (max-width:767px){.how .center{flex-direction:column}.how .sep{width:100%;height:1px;margin:10px 0}.how .lr{flex-direction:row;text-align:left;align-items:flex-start;gap:18px;padding:22px 0}.how svg{width:64px;flex-shrink:0}.how h3{font-size:23px;line-height:27px}.how p{font-size:16px;line-height:21px;margin:6px 0 0}}
+
+/* ---------- 7. Service area + empty framed map slot ---------- */
+.area .rows{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-bottom:60px}
+.area .line{font-size:25px;line-height:30px;letter-spacing:-.009em}
+.area .towns{font-family:var(--mono);font-size:13px;line-height:24px;text-transform:uppercase}
+.maphole{border:solid var(--paper);border-width:0;background:var(--paper2);border-radius:18px;height:62vh;min-height:380px;display:flex;align-items:center;justify-content:center;position:relative;outline:1px solid rgba(29,47,107,.25);outline-offset:-1px}
+.maphole:before{content:"";position:absolute;inset:26px;border:1px dashed rgba(29,47,107,.35);border-radius:10px}
+@media (max-width:767px){.area .rows{grid-template-columns:1fr;gap:26px;margin-bottom:36px}.area .line{font-size:20px;line-height:25px}.area .towns{font-size:12px;line-height:21px}.maphole{height:52vh;min-height:300px}.maphole:before{inset:14px}}
+
+/* ---------- 8. FAQ ---------- */
+.faq-list{border-top:1px solid rgba(29,47,107,.4)}
+.faq-list details{border-bottom:1px solid rgba(29,47,107,.4)}
+.faq-list summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:90px 1fr 40px;align-items:center;padding:26px 0;font-size:30px;line-height:34px;letter-spacing:-.009em}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary .x{width:30px;height:30px;border-radius:50%;background:var(--ink);position:relative;justify-self:end}
+.faq-list summary .x:before,.faq-list summary .x:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.6px;background:var(--paper);transform:translate(-50%,-50%);transition:transform .4s var(--ease-io)}
+.faq-list summary .x:after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq-list details[open] summary .x:after{transform:translate(-50%,-50%) rotate(0)}
+.faq-list .a{padding:0 40px 30px 90px;font-size:20px;line-height:26px;max-width:900px}
+@media (max-width:767px){.faq-list summary{grid-template-columns:44px 1fr 34px;font-size:21px;line-height:25px;padding:20px 0}.faq-list .a{padding:0 0 22px 44px;font-size:17px;line-height:23px}}
+
+/* ---------- Footer: paper + mono corners ---------- */
+.foot{padding:120px 30px 30px;text-align:center;position:relative;border-top:1px solid rgba(29,47,107,.2)}
+.foot .big{font-size:min(300px,19vw);line-height:.85}
+.foot .logo{height:64px;width:auto;margin:60px auto 30px}
+.foot .mbr{display:none}
+.foot .info{font-family:var(--mono);font-size:12px;line-height:20px;text-transform:uppercase}
+.foot nav{display:flex;justify-content:center;gap:28px;margin:30px 0 80px;font-family:var(--mono);font-size:13px;text-transform:uppercase}
+.foot nav a{text-decoration:none;border-bottom:1px solid currentColor}
+.foot .corners{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;line-height:13px;text-transform:uppercase;color:rgba(29,47,107,.8);text-align:left}
+@media (max-width:767px){.foot{padding:90px 20px 20px}.foot .big{font-size:27vw}.foot .mbr{display:block}.foot .logo{height:auto;width:100%;max-width:330px;margin:40px auto 24px}.foot .info{font-size:11px;line-height:18px}.foot nav{flex-wrap:wrap;gap:14px 22px;margin:26px 0 54px;font-size:12px}.foot .corners{flex-direction:column;gap:6px}}
+
+/* ---------- Reveal helper (reference: rise + fade, play once) ---------- */
+html.js [data-rv]{opacity:0;transform:translateY(60px);transition:opacity .9s linear var(--d,0s),transform 1.4s var(--p3out) var(--d,0s)}
+html.js [data-rv].in{opacity:1;transform:none}
+/* ================= Round 2: HVAC moments (ink drawings on paper) ================= */
+.mo{position:relative;overflow-x:clip}
+.mstage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip}
+.mo .mcopy .mono{color:var(--ink)}
+.mo h2.disp{font-size:min(112px,11.5vh);line-height:.86;margin:16px 0 22px}
+.mo .lede{font-size:min(25px,3vh);line-height:1.22;letter-spacing:-.009em;max-width:430px}
+.mo .fact{margin-top:22px;max-width:480px}
+.mo .status{margin-top:26px;display:flex;align-items:center;gap:12px}
+.mo .status i{display:block;width:7px;height:7px;border-radius:50%;background:var(--gold);flex-shrink:0}
+@media (max-width:767px){
+  .mo h2.disp{font-size:min(60px,7.4svh);margin:10px 0 12px}
+  .mo .lede{font-size:16px;line-height:21px;max-width:none}
+  .mo .fact{margin-top:10px;font-size:11px;line-height:14px}
+  .mo .status{margin-top:10px;font-size:11px}
+}
+
+/* --- E. Photos settle from a slight 3D tilt to flat as they enter (outside sticky stages) --- */
+.tilt{perspective:1200px}
+.tilt img{transform-origin:50% 100%;backface-visibility:hidden}
+@keyframes tiltIn{from{transform:rotateX(8deg) rotateY(var(--ry,0deg)) scale(.95)}to{transform:none}}
+@supports (animation-timeline:view()){
+  html.js .tilt img{animation:tiltIn linear both;animation-timeline:view();animation-range:entry 0% cover 48%}
+}
+
+/* --- G. First-screen counters --- */
+.corner .cnt{font-variant-numeric:tabular-nums}
+
+/* ================= Round 3: "The House" — photographs you scroll into, a home you explore ================= */
+/* shared: full-bleed photo stages, frosted glass panes (a pre-blurred copy of the photo, aligned by JS; no live blur) */
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.glass{position:relative;overflow:hidden;border-radius:16px;background-color:#27376A;background-repeat:no-repeat;color:var(--paper);border:1px solid rgba(255,255,255,.26)}
+.glass:before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(22,34,80,.58),rgba(18,28,66,.74))}
+.glass>*{position:relative}
+.glass .mono{color:inherit}
+.glass.lt{background-color:#E4DED5;color:var(--ink);border-color:rgba(255,255,255,.6)}
+.glass.lt:before{background:linear-gradient(160deg,rgba(240,236,230,.7),rgba(var(--prgb),.82))}
+.mo .glass h2.disp,.mo .glass h3.disp{font-size:min(84px,9.4vh);line-height:.88;margin:12px 0 16px}
+.mo .glass .lede{font-size:min(22px,2.7vh);max-width:400px}
+.pane{position:absolute;left:30px;bottom:30px;width:min(470px,36vw);padding:26px 28px 26px}
+@media (max-width:767px){
+  .pane{left:12px;right:12px;bottom:12px;width:auto;padding:18px 18px 18px}
+  .mo .glass h2.disp,.mo .glass h3.disp{font-size:min(52px,6.6svh);margin:8px 0 10px}
+  .mo .glass .lede{font-size:16px;line-height:21px;max-width:none}
+}
+
+/* frosted photograph behind a whole section (reviews, cost, closing) */
+.onphoto{position:relative;overflow:clip;isolation:isolate}
+.fbk{position:absolute;inset:0;z-index:-1;overflow:hidden;background:var(--bk,#27376A)}
+.fbk img{position:absolute;left:0;top:-7%;width:100%;height:114%;object-fit:cover}
+.fbk:after{content:"";position:absolute;inset:0;background:var(--tint)}
+@keyframes drift{from{transform:translate(0,-5%)}to{transform:translate(0,5%)}}
+@supports (animation-timeline:view()){html.js .fbk img{animation:drift linear both;animation-timeline:view()}}
+#reviews.onphoto{color:var(--paper);--bk:#22315F;--tint:linear-gradient(to bottom,rgba(24,36,84,.8),rgba(20,30,72,.7) 50%,rgba(24,36,84,.84))}
+#reviews.onphoto .rv .meta .hline,#reviews.onphoto .rv .meta .vline{background:currentColor}
+#reviews.onphoto .rv .meta .stars{color:#E3C98E}
+.cost.onphoto{background:none;--bk:#D4C19D;--tint:linear-gradient(to bottom,rgba(222,206,174,.84),rgba(214,194,156,.7) 60%,rgba(208,186,144,.82))}
+.foot.onphoto{border-top:0;--bk:#E4DED5;--tint:linear-gradient(to bottom,rgba(var(--prgb),.9),rgba(var(--prgb),.72) 45%,rgba(var(--prgb),.9))}
+
+/* --- 1. The house: WebGL model, five stops --- */
+.housem{position:relative;height:570vh}
+.hstage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip;background:radial-gradient(90% 80% at 64% 46%,#F6F3EE 0,var(--paper) 58%,#DFD8CE 100%)}
+.hstage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .6s linear}
+.hstage canvas.grab{cursor:grabbing}
+.housem.gl-on canvas{opacity:1}
+.hstage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,var(--paper) 0,rgba(var(--prgb),.94) 24%,rgba(var(--prgb),0) 46%)}
+.hcopy,.hpin,.hhint{z-index:2}
+.hstill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:opacity .6s linear}
+.housem.gl-on .hstill{opacity:0}
+.hcopy{position:absolute;left:30px;top:calc(var(--hdr) + 5vh);bottom:30px;width:min(440px,31vw);display:flex;flex-direction:column;pointer-events:none}
+.hcopy>*{pointer-events:auto}
+.hstops{position:relative;flex:1;margin-top:14px}
+.hstop h2.disp,.hstop h3.disp{font-size:min(104px,11vh);line-height:.86;margin:0 0 16px}
+.hstop .where{margin-bottom:14px;color:var(--ink)}
+.hstop .lede{font-size:min(24px,2.9vh);line-height:1.22;letter-spacing:-.009em;max-width:400px}
+.housem .button-with-circle{position:relative;left:auto;bottom:auto;transform:none;opacity:1;pointer-events:all;display:inline-block;margin-top:24px}
+.housem.live .hstop{position:absolute;left:0;top:0;right:0;opacity:0;visibility:hidden;transition:opacity .3s linear,visibility 0s .3s}
+.housem.live .hstop.on{opacity:1;visibility:visible;transition:opacity .45s linear .15s,visibility 0s}
+.housem:not(.live) .hstop{margin-bottom:28px}
+.hnav{list-style:none;border-top:1px solid rgba(29,47,107,.35)}
+.hnav button{display:grid;grid-template-columns:34px 1fr;align-items:center;width:100%;height:38px;border:0;border-bottom:1px solid rgba(29,47,107,.35);background:none;cursor:pointer;text-align:left;font-family:var(--mono);font-size:12px;text-transform:uppercase;color:var(--ink);opacity:.62;transition:opacity .3s linear;padding:0}
+.hnav button:hover,.hnav button.on{opacity:1}
+.hnav button i{display:block;width:9px;height:9px;border-radius:50%;border:1px solid var(--ink);transition:background .3s linear}
+.hnav button.on i{background:var(--gold);border-color:var(--gold)}
+.hpin{position:absolute;left:0;top:0;border:0;background:none;padding:0;cursor:pointer;font:inherit;visibility:hidden;white-space:nowrap}
+.hpin b{position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;background:var(--gold);box-shadow:0 5px 14px rgba(0,0,0,.2);transform:scale(.62);transition:transform .5s var(--ease-io)}
+.hpin b:after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#fff}
+.hpin:before{content:"";position:absolute;left:-22px;top:-22px;width:44px;height:44px}
+.hpin span{position:absolute;left:22px;top:-14px;height:28px;line-height:28px;padding:0 14px;border-radius:30px;background:var(--gold);color:#fff;font-family:var(--mono);font-size:12px;text-transform:uppercase;opacity:0;transition:opacity .3s linear;pointer-events:none}
+.hpin.lft span{left:auto;right:22px}
+.hpin:hover b,.hpin:focus-visible b,.hpin.on b{transform:scale(1)}
+.hpin:hover span,.hpin:focus-visible span,.hpin.on span{opacity:1}
+.hpin:focus-visible{outline:none}.hpin:focus-visible b{outline:2px solid #fff;outline-offset:2px}
+.hhint{position:absolute;right:30px;bottom:30px;color:var(--ink)}
+@media (max-width:767px){
+  .hstage{background:radial-gradient(120% 60% at 50% 36%,#F6F3EE 0,var(--paper) 60%,#DFD8CE 100%)}
+  .hstage:after{background:linear-gradient(to top,var(--paper) 0,rgba(var(--prgb),.96) 262px,rgba(var(--prgb),0) 350px)}
+  .hcopy{left:24px;right:24px;width:auto;top:auto;bottom:18px;height:250px}
+  .hstops{margin-top:8px}
+  .hstop h2.disp,.hstop h3.disp{font-size:54px;margin-bottom:8px}
+  .hstop .where{margin-bottom:8px;font-size:11px}
+  .hstop .lede{font-size:16px;line-height:21px;max-width:none}
+  .housem .button-with-circle{margin-top:12px;font-size:14px}
+  .hnav{display:none}
+  .hhint{right:auto;left:24px;bottom:auto;top:calc(var(--hdr) + 12px);font-size:11px}
+}
+
+/* --- 2. Two photographs, one scroll (season ring, ground wipe, glass clearing) --- */
+.season{height:240vh}.geo3{height:210vh}.pool3{height:210vh}
+.two .mstage{background:#1b2240}
+.two .sB{opacity:0}
+.season .sB,.geo3 .sB{opacity:1}
+.gcrop{position:absolute;inset:0;overflow:hidden;background:#E8DDCB}
+.gcrop img{transform:scale(1.85);transform-origin:50% 97%}
+.season .ring{position:absolute;inset:0;background:var(--gold-l)}
+.sTemp{font-size:min(210px,23vh);line-height:.8;margin:14px 0 4px}
+.sRow{display:flex;align-items:flex-end;gap:22px}
+.sRow .mono{padding-bottom:10px}
+.geo3 .edge{position:absolute;left:0;right:0;top:0;height:2px;background:var(--gold-l)}
+html:not(.js) .two .sB{display:none}
+@media (max-width:767px){.sTemp{font-size:min(104px,12svh);margin-top:6px}.season .glass h2.disp{font-size:44px}}
+
+/* --- 3. Portals: the page pushes into a photograph and comes out in the chapter colour --- */
+.curtain.portal{height:270vh}
+.portal .pphoto{position:absolute;inset:0;overflow:hidden}
+.portal .pphoto img{transform-origin:var(--ox,50%) var(--oy,50%)}
+.portal .pcap{position:absolute;left:30px;bottom:30px;padding:18px 22px;max-width:min(430px,calc(100% - 24px))}
+.portal .pcap p+p{font-family:var(--serif);font-size:25px;line-height:30px;letter-spacing:-.009em;margin-top:8px}
+html:not(.js) .portal .pphoto{position:relative;height:60vh}
+@media (max-width:767px){.portal .pcap{left:12px;bottom:12px;padding:14px 16px}.portal .pcap p+p{font-size:20px;line-height:24px}}
+
+/* --- 4. The heat pump, assembled then apart, one part at a time --- */
+.hp3{height:430vh}
+.hp3 .mstage{background:radial-gradient(70% 70% at 50% 62%,#E9DDCA 0,#DBCBB3 55%,#CDBB9F 100%)}
+.hp3 .hpfig{overflow:hidden}
+.hp3 .hpfig{position:absolute;inset:0}
+.hp3 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;opacity:0}
+.hp3 canvas.grab{cursor:grabbing}
+.hp3 .mcopy{position:absolute;left:30px;top:calc(var(--hdr) + 6vh);width:min(310px,21vw)}
+.hparts .intro{display:none}
+html.js .hparts{opacity:0;transition:opacity .4s linear}
+html.js .hparts.named{opacity:1}
+.hpdot{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid var(--gold);background:rgba(180,142,70,.22);opacity:0;transition:transform .7s var(--ease-io),opacity .3s linear}
+.hpdot:after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--gold)}
+.hparts{position:absolute;right:30px;top:50%;transform:translate(0,-46%);width:min(390px,29vw);list-style:none;border-top:1px solid rgba(29,47,107,.4)}
+.hparts li{border-bottom:1px solid rgba(29,47,107,.4);padding:13px 0 14px;opacity:.5;transition:opacity .35s linear}
+.hparts li.on{opacity:1}
+.hparts .mono{display:block;margin-bottom:6px}
+.hparts .does{display:block;font-size:min(21px,2.6vh);line-height:1.2;letter-spacing:-.009em}
+.hparts .fail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease-io)}
+.hparts .fail>span{overflow:hidden;font-size:min(17px,2.2vh);line-height:1.3;opacity:.9}
+.hparts .fail b{font-family:var(--mono);font-weight:400;font-size:11px;text-transform:uppercase;display:block;margin:9px 0 3px;color:#573503}
+.hparts li.on .fail,html:not(.js) .hparts .fail{grid-template-rows:1fr}
+html:not(.js) .hparts li{opacity:1}
+@media (max-width:767px){
+  .hp3{--fh:min(128vw,calc(100svh - var(--hdr) - 290px))}
+  .hp3 .hpfig{top:calc(var(--hdr) + 112px);bottom:auto;height:var(--fh)}
+  html.js .hparts{opacity:1}
+  html.js .hparts .intro{display:block}
+  .hp3 .hpfig:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,#D6C6AF 0,rgba(214,198,175,0) 12%,rgba(214,198,175,0) 90%,#D6C6AF 100%)}
+  .hp3 .mcopy{left:24px;right:24px;width:auto;top:calc(var(--hdr) + 14px)}
+  .hp3 .mcopy .lede{display:none}
+  .hp3 .mcopy h2.disp{font-size:44px;margin:6px 0 0}
+  .hparts{left:24px;right:24px;width:auto;top:calc(var(--hdr) + 112px + var(--fh) + 4px);transform:none;border-top:0}
+  html.js .hparts li{position:absolute;left:0;right:0;top:0;border-bottom:0;padding:0;opacity:0;visibility:hidden;transition:opacity .3s linear,visibility 0s .3s}
+  html.js .hparts li.on{opacity:1;visibility:visible;transition:opacity .4s linear .1s,visibility 0s}
+  .hparts .does{font-size:19px;line-height:23px}
+  .hparts .fail>span{font-size:16px;line-height:21px}
+  .hparts .fail{grid-template-rows:1fr;transition:none}
+}
+
+/* --- 5. Where we work: the shoreline from the air, towns as labels, reviews at their town --- */
+.coast{height:300vh}
+.coast .mstage{background:#30405f}
+.coast .cimg{transform-origin:50% 60%}
+.coast .cHead{position:absolute;left:30px;top:calc(var(--hdr) + 30px);width:min(520px,40vw);padding:26px 28px}
+.coast .cHead h2.disp{font-size:min(104px,11vh);margin:0 0 14px}
+.coast .cHead .line{font-size:min(21px,2.6vh);line-height:1.25;letter-spacing:-.009em}
+.towns{position:absolute;right:30px;top:calc(var(--hdr) + 30px);width:min(330px,26vw);list-style:none;padding:8px 24px 10px}
+.towns li{display:flex;align-items:center;gap:12px;height:36px;border-bottom:1px solid rgba(var(--prgb),.3);font-family:var(--mono);font-size:13px;text-transform:uppercase}
+.towns li:last-child{border-bottom:0}
+.towns li i{display:block;width:7px;height:7px;border-radius:50%;background:var(--gold-l);flex-shrink:0}
+.towns li small{margin-left:auto;font-size:10.5px;opacity:.85}
+html.js .towns{opacity:0;transition:opacity .4s linear}
+html.js .towns.in{opacity:1}
+html.js .towns li{opacity:.0;transition:opacity .4s linear}
+html.js .towns li.in{opacity:1}
+.towns li.hot{color:#F3DDA6}
+.trev{position:absolute;right:calc(30px + min(330px,26vw) + 18px);width:min(440px,34vw);padding:22px 24px 20px}
+.trev.t1{top:calc(var(--hdr) + 30px + 8px)}
+.trev.t2{bottom:30px}
+.trev blockquote{font-size:min(22px,2.7vh);line-height:1.25;letter-spacing:-.009em}
+.trev figcaption{margin-top:14px;font-size:11px;line-height:15px}
+.trev .stars{color:#E3C98E;letter-spacing:1px;margin-right:6px}
+html.js .trev{opacity:0;visibility:hidden;transition:opacity .4s linear,visibility 0s .4s}
+html.js .trev.in{opacity:1;visibility:visible;transition:opacity .5s linear,visibility 0s}
+@media (max-width:767px){
+  .coast .cHead{left:12px;right:12px;width:auto;top:calc(var(--hdr) + 12px);padding:16px 18px}
+  .coast .cHead h2.disp{font-size:52px;margin-bottom:8px}
+  .coast .cHead .line{font-size:16px;line-height:21px}
+  .towns{left:12px;right:12px;width:auto;top:auto;bottom:12px;display:grid;grid-template-columns:1fr 1fr;column-gap:18px;padding:6px 16px}
+  .towns li{height:30px;font-size:11.5px;gap:9px}
+  .towns li:nth-last-child(2){border-bottom:0}
+  .towns li small{display:none}
+  .trev{left:12px;right:12px;width:auto;padding:16px 18px}
+  .trev.t1,.trev.t2{top:auto;bottom:calc(12px + 166px + 10px)}
+  .trev blockquote{font-size:17px;line-height:22px}
+}
+
+/* --- How it works: one framed photograph, three numbered rows --- */
+.how3{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:70px;align-items:stretch}
+.how3 figure{border-radius:18px;overflow:hidden;min-height:520px;position:relative}
+.how3 figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.how3 ol{list-style:none;border-top:1px solid rgba(29,47,107,.4);align-self:center}
+.how3 li{display:grid;grid-template-columns:110px 1fr;align-items:start;padding:30px 0 32px;border-bottom:1px solid rgba(29,47,107,.4)}
+.how3 li .n{font-size:120px;line-height:.8;color:var(--gold)}
+.how3 h3{font-size:34px;line-height:38px;font-weight:400;letter-spacing:-.009em}
+.how3 p{font-size:21px;line-height:27px;letter-spacing:-.009em;max-width:440px;margin:8px 0 0;opacity:1}
+@media (max-width:767px){
+  .how3{grid-template-columns:1fr;gap:26px}
+  .how3 figure{min-height:0;aspect-ratio:4/3}
+  .how3 li{grid-template-columns:62px 1fr;padding:20px 0 22px}
+  .how3 li .n{font-size:76px}
+  .how3 h3{font-size:24px;line-height:28px}
+  .how3 p{font-size:17px;line-height:23px;margin:6px 0 0}
+}
+.numbers .src{align-self:end;padding-left:40px;border-left:1px solid rgba(29,47,107,.35);font-size:28px;line-height:33px;letter-spacing:-.009em}
+.numbers .src a{text-decoration-thickness:1px;text-underline-offset:4px}
+.numbers .src .mono{display:block;margin-top:18px}
+@media (max-width:767px){.numbers .src{grid-column:1/-1;padding:0;border:0;font-size:22px;line-height:27px}}
+.journal figure.wide{flex:0 0 min(860px,58vw)}
+.journal figure.wide img{aspect-ratio:16/9;height:auto}
+@media (max-width:767px){.journal figure.wide{flex:none}.journal figure.wide img{aspect-ratio:4/3}}
+.coast .towns:before{background:linear-gradient(160deg,rgba(18,28,70,.78),rgba(16,24,60,.86))}
+
+/* ================= Round 4: "Your home, this season" ================= */
+img{height:auto}
+/* the season tint: the paper warms in heating season and cools in cooling season (changed under the ring, so it never pops in view) */
+html[data-season=heat]{--paper:#ECE5DC;--prgb:236,229,220;--sea:#93543A;--sea-l:#D3B29D}
+html[data-season=cool]{--paper:#E2E6E9;--prgb:226,230,233;--sea:#2E4478;--sea-l:#AEB8CF}
+
+/* ---------- the season switch in the frosted header ---------- */
+.ssw{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;height:42px;padding:3px;border-radius:30px;background:rgba(29,47,107,.07);border:1px solid rgba(29,47,107,.2)}
+.ssw button{position:relative;z-index:1;flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:8px;width:122px;height:34px;padding:0 14px;border:0;background:none;border-radius:30px;font-family:var(--mono);font-size:12px;line-height:1;text-transform:uppercase;color:var(--ink);cursor:pointer;transition:color .45s linear}
+.ssw svg{width:15px;height:15px;fill:currentColor;stroke:currentColor;flex-shrink:0}
+.ssw button[data-s=heat] svg{stroke:none}
+.ssw button[aria-pressed=true]{color:#fff}
+.ssw .knob{position:absolute;left:3px;top:3px;bottom:3px;width:calc(50% - 3px);border-radius:30px;background:var(--sea);box-shadow:0 3px 10px rgba(20,24,40,.22);transition:transform .6s var(--p4io),background-color .6s linear}
+html[data-season=cool] .ssw .knob{transform:translate(100%,0)}
+.ssw button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media (max-width:1023px){.ssw button{width:auto;padding:0 12px}}
+@media (max-width:767px){
+  .hdr .brand img{height:17px}
+  .ssw{position:relative;left:auto;top:auto;transform:none;margin:0 7px 0 auto;height:38px;padding:2px}
+  .ssw button{width:36px;height:32px;padding:0}
+  .ssw button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .ssw .knob{left:2px;top:2px;bottom:2px;width:calc(50% - 2px)}
+  .ssw svg{width:16px;height:16px}
+}
+@media (max-width:380px){.hdr{padding:0 10px}.hdr .brand img{height:15px}.pill{padding:0 11px}.ssw{margin-right:5px}.ssw button{width:32px}}
+
+/* the ring that turns the page over */
+.swipe{position:fixed;inset:0;z-index:590;display:none;pointer-events:none}
+.swipe canvas{position:absolute;inset:0;width:100%;height:100%}
+.swword{position:absolute;left:0;right:0;top:50%;transform:translate(0,-50%);display:flex;justify-content:center;color:var(--paper);font-size:min(30vw,52vh);line-height:.83}
+.swipe[data-s=heat] .swword{color:#F1DCC6}.swipe[data-s=cool] .swword{color:#D9E2F0}
+.swword .l{display:inline-block;overflow:hidden;padding:.04em 0 .02em}
+.swword .l>span{display:inline-block;transform:translate(0,105%)}
+
+/* ---------- films ---------- */
+.film{position:relative;overflow:hidden}
+.film .fposter,.film canvas{position:absolute;top:0;left:0;width:100%;height:100%}
+.film .fposter{object-fit:cover}
+.film canvas{opacity:0;transition:opacity .4s linear}
+.film canvas.ready{opacity:1}
+
+/* ---------- 1. first screen ---------- */
+.z-hero{height:400vh}
+.bgw,.bgw .sc{animation:none}
+.bgw .sc{transform-origin:50% 50%}
+.hfilm{position:absolute;inset:0}
+.bgw .feather{height:52%;background:linear-gradient(to top,rgba(10,14,30,.66),rgba(10,14,30,.28) 45%,rgba(10,14,30,0))}
+.snote{position:absolute;left:50%;top:calc(var(--hdr) + 16px);transform:translate(-50%,0);color:var(--ink);white-space:nowrap;opacity:0}
+.snote button{font:inherit;text-transform:inherit;color:inherit;background:none;border:0;padding:0;border-bottom:1px solid currentColor;cursor:pointer}
+.hft{position:absolute;right:35px;bottom:74px;color:#F4EFE8;visibility:hidden;max-width:calc(100% - 70px);text-align:right}
+.hft{isolation:isolate}.hft:before{content:"";position:absolute;inset:-140px -120px -110px -200px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(8,12,28,.7),rgba(8,12,28,.45) 55%,rgba(8,12,28,0))}
+.hfl{font-size:min(132px,13.5vh);line-height:.88;text-shadow:0 2px 24px rgba(8,10,24,.35)}
+.hfl .fl{display:block}
+.hfl .fw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.04em;margin-bottom:-.04em}
+.hfl .fw>span{display:inline-block;transform:translate(0,112%)}
+.hfm{margin-top:18px;opacity:0;text-shadow:0 1px 10px rgba(8,10,24,.6)}
+@media (min-width:768px){html[data-season=cool] .hft{left:35px;right:auto;text-align:left}}
+html:not(.js) .hfl .fw>span{transform:none}html:not(.js) .hft{visibility:visible}
+@media (max-width:767px){
+  .z-hero{height:400vh}
+  .snote{left:24px;right:24px;top:auto;bottom:36px;transform:none;white-space:normal;font-size:11px;text-align:left}
+  #labL{display:none}
+  .hft{left:22px;right:22px;bottom:auto;top:calc(var(--hdr) + 22px);max-width:none;text-align:left}
+  .hfl{font-size:min(64px,8.6svh)}
+  .hfm{font-size:11px;line-height:15px;color:#fff;text-shadow:0 1px 3px rgba(8,10,24,.9),0 0 14px rgba(8,10,24,.8)}
+}
+
+/* ---------- 2. Why Alliance: the gauge film ---------- */
+.why{position:relative;height:580vh;background:#15171c}
+.wstage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip}
+.wfilm{position:absolute;inset:0;left:33%}
+.wfilm .fposter{transform-origin:62% 46%}
+.wgrade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#15171c 0,#15171c 33%,rgba(21,23,28,.55) 39%,rgba(21,23,28,0) 50%),linear-gradient(0deg,rgba(13,15,21,.82) 0,rgba(13,15,21,.5) 9%,rgba(13,15,21,0) 26%)}
+.wcopy{position:absolute;left:30px;top:calc(var(--hdr) + 5vh);bottom:96px;width:min(520px,calc(33vw - 20px));color:#F2EDE6}
+.wunit{position:absolute;left:0;right:0;top:0}
+html.js .wunit{opacity:0;visibility:hidden}
+html:not(.js) .wunit{position:relative;margin-bottom:40px}
+.wunit .mono{color:rgba(242,237,230,.78)}
+.wunit h2.disp{font-size:min(150px,16.5vh);line-height:.86;margin:14px 0 22px}
+.wbig{font-size:min(200px,21vh);line-height:.84;margin:14px 0 16px;color:#fff}
+.wunit .lede{font-size:min(24px,2.9vh);line-height:1.25;letter-spacing:-.009em;max-width:470px}
+.wcue{margin-top:28px}
+.wst{font-family:var(--serif);font-size:.36em;vertical-align:1.2em;margin-left:.12em;color:#E3C98E}
+.wq{margin-top:min(28px,3vh);padding-top:min(20px,2.2vh);border-top:1px solid rgba(242,237,230,.32);max-width:510px}
+.wq blockquote{font-size:min(22px,2.65vh);line-height:1.3;letter-spacing:-.009em}
+.wq figcaption{margin-top:12px;color:rgba(242,237,230,.8)}
+.wq .stars,.tq .stars,.vq .stars{color:#E3C98E;letter-spacing:1px;margin-right:8px}
+.wrail{position:absolute;left:30px;right:30px;bottom:30px;display:flex;list-style:none}
+.wrail li{flex:1;position:relative;padding-top:12px;font-family:var(--mono);font-size:12px;text-transform:uppercase;color:rgba(242,237,230,.5);border-top:1px solid rgba(242,237,230,.26);transition:color .4s linear}
+.wrail li i{position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--gold-l);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--p3out)}
+.wrail li.on,.wrail li.done{color:#F2EDE6}
+.wrail li.on i{transform:none}.wrail li.done i{transform:none;opacity:.45}
+@media (max-width:767px){
+  .why{height:560vh}
+  .wfilm{left:0}
+  .wgrade{background:linear-gradient(0deg,rgba(13,15,21,.92) 0,rgba(13,15,21,.82) 40%,rgba(13,15,21,.3) 60%,rgba(13,15,21,0) 70%),linear-gradient(180deg,rgba(13,15,21,.35) 0,rgba(13,15,21,0) 18%)}
+  .wcopy{left:20px;right:20px;width:auto;top:auto;bottom:62px;height:0}
+  .wunit{top:auto;bottom:0}
+  .wunit h2.disp{font-size:min(68px,9svh);margin:8px 0 12px}
+  .wbig{font-size:min(96px,12svh);margin:8px 0 8px}
+  .wunit .lede{font-size:16px;line-height:21px}
+  .wq{margin-top:14px;padding-top:12px}
+  .wq blockquote{font-size:16px;line-height:21px}
+  .wq figcaption{font-size:10.5px;line-height:14px;margin-top:8px}
+  .wrail{left:20px;right:20px;bottom:18px}
+  .wrail li{font-size:9.5px;padding-top:8px}
+}
+
+/* ---------- the people at your door ---------- */
+.team{padding:150px 30px 0}
+.team-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:60px;align-items:end;margin-bottom:64px}
+.team h2.disp{font-size:min(160px,15vw);line-height:.86}
+.tq blockquote{font-size:30px;line-height:35px;letter-spacing:-.009em}
+.tq figcaption{margin-top:18px}
+.tq .stars{color:var(--gold)}
+.team .hole{border-color:var(--paper)}
+@media (max-width:767px){.team{padding:100px 24px 0}.team-top{grid-template-columns:1fr;gap:28px;margin-bottom:34px}.team h2.disp{font-size:80px}.tq blockquote{font-size:21px;line-height:26px}.team .hole{margin:0 -24px}}
+
+/* ---------- 3. What do you need? (stops with a real job photo) ---------- */
+.hstop .hpic{margin-bottom:16px}
+.hstop .hpic img{width:100%;height:min(21vh,190px);object-fit:cover;border-radius:10px;display:block}
+.hstop .hpic span{display:block;margin-top:8px;opacity:.75}
+.hstop h3.disp{font-size:min(80px,8.6vh);line-height:.88}
+.hstop .lede{font-size:min(22px,2.6vh)}
+.hlink{display:inline-block;margin-top:16px;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;color:var(--ink)}
+.hlink:hover{color:var(--red)}
+.hnav button{height:34px}
+.hnav button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:767px){
+  .hstage:after{background:linear-gradient(to top,var(--paper) 0,rgba(var(--prgb),.96) 280px,rgba(var(--prgb),0) 372px)}
+  .hcopy{height:282px;bottom:14px}
+  .hstop .hpic{position:absolute;right:0;bottom:calc(100% + 34px);width:118px;margin:0}
+  .hstop .hpic img{width:118px;height:88px;border-radius:8px;box-shadow:0 8px 22px rgba(20,24,40,.22);border:3px solid #fff}
+  .hstop .hpic span{display:none}
+  .hstop h3.disp{font-size:44px;margin-bottom:8px}
+  .hstop h2.disp{font-size:56px}
+  .hlink{margin-top:10px;font-size:11px}
+}
+
+/* ---------- 4. season opener: films in both halves ---------- */
+.season{height:280vh}
+.season .sA,.season .sB{position:absolute;inset:0}
+.season .film{position:absolute;inset:0}
+.season .sTemp{margin-top:0}
+
+/* ---------- 5. How a visit goes ---------- */
+.visit{position:relative;height:300vh}
+.vstage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-rows:auto 1fr;column-gap:56px;padding:calc(var(--hdr) + 4vh) 30px 30px}
+.vhead{grid-column:1;grid-row:1}
+.vhead h2.disp{font-size:min(130px,14vh);line-height:.86;margin-top:12px}
+.vframe{grid-column:2;grid-row:1/3;position:relative;border-radius:18px;overflow:hidden;background:#2a2f3a}
+.vimg{position:absolute;inset:0;overflow:hidden}
+.vimg img{width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.vcount{position:absolute;right:16px;bottom:16px;color:#fff;background:rgba(18,22,38,.6);padding:7px 12px;border-radius:20px}
+.vcount b{font-weight:400}
+.vsteps{grid-column:1;grid-row:2;align-self:end;list-style:none;border-top:1px solid rgba(29,47,107,.4)}
+.vsteps li{display:grid;grid-template-columns:78px 1fr;padding:min(18px,2vh) 0;border-bottom:1px solid rgba(29,47,107,.4);opacity:.45;transition:opacity .4s linear}
+.vsteps li.on{opacity:1}
+.vsteps .n{font-size:min(84px,9vh);line-height:.8;color:var(--gold)}
+.vsteps h3{font-size:min(30px,3.4vh);line-height:1.12;font-weight:400;letter-spacing:-.009em}
+.vsteps p{font-size:min(19px,2.3vh);line-height:1.3;margin-top:6px;max-width:460px}
+.vq{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease-io)}
+.vq>*{overflow:hidden}
+.vsteps li.on .vq{grid-template-rows:1fr}
+.vq blockquote{font-size:min(19px,2.3vh);line-height:1.3;font-style:italic;padding-top:12px;min-height:0}
+.vq figcaption{font-size:11px;padding-top:8px;min-height:0}
+.vq .stars{color:var(--gold)}
+html:not(.js) .vq{grid-template-rows:1fr}
+@media (max-width:767px){
+  .visit{height:320vh}
+  .vstage{grid-template-columns:1fr;grid-template-rows:auto auto 1fr;row-gap:14px;padding:calc(var(--hdr) + 14px) 20px 14px}
+  .vhead h2.disp{font-size:min(58px,7.6svh);margin-top:6px}
+  .vframe{grid-column:1;grid-row:2;height:36svh;border-radius:12px}
+  .vsteps{grid-row:3;position:relative;border:0;align-self:stretch}
+  html.js .vsteps li{position:absolute;left:0;right:0;top:0;border:0;padding:0;opacity:0;visibility:hidden;transition:opacity .3s linear,visibility 0s .3s;grid-template-columns:54px 1fr}
+  html.js .vsteps li.on{opacity:1;visibility:visible;transition:opacity .4s linear .1s,visibility 0s}
+  .vsteps .n{font-size:64px}
+  .vsteps h3{font-size:23px}
+  .vsteps p,.vq blockquote{font-size:16px;line-height:21px}
+  .vq figcaption{font-size:10px}
+}
+
+/* ---------- 6. Our work ---------- */
+.workhead{padding:160px 30px 70px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);column-gap:60px;align-items:end}
+.workhead .mono{grid-column:1/-1;margin-bottom:16px}
+.workhead h2.disp{font-size:min(160px,15vw);line-height:.86}
+.workhead .lede{font-size:25px;line-height:30px;letter-spacing:-.009em;padding-bottom:12px}
+.portal .pphoto .film{position:absolute;inset:0}
+.portal.filmed .pcap{background-color:#24384a}
+.portal.filmed .pcap:before{background:linear-gradient(160deg,rgba(28,52,62,.6),rgba(22,40,52,.78))}
+.gridb .tiles img{height:auto}
+@media (max-width:767px){.workhead{grid-template-columns:1fr;padding:100px 24px 40px;row-gap:16px}.workhead h2.disp{font-size:78px}.workhead .lede{font-size:20px;line-height:25px}}
+
+/* the lessons teaser (inside/) */
+.inside-t{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:70px;align-items:center;padding:140px 30px 150px}
+.inside-t figure{border-radius:18px;overflow:hidden}
+.inside-t figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.inside-t h2.disp{font-size:min(120px,10vw);line-height:.86;margin:16px 0 22px}
+.inside-t .lede{font-size:25px;line-height:30px;letter-spacing:-.009em;max-width:480px}
+.inside-t .button-with-circle,.inend .button-with-circle{position:relative;left:auto;bottom:auto;transform:none;opacity:1;pointer-events:all;display:inline-block;margin-top:30px}
+@media (max-width:767px){.inside-t{grid-template-columns:1fr;gap:30px;padding:100px 24px}.inside-t h2.disp{font-size:64px}.inside-t .lede{font-size:20px;line-height:25px}}
+
+/* ---------- 7. lower half ---------- */
+.figs .n{font-size:min(150px,10.5vw)}
+@media (max-width:767px){.figs .n{font-size:60px}}
+.faq4{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:64px;align-items:start;
+  background:linear-gradient(rgba(29,47,107,.06) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgba(29,47,107,.06) 1px,transparent 1px) 0 0/56px 56px,var(--paper)}
+.fqfig{position:sticky;top:calc(var(--hdr) + 30px)}
+.fqin{border-radius:18px;overflow:hidden;aspect-ratio:4/5;position:relative;background:var(--paper2)}
+.fqin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.faq4 .sec-head{margin-bottom:40px}
+@media (max-width:767px){.faq4{grid-template-columns:1fr;gap:34px;background-size:40px 40px,40px 40px,auto}.fqfig{position:static}.fqin{aspect-ratio:16/10}}
+
+/* closing: airflow lines, the logo drawn in with a sheen, the proof row */
+.closing{position:relative;overflow:hidden;overflow:clip;isolation:isolate;padding:150px 30px 120px;text-align:center}
+.closing .wash{position:absolute;inset:0;z-index:-2;background:radial-gradient(70% 60% at 50% 62%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%),linear-gradient(to bottom,var(--paper),var(--sea-l) 140%)}
+.closing .air{position:absolute;left:0;top:8%;width:100%;height:84%;z-index:-1;overflow:visible}
+.closing .air path{fill:none;stroke:var(--sea);stroke-width:1.3;opacity:.38;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.closing .big{font-size:min(300px,19vw);line-height:.85}
+.logor{position:relative;width:min(820px,82vw);margin:80px auto 0}
+.logor img{width:100%}
+.logor .sheen{position:absolute;inset:0;overflow:hidden;-webkit-mask:url(../img/logo-color.png) center/100% 100% no-repeat;mask:url(../img/logo-color.png) center/100% 100% no-repeat}
+.logor .sheen>i{position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.85) 50%,rgba(255,255,255,0));transform:translate(-110%,0) skewX(-18deg)}
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:100px;border-top:1px solid rgba(29,47,107,.32);list-style:none;text-align:left}
+.proof li{padding:26px 22px 0;border-left:1px solid rgba(29,47,107,.32)}
+.proof li:first-child{border-left:0;padding-left:0}
+.odo{display:block;font-family:var(--display);font-stretch:75%;font-weight:400;font-size:min(124px,9vw);line-height:1;height:1em;overflow:hidden;color:var(--ink);white-space:nowrap}
+.odo>span{display:inline-block}
+.odo.lic{font-size:min(54px,3.9vw);height:auto;padding-top:min(30px,2.2vw);letter-spacing:.01em}
+.od{display:inline-block;height:1em;overflow:hidden;vertical-align:top}
+.od>span{display:block}
+.od i{display:block;font-style:normal;height:1em;line-height:1}
+.oc{display:inline-block;vertical-align:top}
+html:not(.js) .od>span{transform:translate(0,calc(var(--v) * -10%))}
+.proof .mono{display:block;margin-top:14px}
+@media (max-width:767px){
+  .closing{padding:100px 20px 80px}.closing .big{font-size:21.5vw}
+  .logor{margin-top:50px;width:92%}
+  .proof{grid-template-columns:1fr 1fr;margin-top:60px}
+  .proof li{padding:20px 12px 22px}.proof li:nth-child(3){border-left:0;padding-left:0}.proof li:nth-child(n+3){border-top:1px solid rgba(29,47,107,.32)}
+  .odo{font-size:76px}.odo.lic{font-size:25px;padding-top:14px}
+  .proof .mono{font-size:10.5px;line-height:14px}
+}
+
+/* footer: navy, the white logo settles in */
+.foot{background:var(--ink);color:#EDE8E1;border-top:0;padding:110px 30px 30px}
+.foot .flogo{width:min(560px,80vw);height:auto;margin:0 auto 40px;opacity:0}
+html:not(.js) .foot .flogo{opacity:1}
+.foot .info,.foot nav{color:#EDE8E1}
+.foot .corners{color:rgba(237,232,225,.7)}
+@media (max-width:767px){.foot{padding:80px 20px 20px}}
+
+/* inside/ */
+.insidep .inhead{padding:calc(var(--hdr) + 90px) 30px 80px}
+.insidep .inhead h1{font-size:min(170px,15vw);line-height:.86;margin:24px 0 26px}
+.insidep .inhead .lede{font-size:25px;line-height:31px;max-width:640px;letter-spacing:-.009em}
+.insidep .back{text-decoration:none;border-bottom:1px solid currentColor}
+.insidep .inend{padding:140px 30px;text-align:center}
+.insidep .inend h2{font-size:min(130px,12vw);line-height:.86}
+.insidep .inend .lede{font-size:24px;margin-top:18px}
+@media (max-width:767px){.insidep .inhead{padding:calc(var(--hdr) + 50px) 24px 50px}.insidep .inhead h1{font-size:72px}.insidep .inhead .lede{font-size:19px;line-height:25px}.insidep .inend{padding:90px 24px}.insidep .inend h2{font-size:60px}}
+</style>
+</head>
+<body class="insidep">
+
+<header class="hdr">
+  <a class="brand" href="../" aria-label="Alliance Heating &amp; Air Conditioning, back to top"><img src="../../img/wordmark-color.png" alt="Alliance" width="2382" height="369"></a>
+  
+  <nav aria-label="Contact">
+    <a class="pill call" href="tel:+12033359464"><span class="lbl"><span class="d">Call (203) 335-9464</span><span class="m">Call</span></span></a>
+    <a class="pill book" href="../book/"><span class="lbl">Book online</span></a>
+  </nav>
+</header>
+
+<main>
+<section class="inhead">
+  <a class="back mono" href="../#inside">[ ← Back to the home page ]</a>
+  <h1 class="disp">What our technicians look at</h1>
+  <p class="lede">Two things most people never see: the inside of the heat pump outside their house, and the loop a geothermal system buries under the lawn.</p>
+</section>
+
+<section class="mo hp3" id="hp" aria-labelledby="hp-h">
+  <div class="mstage">
+    <div class="hpfig" data-stage data-pos="50 50" data-mpos="50 50">
+      <img class="cover sA" src="../../img/gen/hp-studio.jpg" srcset="../../img/gen/hp-studio-m.jpg 1200w, ../../img/gen/hp-studio.jpg 2560w" sizes="(orientation:portrait) 178vh, 100vw" alt="An outdoor heat pump on a grey pad, photographed in a studio" width="2560" height="1440" loading="lazy" decoding="async">
+      <canvas id="hpc" aria-hidden="true"></canvas>
+      <i class="hpdot" aria-hidden="true"></i>
+    </div>
+    <div class="mcopy">
+      <p class="mono">[ Heat pump · five parts ]</p>
+      <h2 class="disp" id="hp-h">Inside a<br>heat pump.</h2>
+      <p class="lede">Efficient heating and cooling in one system. Here is what each part does, and what you’d notice if it failed.</p>
+    </div>
+    <ol class="hparts"><li class="intro"><span class="does">Efficient heating and cooling in one system. Keep scrolling: it comes apart, and each part says what it does and what you’d notice if it failed.</span></li><li data-pt="50 11" data-mpt="50 11"><span class="mono">[ Top panel and guard ]</span><span class="does">Keeps hands, leaves and snow out of the fan.</span><span class="fail"><span><b>Call us if you notice</b>A rattle on top, or leaves and ice sitting on the grille.</span></span></li><li data-pt="51 24" data-mpt="51 24"><span class="mono">[ Fan ]</span><span class="does">Pulls outdoor air across the coil.</span><span class="fail"><span><b>Call us if you notice</b>The unit hums but the blades don’t turn.</span></span></li><li data-pt="43 44" data-mpt="43 44"><span class="mono">[ Cabinet ]</span><span class="does">Shields the coil and lets air through its louvres.</span><span class="fail"><span><b>Call us if you notice</b>Louvres packed with leaves or snow: the system runs longer for less.</span></span></li><li data-pt="41 73" data-mpt="41 73"><span class="mono">[ Coil ]</span><span class="does">Where the refrigerant takes heat from the outdoor air in winter, and gives heat up in summer.</span><span class="fail"><span><b>Call us if you notice</b>Thick ice that doesn’t clear after a defrost.</span></span></li><li data-pt="53.5 74" data-mpt="53.5 74"><span class="mono">[ Compressor ]</span><span class="does">Pumps the refrigerant that carries heat into the house, or out of it.</span><span class="fail"><span><b>Call us if you notice</b>Hard starts, a tripped breaker, or air that is neither warm nor cool.</span></span></li></ol>
+  </div>
+</section>
+
+<section class="mo two geo3" id="geo" aria-labelledby="geo-h">
+  <div class="mstage" data-stage data-pos="50 50" data-mpos="50 50" data-pre="../../img/gen/">
+    <img class="cover" src="../../img/gen/geo-yard.jpg" srcset="../../img/gen/geo-yard-m.jpg 1200w, ../../img/gen/geo-yard.jpg 2560w" sizes="(orientation:portrait) 178vh, 100vw" alt="A wide lawn beside a stone farmhouse on an October morning; nothing mechanical is visible" width="2560" height="1440" loading="lazy" decoding="async">
+    <div class="sB gcrop"><img class="cover" src="../../img/gen/geo-cutaway.jpg" srcset="../../img/gen/geo-cutaway-m.jpg 1200w, ../../img/gen/geo-cutaway.jpg 2560w" sizes="(orientation:portrait) 178vh, 100vw" alt="A cutaway through the ground: topsoil, clay, gravel and bedrock, with two loop pipes running down through them and back up" width="2560" height="1440" loading="lazy" decoding="async"></div>
+    <i class="edge" aria-hidden="true"></i>
+    <div class="glass pane" data-frost="geo-yard">
+      <p class="mono">[ Geothermal ]</p>
+      <h2 class="disp" id="geo-h">Warmth from<br>your own ground.</h2>
+      <p class="lede">A loop buried in the yard brings the ground’s steady temperature indoors: heat in winter, cooling in summer. Alliance is a ClimateMaster geothermal dealer.</p>
+      <p class="mono status"><i aria-hidden="true"></i><span id="geoState">[ Below it: the loop ]</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="inend">
+  <h2 class="disp" data-rv>Something sounds familiar?</h2>
+  <p class="lede" data-rv style="--d:.1s">Call or book in the bar above, and tell us what you noticed.</p>
+</section>
+</main>
+<footer class="foot" id="foot">
+  <img class="flogo" src="../../img/logo-white.png" alt="Alliance Heating &amp; Air Conditioning, Inc." loading="lazy" width="2382" height="642" style="opacity:1;transform:none">
+  <p class="info">Alliance Heating &amp; Air Conditioning, Inc. · 25 Brookfield Avenue, Bridgeport, CT 06610<br>(203) 335-9464 · CT HVAC license HTG.0401809-S1</p>
+  <nav aria-label="Footer"><a href="../#house">Services</a><a href="../#reviews">Reviews</a><a href="../#area">Service area</a><a href="../book/">Book online</a></nav>
+  <div class="corners"><span>[ Residential · Commercial Mechanical Contractors ]</span><span>[ Demo 5 · inside ]</span></div>
+</footer>
+<script>
+/* inside/: the lessons moved off the home page (round 4). The 3D heat pump (hp.js) runs on its own; this runs the geothermal
+   ground wipe, the frosted pane and the reveals. Same rules as the home page: sticky stages, 2D transforms, nothing drawn at rest. */
+(function () {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), seg = (p, a, b) => clamp((p - a) / (b - a));
+  const eio = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const isMobile = () => innerWidth < 768;
+  const rio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { rio.unobserve(e.target); e.target.classList.add('in'); } }), { rootMargin: '0px 0px -8% 0px' });
+  $$('[data-rv]').forEach((el) => rio.observe(el));
+  const sec = $('#geo'), st = sec.querySelector('.mstage'), b = sec.querySelector('.sB'), edge = sec.querySelector('.edge'), out = $('#geoState'), pane = sec.querySelector('.pane');
+  const pre = st.dataset.pre || '../img/gen/';
+  function fit() {
+    const iw = 2560, ih = 1440, W = st.clientWidth, H = st.clientHeight, k = Math.max(W / iw, H / ih), dw = iw * k, dh = ih * k;
+    const pos = (isMobile() ? (st.dataset.mpos || '50 50') : (st.dataset.pos || '50 50')).split(' ').map((v) => parseFloat(v) / 100);
+    const x0 = (W - dw) * pos[0], y0 = (H - dh) * pos[1], sr = st.getBoundingClientRect(), r = pane.getBoundingClientRect();
+    pane.style.backgroundSize = `${dw.toFixed(1)}px ${dh.toFixed(1)}px`;
+    pane.style.backgroundPosition = `${(x0 - (r.left - sr.left) - 1).toFixed(1)}px ${(y0 - (r.top - sr.top) - 1).toFixed(1)}px`;
+  }
+  pane.style.backgroundImage = `url(${pre}${pane.dataset.frost}-frost.jpg)`;
+  let lastP = -1, last = '';
+  function run() {
+    const span = sec.offsetHeight - st.offsetHeight, p = span > 0 ? clamp(-sec.getBoundingClientRect().top / span) : 0; if (p === lastP) return; lastP = p;
+    const t = eio(seg(p, .14, .8));
+    b.style.clipPath = b.style.webkitClipPath = `inset(${((1 - t) * 100).toFixed(2)}% 0 0 0)`;
+    edge.style.transform = `translate(0,${((1 - t) * st.clientHeight).toFixed(1)}px)`; edge.style.opacity = t > 0 && t < 1 ? 1 : 0;
+    const s = t < .5 ? '[ Above ground: nothing to see ]' : '[ Below it: the loop ]'; if (s !== last) { last = s; out.textContent = s; }
+  }
+  let q = 0; addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(() => { q = 0; run(); }); }, { passive: true });
+  addEventListener('resize', () => { fit(); lastP = -1; run(); }); addEventListener('load', () => { fit(); lastP = -1; run(); });
+  fit(); run();
+})();
+</script>
+<script>
+/* ================= Round 3 · Inside a heat pump: a photograph leads in, then the real 3D unit comes apart =================
+   Job: knowledge. Each part says what it does and what you would notice if it failed.
+   Lazy three.js, drawn only when scroll, drag or size changes, pixel ratio capped at 2. The studio photograph is the still:
+   if WebGL is missing it stays, and the five parts still step through in words. */
+(function () {
+  const sec = document.getElementById('hp'); if (!sec) return;
+  const stage = sec.querySelector('.mstage'), fig = sec.querySelector('.hpfig'), canvas = sec.querySelector('#hpc'), photo = sec.querySelector('.sA');
+  const dot = sec.querySelector('.hpdot'), list = sec.querySelector('.hparts'), parts3 = [...sec.querySelectorAll('.hparts li[data-pt]')], intro = sec.querySelector('.hparts .intro');
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
+  const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const seg = (p, a, b) => clamp((p - a) / (b - a));
+  const phone = () => innerWidth < 768;
+  const GROUPS = ['top', 'fan', 'cab', 'coil', 'elec', 'comp'];
+  const LIFT = { top: 1.95, fan: 1.72, cab: 1.52, coil: .84, elec: .06, comp: .04 };
+  const DELAY = { top: 0, fan: .08, cab: .16, coil: .28, elec: .4, comp: .4 }, LEN = .6;
+  const ORDER = ['top', 'fan', 'cab', 'coil', 'comp'];
+  const P_FADE = [.07, .19], P_OPEN = [.2, .5], P_PARTS = .52;
+  let span = 1, W = 1, H = 1, lastP = -1, g = null, loading = false, yaw = 0, cur = -2;
+  sec.classList.add('live');
+
+  function apply(p) {
+    const E = seg(p, P_OPEN[0], P_OPEN[1]), e = {}; GROUPS.forEach((k) => { e[k] = ease(clamp((E - DELAY[k]) / LEN)); });
+    const i = p < P_PARTS ? -1 : Math.min(ORDER.length - 1, Math.floor((p - P_PARTS) / ((.985 - P_PARTS) / ORDER.length)));
+    if (i !== cur) { cur = i; parts3.forEach((li, k) => li.classList.toggle('on', k === i)); intro.classList.toggle('on', i < 0); list.classList.toggle('named', i >= 0); }
+    if (!g) { dot.style.opacity = 0; return; }
+    const f = ease(seg(p, P_FADE[0], P_FADE[1])).toFixed(3);
+    if (canvas._o !== f) { canvas._o = f; canvas.style.opacity = f; photo.style.opacity = (1 - f).toFixed(3); photo.style.visibility = f === '1.000' ? 'hidden' : 'visible'; }
+    const a = g.update(p, E, e, yaw, i);
+    if (a) { dot.style.transform = `translate(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px)`; dot.style.opacity = 1; } else dot.style.opacity = 0;
+  }
+  const frame = (force) => { const p = span > 0 ? clamp(-sec.getBoundingClientRect().top / span) : 0; if (!force && p === lastP) return; lastP = p; apply(p); };
+  let pend = false;
+  addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(() => { pend = false; frame(false); }); } }, { passive: true });
+  function measure() { span = Math.max(1, sec.offsetHeight - stage.offsetHeight); W = fig.clientWidth; H = fig.clientHeight; if (g) g.resize(); cur = -2; frame(true); }
+  addEventListener('resize', measure); addEventListener('load', measure); if (document.fonts) document.fonts.ready.then(measure);
+  measure();
+
+  // drag sideways to turn the unit; vertical drags still scroll the page (touch-action: pan-y)
+  let drag = null, back = 0;
+  canvas.addEventListener('pointerdown', (ev) => { drag = { x: ev.clientX, y0: yaw }; cancelAnimationFrame(back); canvas.classList.add('grab'); });
+  addEventListener('pointermove', (ev) => { if (!drag) return; yaw = clamp(drag.y0 + (ev.clientX - drag.x) * .35, -75, 75); frame(true); }, { passive: true });
+  const release = () => { if (!drag) return; drag = null; canvas.classList.remove('grab'); const y0 = yaw, t0 = performance.now();
+    const step = (now) => { const t = clamp((now - t0) / 700); yaw = y0 * (1 - ease(t)); frame(true); if (t < 1) back = requestAnimationFrame(step); }; back = requestAnimationFrame(step); };
+  addEventListener('pointerup', release); addEventListener('pointercancel', release);
+
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 60));
+  const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); idle(load, { timeout: 1200 }); } }, { rootMargin: '150% 0px 150% 0px' });
+  io.observe(sec);
+  async function load() {
+    if (loading) return; loading = true;
+    try {
+      const T = await import('three');
+      const [{ RoundedBoxGeometry }, { RoomEnvironment }] = await Promise.all([import('three/addons/geometries/RoundedBoxGeometry.js'), import('three/addons/environments/RoomEnvironment.js')]);
+      g = build(T, RoundedBoxGeometry, RoomEnvironment); g.resize(); sec.classList.add('gl-on'); canvas._o = ''; frame(true);
+    } catch (err) { g = null; console.warn('Heat pump 3D unavailable; the photograph stays.', err && err.message); }
+  }
+  function canvasTex(T, w, h, draw, color = true) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+    const t = new T.CanvasTexture(c); if (color) t.colorSpace = T.SRGBColorSpace; return t;
+  }
+
+  function build(T, RBox, RoomEnv) {
+    const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    renderer.outputColorSpace = T.SRGBColorSpace;
+    renderer.toneMapping = T.NeutralToneMapping; renderer.toneMappingExposure = 1.04;
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+    const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    const scene = new T.Scene();
+    const pmrem = new T.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnv(), .035).texture; pmrem.dispose();
+    scene.environmentIntensity = .7;
+    scene.add(new T.HemisphereLight(0xffffff, 0xd9d1c5, .42));
+    const key = new T.DirectionalLight(0xfff1e2, 2.3); key.position.set(-2.2, 6.4, 3.2); key.castShadow = true;
+    Object.assign(key.shadow.camera, { left: -2, right: 2.2, top: 4, bottom: -1.4, near: .5, far: 16 });
+    key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0003; key.shadow.normalBias = .012; key.shadow.radius = 5;
+    const rim = new T.DirectionalLight(0xdfe8ff, 1.25); rim.position.set(3.4, 2.8, -3.6);
+    const fill = new T.DirectionalLight(0xffffff, .3); fill.position.set(3, 1.0, 3.4);
+    scene.add(key, rim, fill);
+
+    // ----- textures -----
+    const finMap = canvasTex(T, 512, 256, (x, w, h) => {
+      x.fillStyle = '#c9cdd3'; x.fillRect(0, 0, w, h);
+      for (let i = 0; i < w; i += 3) { x.fillStyle = i % 6 ? 'rgba(74,82,96,.42)' : 'rgba(255,255,255,.4)'; x.fillRect(i, 0, 1, h); }
+      for (let j = 14; j < h; j += 32) { x.fillStyle = 'rgba(176,108,66,.5)'; x.fillRect(0, j, w, 3); }
+    });
+    finMap.wrapS = finMap.wrapT = T.RepeatWrapping; finMap.repeat.set(2.6, 2.6); finMap.anisotropy = aniso;
+    const finBump = canvasTex(T, 256, 8, (x, w, h) => { for (let i = 0; i < w; i += 4) { x.fillStyle = '#fff'; x.fillRect(i, 0, 2, h); x.fillStyle = '#000'; x.fillRect(i + 2, 0, 2, h); } }, false);
+    finBump.wrapS = finBump.wrapT = T.RepeatWrapping; finBump.repeat.set(7, 1);
+    const PW = 256, PH = 512, FX = 16, FY = 18, PITCH = 13, GAP = 5;
+    const louverMap = canvasTex(T, PW, PH, (x, w, h) => {
+      x.fillStyle = '#f1efeb'; x.fillRect(0, 0, w, h);
+      for (let y = FY; y < h - FY; y += PITCH) {
+        const gr = x.createLinearGradient(0, y, 0, y + PITCH - GAP); gr.addColorStop(0, '#fbfaf8'); gr.addColorStop(1, '#cfcac2');
+        x.fillStyle = gr; x.fillRect(FX, y, w - 2 * FX, PITCH - GAP);
+        x.fillStyle = '#55524d'; x.fillRect(FX, y + PITCH - GAP, w - 2 * FX, GAP);
+        x.fillStyle = '#8f8a82'; x.fillRect(FX, y + PITCH - GAP, w - 2 * FX, 1);
+      }
+      x.strokeStyle = 'rgba(0,0,0,.08)'; x.lineWidth = 2; x.strokeRect(FX - 1, FY - 1, w - 2 * FX + 2, h - 2 * FY + 2);
+    });
+    louverMap.anisotropy = aniso;
+    const louverBump = canvasTex(T, PW, PH, (x, w, h) => {
+      x.fillStyle = '#fff'; x.fillRect(0, 0, w, h);
+      for (let y = FY; y < h - FY; y += PITCH) { const gr = x.createLinearGradient(0, y, 0, y + PITCH); gr.addColorStop(0, '#d8d8d8'); gr.addColorStop(.62, '#8a8a8a'); gr.addColorStop(.7, '#151515'); gr.addColorStop(1, '#151515'); x.fillStyle = gr; x.fillRect(FX, y, w - 2 * FX, PITCH); }
+    }, false);
+    const shadowTex = canvasTex(T, 256, 256, (x, w, h) => {
+      const gr = x.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+      gr.addColorStop(0, 'rgba(0,0,0,.6)'); gr.addColorStop(.45, 'rgba(0,0,0,.4)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      x.fillStyle = gr; x.fillRect(0, 0, w, h);
+    });
+    const grainBump = canvasTex(T, 256, 256, (x, w, h) => {      // fine speckle for the pad and cast parts
+      const d = x.createImageData(w, h); let s = 7;
+      for (let i = 0; i < d.data.length; i += 4) { s = (s * 16807) % 2147483647; const v = 110 + (s % 120); d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+      x.putImageData(d, 0, 0);
+    }, false);
+    grainBump.wrapS = grainBump.wrapT = T.RepeatWrapping; grainBump.repeat.set(4, 4);
+    const brushed = canvasTex(T, 256, 256, (x, w, h) => {        // brushed metal: fine streaks along one axis
+      x.fillStyle = '#888'; x.fillRect(0, 0, w, h); let s = 3;
+      for (let j = 0; j < h; j++) { s = (s * 16807) % 2147483647; const v = 96 + (s % 96); x.fillStyle = `rgb(${v},${v},${v})`; x.fillRect(0, j, w, 1); }
+    }, false);
+    brushed.wrapS = brushed.wrapT = T.RepeatWrapping;
+
+    // ----- materials: painted steel, galvanised and brushed metal, copper and brass in their true colours -----
+    const paint = new T.MeshPhysicalMaterial({ color: 0xedeae5, roughness: .48, metalness: 0, clearcoat: .35, clearcoatRoughness: .4 });
+    const paintGrey = new T.MeshPhysicalMaterial({ color: 0xd9d5ce, roughness: .55, metalness: 0, clearcoat: .2, clearcoatRoughness: .5 });
+    const louver = new T.MeshStandardMaterial({ map: louverMap, bumpMap: louverBump, bumpScale: 1.2, side: T.DoubleSide, roughness: .55, metalness: 0 });
+    const graphite = new T.MeshStandardMaterial({ color: 0x2b2e35, roughness: .5, metalness: .45 });
+    const blade = new T.MeshPhysicalMaterial({ color: 0x25282e, roughness: .42, metalness: .3, clearcoat: .25, clearcoatRoughness: .5 });
+    const wire = new T.MeshStandardMaterial({ color: 0x23262c, roughness: .36, metalness: .72 });
+    const baseMat = new T.MeshStandardMaterial({ color: 0x4a4d54, roughness: .78, metalness: .1, bumpMap: grainBump, bumpScale: .25 });
+    const padMat = new T.MeshStandardMaterial({ color: 0x9d9c99, roughness: .96, metalness: 0, bumpMap: grainBump, bumpScale: .9 });
+    const rubber = new T.MeshStandardMaterial({ color: 0x18191c, roughness: .92, metalness: 0 });
+    const foam = new T.MeshStandardMaterial({ color: 0x1d1e21, roughness: .98, metalness: 0, bumpMap: grainBump, bumpScale: .5 });
+    const navy = new T.MeshPhysicalMaterial({ color: 0x1D2F6B, roughness: .36, metalness: .2, clearcoat: .7, clearcoatRoughness: .25 });
+    const copper = new T.MeshStandardMaterial({ color: 0xdf9a72, roughness: .26, metalness: 1 });
+    const brass = new T.MeshStandardMaterial({ color: 0xd4b06a, roughness: .32, metalness: 1 });
+    const galv = new T.MeshPhysicalMaterial({ color: 0xc3c7cc, roughness: .44, metalness: .9, roughnessMap: brushed, anisotropy: .5 });
+    const steel = new T.MeshPhysicalMaterial({ color: 0xd9dce0, roughness: .28, metalness: 1, roughnessMap: brushed, anisotropy: .7 });
+    const alu = new T.MeshStandardMaterial({ map: finMap, bumpMap: finBump, bumpScale: .6, roughness: .42, metalness: .55 });
+    const board = new T.MeshStandardMaterial({ color: 0x2f6b4a, roughness: .6, metalness: .1 });
+    const plastic = new T.MeshStandardMaterial({ color: 0x141518, roughness: .55, metalness: .05 });
+    const ivory = new T.MeshStandardMaterial({ color: 0xe9e4d8, roughness: .6, metalness: 0 });
+    const wireMat = c => new T.MeshStandardMaterial({ color: c, roughness: .6, metalness: 0 });
+
+    const V = (x, y, z) => new T.Vector3(x, y, z);
+    const mesh = (geo, mat, x = 0, y = 0, z = 0) => { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; return m; };
+    const rod = (a, b, r, mat, seg = 10) => { const d = new T.Vector3().subVectors(b, a), m = mesh(new T.CylinderGeometry(r, r, d.length(), seg), mat);
+      m.position.copy(a).addScaledVector(d, .5); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); return m; };
+    const tube = (pts, r, mat, seg = 56) => mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p => V(...p)), false, 'catmullrom', .35), seg, r, 12), mat);
+    const cyl = (r, h, mat, x, y, z, seg = 28, r2 = r) => mesh(new T.CylinderGeometry(r2, r, h, seg), mat, x, y, z);
+    const cylX = (r, h, mat, x, y, z, seg = 24) => { const m = cyl(r, h, mat, x, y, z, seg); m.rotation.z = Math.PI / 2; return m; };
+
+    const PADH = .095;                                            // pad plus rubber feet
+    const unit = new T.Group(); unit.position.y = PADH; scene.add(unit);
+    const parts = {}; ['base', ...GROUPS].forEach(k => { parts[k] = new T.Group(); unit.add(parts[k]); });
+    const S = .9, HALF = S / 2;
+
+    // composite pad and rubber feet
+    scene.add(mesh(new RBox(1.24, .07, 1.24, 4, .012), padMat, 0, .035, 0));
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) scene.add(mesh(new RBox(.1, .03, .1, 2, .008), rubber, sx * .36, .082, sz * .36));
+
+    // ----- base pan, service valves and the line set -----
+    const BS = parts.base;
+    BS.add(mesh(new RBox(S + .05, .065, S + .05, 4, .016), baseMat, 0, .0325, 0));
+    BS.add(mesh(new RBox(.06, .2, .3, 3, .01), paint, HALF + .005, .165, .12));                 // valve bracket at the service corner
+    const SV = [[.07, .016], [.18, .0095]];                                                      // [z, tube radius]: vapour line, liquid line
+    for (const [z, r] of SV) {
+      BS.add(cylX(r * 2.1, .07, brass, HALF + .075, .15, z, 6));                                  // hex valve body
+      BS.add(cylX(r * 1.5, .03, brass, HALF + .125, .15, z, 20));                                 // flare nut
+      BS.add(cyl(r * 1.15, .05, brass, HALF + .075, .19, z, 16));                                 // stem cap
+      const port = cyl(r * .8, .04, brass, HALF + .075, .15, z + r * 2.4, 12); port.rotation.x = Math.PI / 2; BS.add(port);
+    }
+    const X1 = HALF + .34, GY = -PADH + .012;
+    const pathV = [[HALF + .13, .15, .07], [HALF + .24, .15, .07], [X1, .15, -.02], [X1, .15, -.3], [X1, .13, -.52], [X1 + .02, .02, -.66], [X1 + .02, GY, -.7]];
+    const pathL = [[HALF + .13, .15, .18], [HALF + .28, .15, .18], [X1 + .08, .15, .06], [X1 + .08, .15, -.3], [X1 + .08, .13, -.5], [X1 + .09, .02, -.62], [X1 + .09, GY, -.66]];
+    BS.add(tube(pathV, .016, copper, 80));
+    BS.add(tube(pathV.slice(2), .031, foam, 64));                                                 // insulation on the larger line
+    BS.add(tube(pathL, .0095, copper, 80));
+    BS.add(cyl(.085, .03, baseMat, X1 + .05, GY + .012, -.68, 28));                               // sleeve where the lines go to the house
+
+    // ----- compressor, accumulator, reversing valve and their copper -----
+    const C = parts.comp, CX = -.1, CZ = .02;
+    C.add(cyl(.15, .022, graphite, CX, .076, CZ, 36, .14));
+    for (let i = 0; i < 3; i++) { const a = i * Math.PI * 2 / 3 + .5; C.add(cyl(.024, .03, rubber, CX + Math.cos(a) * .135, .08, CZ + Math.sin(a) * .135, 16)); }
+    C.add(mesh(new T.CapsuleGeometry(.115, .2, 12, 40), navy, CX, .3, CZ));
+    const seam = mesh(new T.TorusGeometry(.1165, .005, 8, 64), navy, CX, .36, CZ); seam.rotation.x = Math.PI / 2; C.add(seam);
+    const band = mesh(new T.TorusGeometry(.1165, .004, 8, 64), graphite, CX, .2, CZ); band.rotation.x = Math.PI / 2; C.add(band);
+    C.add(mesh(new RBox(.085, .08, .05, 3, .014), plastic, CX, .31, CZ + .125));                  // terminal cover
+    const plate = mesh(new T.PlaneGeometry(.07, .045), ivory, CX + .095, .3, CZ + .068); plate.rotation.y = .95; C.add(plate);   // blank nameplate
+    C.add(mesh(new T.CapsuleGeometry(.045, .14, 8, 28), navy, .11, .225, .14));                   // accumulator
+    C.add(cyl(.047, .012, graphite, .11, .12, .14, 24));
+    // reversing valve: brass body, one port on top, three below, pilot valve and solenoid coil
+    const VX = .1, VY = .6, VZ = 0;
+    C.add(cylX(.024, .15, brass, VX, VY, VZ, 28));
+    C.add(cylX(.0255, .012, copper, VX - .078, VY, VZ, 28)); C.add(cylX(.0255, .012, copper, VX + .078, VY, VZ, 28));
+    C.add(cyl(.011, .05, copper, VX, VY + .04, VZ, 14));
+    for (const dx of [-.045, 0, .045]) C.add(cyl(.011, .045, copper, VX + dx, VY - .04, VZ, 14));
+    C.add(cylX(.009, .07, brass, VX - .01, VY + .012, VZ + .034, 16));                            // pilot valve
+    C.add(mesh(new RBox(.04, .042, .034, 2, .006), plastic, VX - .055, VY + .014, VZ + .036));    // solenoid coil
+    C.add(tube([[VX + .02, VY + .012, VZ + .034], [VX + .06, VY + .03, VZ + .03], [VX + .078, VY + .02, VZ + .012]], .0028, copper, 16));
+    C.add(tube([[VX - .02, VY + .004, VZ + .034], [VX - .05, VY - .02, VZ + .04], [VX - .078, VY - .012, VZ + .014]], .0028, copper, 16));
+    C.add(tube([[VX + .005, VY + .004, VZ + .034], [VX + .01, VY - .03, VZ + .03], [VX, VY - .05, VZ + .012]], .0028, copper, 16));
+    // discharge: compressor top to the valve's top port
+    C.add(tube([[CX, .5, CZ], [CX, .6, CZ], [CX + .04, .69, CZ], [VX - .05, .71, VZ], [VX, .69, VZ], [VX, VY + .06, VZ]], .011, copper));
+    // suction: valve centre port to the accumulator, accumulator to the compressor
+    C.add(tube([[VX, VY - .06, VZ], [VX, .5, VZ + .02], [.11, .42, .12], [.11, .34, .14]], .011, copper));
+    C.add(tube([[.11, .125, .14], [.06, .1, .15], [-.01, .13, .12], [-.03, .24, .1]], .009, copper, 32));
+    // to the coil (open joint once the coil lifts away) and to the vapour service valve
+    C.add(tube([[VX - .045, VY - .06, VZ], [VX - .05, .5, -.03], [-.02, .46, -.16], [-.2, .45, -.27], [-.27, .45, -.3]], .011, copper));
+    C.add(cylX(.015, .024, brass, -.275, .45, -.3, 16).rotateY(.35));
+    C.add(tube([[VX + .045, VY - .06, VZ], [VX + .06, .5, .01], [.27, .36, .05], [.36, .2, .07], [HALF - .03, .15, .07]], .011, copper));
+    C.add(tube([[HALF - .03, .15, .18], [.3, .13, .2], [.1, .11, .29], [-.16, .11, .32], [-.26, .14, .32]], .0085, copper, 40));   // liquid line stub to the coil
+    C.add(cylX(.012, .02, brass, -.265, .14, .32, 14));
+
+    // ----- coil: aluminium fins on four sides, copper return bends at two corners, headers -----
+    const K = parts.coil, CI = HALF - .055, CH = .74, CY = .08 + CH / 2;
+    const finGeoA = new T.BoxGeometry(2 * CI, CH, .02), finGeoB = new T.BoxGeometry(.02, CH, 2 * CI);
+    K.add(mesh(finGeoA, alu, 0, CY, CI), mesh(finGeoA, alu, 0, CY, -CI), mesh(finGeoB, alu, CI, CY, 0), mesh(finGeoB, alu, -CI, CY, 0));
+    const bendGeo = new T.TorusGeometry(.016, .0046, 8, 16, Math.PI);
+    for (let i = 0; i < 13; i++) { const y = .12 + i * .054;
+      const b = mesh(bendGeo, copper, -CI - .006, y, CI + .014); b.rotation.set(0, Math.PI / 4, Math.PI / 2); K.add(b);
+      const b2 = mesh(bendGeo, copper, CI + .006, y + .027, -CI - .014); b2.rotation.set(0, Math.PI / 4 + Math.PI, Math.PI / 2); K.add(b2); }
+    K.add(rod(V(-CI + .045, .1, CI - .03), V(-CI + .045, .8, CI - .03), .012, copper, 14));      // vapour header
+    K.add(rod(V(-CI + .08, .1, CI - .03), V(-CI + .08, .6, CI - .03), .007, copper, 12));        // liquid header
+    for (let i = 0; i < 6; i++) K.add(rod(V(-CI + .045, .16 + i * .11, CI - .03), V(-CI + .045, .16 + i * .11, CI - .008), .005, copper, 8));
+    K.add(mesh(new T.BoxGeometry(2 * CI + .034, .02, 2 * CI + .034), galv, 0, .08, 0));
+    K.add(mesh(new T.BoxGeometry(2 * CI + .034, .014, 2 * CI + .034), galv, 0, .08 + CH, 0));
+
+    // ----- electrical: control plate with the run capacitor, contactor and defrost board -----
+    const EL = parts.elec, EX = .3, EY = .36, EZ = -.14;
+    EL.add(mesh(new RBox(.014, .34, .3, 2, .004), galv, EX, EY, EZ));
+    const CAPX = EX + .046, CAPY = EY - .03, CAPZ = EZ + .08;
+    EL.add(cyl(.036, .15, steel, CAPX, CAPY, CAPZ, 40));                                          // capacitor can
+    EL.add(cyl(.0372, .006, steel, CAPX, CAPY + .072, CAPZ, 40)); EL.add(cyl(.03, .008, plastic, CAPX, CAPY + .078, CAPZ, 32));
+    for (const [dx, dz] of [[-.014, -.012], [.014, -.012], [0, .016]]) EL.add(mesh(new T.BoxGeometry(.006, .02, .012), brass, CAPX + dx, CAPY + .09, CAPZ + dz));
+    const strap = mesh(new T.TorusGeometry(.0375, .0035, 6, 40, Math.PI), galv, CAPX - .001, CAPY - .01, CAPZ); strap.rotation.set(Math.PI / 2, 0, -Math.PI / 2); EL.add(strap);
+    const CNX = EX + .034, CNY = EY + .05, CNZ = EZ - .07;
+    EL.add(mesh(new RBox(.055, .075, .06, 2, .006), plastic, CNX, CNY, CNZ));                    // contactor
+    EL.add(mesh(new RBox(.02, .05, .04, 2, .004), ivory, CNX + .03, CNY, CNZ));
+    for (const dy of [-.03, .03]) for (const dz of [-.018, .018]) EL.add(cylX(.006, .008, steel, CNX + .03, CNY + dy, CNZ + dz, 10));
+    EL.add(mesh(new T.BoxGeometry(.006, .1, .12), board, EX + .011, EY - .1, EZ - .07));         // defrost board
+    for (let i = 0; i < 4; i++) EL.add(mesh(new T.BoxGeometry(.012, .016, .016), plastic, EX + .02, EY - .13 + (i % 2) * .05, EZ - .1 + (i >> 1) * .06));
+    const wc = [0xb3261e, 0xd6a514, 0x1a1a1c, 0x2550a8];
+    [[-.014, -.012, -.03, -.018], [.014, -.012, .03, -.018], [0, .016, .03, .018]].forEach(([dx, dz, cy, cz], i) =>
+      EL.add(tube([[CAPX + dx, CAPY + .1, CAPZ + dz], [CAPX + dx, CAPY + .15, CAPZ + dz - .02], [CNX + .05, CNY + cy + .05, CNZ + cz + .06], [CNX + .036, CNY + cy, CNZ + cz]], .0034, wireMat(wc[i]), 28)));
+    EL.add(tube([[CNX + .036, CNY - .03, CNZ + .018], [CNX + .06, CNY - .09, CNZ + .03], [EX + .03, EY - .15, EZ - .02], [EX + .018, EY - .16, EZ - .06]], .0034, wireMat(wc[3]), 28));
+
+    // ----- cabinet: rounded corner posts, louvred side panels, corner service panel -----
+    const B = parts.cab, PY = .065 + .4, PHH = .78;
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) B.add(mesh(new RBox(.085, .8, .085, 4, .03), paint, sx * (HALF - .035), PY, sz * (HALF - .035)));
+    const pg = new T.PlaneGeometry(S - .07, PHH);
+    const side = (x, z, ry) => { const m = mesh(pg, louver, x, PY, z); m.rotation.y = ry; return m; };
+    B.add(side(0, HALF - .02, 0), side(0, -HALF + .02, Math.PI), side(HALF - .02, 0, Math.PI / 2), side(-HALF + .02, 0, -Math.PI / 2));
+    B.add(mesh(new RBox(S + .01, .035, S + .01, 3, .012), paint, 0, .085, 0));
+    B.add(mesh(new RBox(S + .004, .022, S + .004, 3, .008), paint, 0, .852, 0));
+    const panel = new T.Group(); B.add(panel);
+    panel.add(mesh(new RBox(.026, .5, .3, 3, .01), paint, HALF - .005, .5, .25));
+    panel.add(mesh(new T.PlaneGeometry(.1, .06), navy, HALF + .009, .63, .3).rotateY(Math.PI / 2));
+    for (const [y, z] of [[.28, .13], [.28, .37], [.72, .13], [.72, .37]]) panel.add(cylX(.008, .006, steel, HALF + .01, y, z, 12));
+
+    // ----- fan: motor with end bell and mounting arms, shaft, hub with navy cap, three pitched blades -----
+    const F = parts.fan, FY0 = .8, rotor = new T.Group(); rotor.position.y = FY0; F.add(rotor);
+    F.add(cyl(.064, .085, graphite, 0, FY0 + .075, 0, 36));
+    F.add(cyl(.066, .008, steel, 0, FY0 + .05, 0, 36)); F.add(cyl(.066, .008, steel, 0, FY0 + .1, 0, 36));
+    F.add(cyl(.05, .014, galv, 0, FY0 + .124, 0, 32, .04));
+    F.add(cyl(.009, .06, steel, 0, FY0 + .02, 0, 12));
+    for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + Math.PI / 4; F.add(rod(V(Math.cos(a) * .06, FY0 + .105, Math.sin(a) * .06), V(Math.cos(a) * .365, FY0 + .088, Math.sin(a) * .365), .0058, wire, 10)); }
+    rotor.add(cyl(.055, .045, graphite, 0, 0, 0, 32, .05));
+    rotor.add(mesh(new T.SphereGeometry(.03, 24, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), navy, 0, -.022, 0));
+    const bs = new T.Shape(); bs.moveTo(.045, -.028);
+    bs.bezierCurveTo(.13, -.075, .27, -.12, .33, -.06); bs.quadraticCurveTo(.355, .02, .31, .075); bs.bezierCurveTo(.22, .1, .12, .065, .045, .03); bs.closePath();
+    const bladeGeo = new T.ExtrudeGeometry(bs, { depth: .004, bevelEnabled: true, bevelThickness: .002, bevelSize: .002, bevelSegments: 2, curveSegments: 28 });
+    bladeGeo.rotateX(-Math.PI / 2);
+    for (let i = 0; i < 3; i++) { const piv = new T.Group(); piv.rotation.y = i * Math.PI * 2 / 3; const bl = mesh(bladeGeo, blade); bl.rotation.x = .38; piv.add(bl); rotor.add(piv); }
+
+    // ----- top cover with discharge opening, domed wire guard with spokes, navy centre badge -----
+    const P = parts.top, TY = .865;
+    const ts = new T.Shape(), R = .05, A = HALF + .005;
+    ts.moveTo(-A + R, -A); ts.lineTo(A - R, -A); ts.absarc(A - R, -A + R, R, -Math.PI / 2, 0); ts.lineTo(A, A - R); ts.absarc(A - R, A - R, R, 0, Math.PI / 2);
+    ts.lineTo(-A + R, A); ts.absarc(-A + R, A - R, R, Math.PI / 2, Math.PI); ts.lineTo(-A, -A + R); ts.absarc(-A + R, -A + R, R, Math.PI, Math.PI * 1.5);
+    const hole = new T.Path(); hole.absarc(0, 0, .37, 0, Math.PI * 2, true); ts.holes.push(hole);
+    const topGeo = new T.ExtrudeGeometry(ts, { depth: .018, bevelEnabled: true, bevelThickness: .008, bevelSize: .008, bevelSegments: 3, curveSegments: 72 });
+    topGeo.rotateX(-Math.PI / 2);
+    P.add(mesh(topGeo, paint, 0, TY, 0));
+    const rimT = mesh(new T.TorusGeometry(.372, .012, 12, 96), paintGrey, 0, TY + .026, 0); rimT.rotation.x = Math.PI / 2; P.add(rimT);
+    const dome = r => TY + .03 + .05 * (1 - (r / .37) ** 2);
+    for (let r = .075; r <= .36; r += .0235) { const ring = mesh(new T.TorusGeometry(r, .003, 6, 120), wire, 0, dome(r), 0); ring.rotation.x = Math.PI / 2; P.add(ring); }
+    for (let i = 0; i < 8; i++) {
+      const a = i * Math.PI / 4, pts = [];
+      for (let k = 0; k <= 6; k++) { const r = .06 + (.31 * k) / 6; pts.push([Math.cos(a) * r, dome(r) - .004, Math.sin(a) * r]); }
+      P.add(tube(pts, .0045, wire, 24));
+    }
+    P.add(cyl(.075, .016, wire, 0, dome(0) - .004, 0, 40));
+    P.add(cyl(.05, .006, navy, 0, dome(0) + .007, 0, 40));
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) P.add(cyl(.009, .006, steel, sx * (HALF - .04), TY + .029, sz * (HALF - .04), 12));
+
+    // ground: soft contact shadow plus the key light's shadow
+    const contact = new T.Mesh(new T.PlaneGeometry(2.3, 2.3), new T.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: .5 }));
+    contact.rotation.x = -Math.PI / 2; contact.position.y = .001; scene.add(contact);
+    const ground = new T.Mesh(new T.PlaneGeometry(12, 12), new T.ShadowMaterial({ opacity: .07 }));
+    ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+
+
+    // where each named part's gold marker sits (local to that part's group)
+    const ANCH = { top: [parts.top, .2, .9, .3], fan: [parts.fan, .2, .8, .16], cab: [parts.cab, .12, .5, HALF - .01], coil: [parts.coil, .1, .45, CI + .012], comp: [parts.comp, CX + .06, .36, CZ + .1] };
+    const camera = new T.PerspectiveCamera(26, 1, .1, 60), v = new T.Vector3(), D = Math.PI / 180;
+    return {
+      resize() { renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); },
+      update(p, E, e, yawDeg, active) {
+        GROUPS.forEach((k) => { parts[k].position.y = LIFT[k] * e[k]; });
+        panel.position.x = .24 * e.cab; panel.position.y = -.04 * e.cab;
+        parts.elec.position.x = .34 * e.elec; parts.elec.position.z = .1 * e.elec;
+        rotor.rotation.y = -p * Math.PI * 9;
+        unit.updateMatrixWorld(true);
+        // frame what is actually there: the assembled unit fills the stage like the photograph, then the view pulls back as it opens
+        const ph = phone(), tf = Math.tan(camera.fov * D / 2), aspect = W / H, topY = PADH + .95 + LIFT.top * e.top;
+        const k0 = ease(clamp(E * 2.2)), availH = lerp(ph ? 1.2 : 1.3, ph ? .86 : .8, k0), availW = ph ? lerp(1.08, .82, k0) : lerp(.7, .36, k0);
+        const d = Math.max((topY * .5 + .1) / (tf * availH), .86 / (tf * aspect * availW));
+        const az = (36 - 10 * E - yawDeg) * D, el = (29 - 14 * E) * D, cy = topY * .5 - .02;
+        camera.position.set(d * Math.cos(el) * Math.sin(az), cy + d * Math.sin(el), d * Math.cos(el) * Math.cos(az));
+        camera.lookAt(0, cy, 0);
+        camera.setViewOffset(W, H, (.5 - (ph ? .5 : lerp(.515, .47, ease(E)))) * W, (.5 - (ph ? lerp(.56, .5, k0) : lerp(.57, .54, k0))) * H, W, H);
+        renderer.render(scene, camera);
+        if (active < 0) return null;
+        const an = ANCH[ORDER[active]]; v.set(an[1], an[2], an[3]); an[0].localToWorld(v); v.project(camera);
+        return { x: (v.x * .5 + .5) * W, y: (-v.y * .5 + .5) * H };
+      }
+    };
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="en" data-season="heat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Alliance Heating &amp; Air Conditioning · Bridgeport, CT (demo: Colonia Zacamil look, round 4 “Tell us what’s wrong”)</title>
+<meta name="description" content="Tell Alliance Heating &amp; Air Conditioning what’s wrong: no heat, a cold room, a worrying boiler, no cooling. Repairs, maintenance and new systems across Fairfield County from Bridgeport.">
+<script>(function(){var d=document.documentElement;d.classList.add('js');var q=(location.search.match(/[?&]season=(heat|cool)\b/)||[])[1];var m=new Date().getMonth();d.setAttribute('data-season',q||((m>=9||m<=3)?'heat':'cool'));})()</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic:wdth@75..100&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Round 4 · "Tell us what's wrong": shared base (Colonia Zacamil type and paper, Alliance navy and red) ===== */
+:root{
+  --paper:#EBE6E0; --paper2:#DFD8CF; --ink:#1D2F6B; --red:#D3001F; --gold:#B48E46; --gold-l:#D4C19D;
+  --display:'League Gothic','Heathergreen',Impact,sans-serif;
+  --serif:'Newsreader','Reckless Neue',Georgia,serif;
+  --mono:'Roboto Mono',ui-monospace,monospace;
+  --ease-io:cubic-bezier(.645,.045,.355,1); --p3out:cubic-bezier(.215,.61,.355,1); --p4io:cubic-bezier(.77,0,.175,1);
+  --hdr:72px; --pad:30px;
+  /* season wash: warm in heating season, cool in cooling season (switched by html[data-season]) */
+  --sea:#C9733F; --seaL:#E8CDB8; --seaD:#6E3D29; --wash:#EDE3D8;
+}
+html[data-season=cool]{--sea:#3F6FA8; --seaL:#BFD0E2; --seaD:#22385F; --wash:#E1E6EA}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{font-family:var(--serif);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.disp{font-family:var(--display);font-stretch:75%;font-weight:400;text-transform:uppercase;line-height:.9}
+.mono{font-family:var(--mono);font-size:12px;line-height:15px;text-transform:uppercase;letter-spacing:.01em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:767px){:root{--hdr:60px;--pad:18px}}
+@media (pointer:coarse){.notouch{display:none!important}}
+@media (hover:hover) and (pointer:fine){.touch{display:none!important}}
+html[data-season=heat] .s-cool,html[data-season=cool] .s-heat{display:none!important}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* Header: frosted bar, wordmark left, Call and Book right (the only pair on screen) */
+.hdr{position:fixed;top:0;left:0;right:0;height:var(--hdr);z-index:600;display:flex;align-items:center;justify-content:space-between;padding:0 27px;
+  background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(10px) saturate(1.15);backdrop-filter:blur(10px) saturate(1.15);border-bottom:1px solid rgba(29,47,107,.16)}
+.hdr .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.hdr .brand img{height:30px;width:auto}
+.hdr .back{font-family:var(--mono);font-size:12px;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor}
+.hdr nav{display:flex;gap:10px}
+.pill{height:45px;border-radius:30px;display:flex;align-items:center;font-family:var(--mono);font-size:14px;line-height:18px;text-transform:uppercase;text-decoration:none;white-space:nowrap;position:relative;overflow:hidden;padding:0 20px}
+.pill .lbl{position:relative}
+.pill .lbl:after{content:"";position:absolute;left:50%;bottom:-13px;width:14px;height:6px;background:#fff;border-radius:12px 12px 0 0;transform:translate(-50%,120%);transition:transform .4s var(--ease-io)}
+.pill:hover .lbl:after,.pill:focus-visible .lbl:after{transform:translate(-50%,-2px)}
+.pill.call{background:rgba(211,0,31,.9);color:#fff}
+.pill.book{background:rgba(29,47,107,.88);color:var(--paper)}
+.pill .m{display:none}
+@media (max-width:767px){.hdr{padding:0 14px}.hdr .brand img{height:19px}.hdr nav{gap:7px}.pill{height:38px;font-size:12px;padding:0 14px}.pill .d{display:none}.pill .m{display:inline}.hdr .back{display:none}}
+
+/* the one extra action allowed inside an interactive piece (its result) */
+.pillbtn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;border-radius:30px;font-family:var(--mono);font-size:14px;line-height:18px;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.pillbtn.call{background:var(--red);color:#fff}.pillbtn.book{background:var(--ink);color:var(--paper)}
+@media (max-width:767px){.pillbtn{height:44px;font-size:13px;padding:0 20px}}
+
+/* reveals: hidden only once JS is running */
+html.js [data-rv]{opacity:0;transform:translateY(26px);transition:opacity .8s var(--p3out) var(--d,0s),transform .9s var(--p3out) var(--d,0s)}
+html.js [data-rv].in{opacity:1;transform:none}
+
+/* sections and reading type */
+.sec{padding:150px var(--pad);position:relative}
+@media (max-width:767px){.sec{padding:104px var(--pad)}}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:56px}
+.sec-head h2{font-size:min(125px,13vw);line-height:.86}
+@media (max-width:767px){.sec-head{flex-direction:column;align-items:flex-start;margin-bottom:34px;gap:12px}.sec-head h2{font-size:72px}}
+.stars{color:var(--gold);letter-spacing:.08em}
+
+/* frosted photographs behind reading sections (ready-blurred files, never a live blur) */
+.hasbg{position:relative;overflow:hidden;overflow:clip}
+.hasbg>*{position:relative;z-index:1}
+.hasbg>.fbg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.fbg img{position:absolute;left:0;top:-7%;width:100%;height:114%;object-fit:cover}
+.fbg .veil{position:absolute;inset:0}
+@keyframes drift{from{transform:translateY(-4.5%)}to{transform:translateY(4.5%)}}
+@supports (animation-timeline:view()){html.js [data-drift]{animation:drift linear both;animation-timeline:view()}}
+
+/* footer */
+.foot{padding:120px var(--pad) 30px;text-align:center;color:#F4F0EA}
+.foot .logo{height:86px;width:auto;margin:0 auto 30px;transform-origin:50% 100%}
+.foot .info{font-family:var(--mono);font-size:12px;line-height:20px;text-transform:uppercase}
+.foot nav{display:flex;justify-content:center;gap:28px;margin:30px 0 70px;font-family:var(--mono);font-size:13px;text-transform:uppercase}
+.foot nav a{text-decoration:none;border-bottom:1px solid currentColor}
+.foot .corners{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;line-height:13px;text-transform:uppercase;color:rgba(244,240,234,.8);text-align:left;gap:12px}
+.foot .fbg .veil{background:linear-gradient(to bottom,rgba(16,22,44,.72),rgba(16,22,44,.86))}
+@media (max-width:767px){.foot{padding:84px 20px 20px}.foot .logo{height:auto;width:100%;max-width:330px;margin:0 auto 24px}.foot .info{font-size:11px;line-height:18px}.foot nav{flex-wrap:wrap;gap:14px 22px;margin:26px 0 54px;font-size:12px}.foot .corners{flex-direction:column;gap:6px}}
+
+/* ===================== Home: "Tell us what's wrong" ===================== */
+body{background:var(--wash);transition:background-color .8s linear}
+main,.signoff{background:transparent}
+
+/* ---- film blocks: canvas frame sequences drawn over their poster (never <video>) ---- */
+.film{position:absolute;inset:0;overflow:hidden;background:#141a26}
+.film .fposter,.film canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.film .fposter{object-fit:cover}
+.film picture.fposter img{width:100%;height:100%;object-fit:cover;object-position:30% 50%}
+.has-film picture.fposter img{object-position:50% 50%}
+@media (orientation:portrait){.film picture.fposter img{object-position:40% 50%}}
+.film canvas{opacity:0;transition:opacity .4s linear}
+.film.ready canvas{opacity:1}
+
+/* ---- 1. First screen ---- */
+.hero{position:relative;height:100vh;height:100svh}
+html.js .hero{height:230vh;height:230svh}
+.hpin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip;background:#101626}
+.hgrade{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 90% at 8% 44%,rgba(9,14,32,.82) 0%,rgba(9,14,32,.62) 46%,rgba(9,14,32,0) 80%),linear-gradient(to bottom,rgba(9,14,32,.42) 0,rgba(9,14,32,0) 22%)}
+.side-r .hgrade{background:radial-gradient(ellipse 62% 78% at 88% 34%,rgba(9,14,32,.74) 0%,rgba(9,14,32,.5) 42%,rgba(9,14,32,0) 76%),linear-gradient(to bottom,rgba(9,14,32,.42) 0,rgba(9,14,32,0) 22%)}
+.htext{position:absolute;left:var(--pad);top:calc(var(--hdr) + 8vh);width:min(620px,44vw);color:#F7F3ED;z-index:2}
+.side-r .htext{left:auto;right:var(--pad)}
+.htext .kick{color:rgba(247,243,237,.9)}
+.hl{font-size:min(118px,8.2vw,12.6vh);line-height:.88;margin:16px 0 0;text-shadow:0 2px 30px rgba(6,10,24,.35)}
+.hl>span{display:block}
+.htext .sub{font-size:min(21px,2.6vh);line-height:1.3;margin-top:18px;max-width:540px;text-shadow:0 1px 12px rgba(6,10,24,.5)}
+.htext .rate{margin-top:14px;font-size:18px;line-height:24px;text-shadow:0 1px 10px rgba(6,10,24,.75),0 0 2px rgba(6,10,24,.5)}
+.htext .rate a{text-decoration:none;border-bottom:1px solid rgba(247,243,237,.45)}
+.htext .rate .stars{color:#E9C27F}
+.season{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;margin-top:22px;height:46px;width:250px;border-radius:30px;border:1px solid rgba(247,243,237,.55);background:rgba(9,14,32,.28)}
+.season button{position:relative;z-index:1;border:0;background:none;cursor:pointer;font-family:var(--mono);font-size:13px;text-transform:uppercase;color:#F7F3ED;transition:color .4s linear}
+.season .knob{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:30px;background:#F7F3ED;transition:transform .5s var(--ease-io),background-color .5s linear}
+html[data-season=cool] .season .knob{transform:translateX(100%)}
+html[data-season=heat] .season [data-s=heat],html[data-season=cool] .season [data-s=cool]{color:var(--ink)}
+.slabel{margin-top:10px;color:rgba(247,243,237,.82);font-size:11px}
+.cue{position:absolute;left:var(--pad);bottom:22px;color:rgba(247,243,237,.85);z-index:2}
+@media (max-width:767px){
+  .hgrade,.side-r .hgrade{background:linear-gradient(to bottom,rgba(9,14,32,.78) 0%,rgba(9,14,32,.6) 30%,rgba(9,14,32,.2) 46%,rgba(9,14,32,0) 56%),linear-gradient(to top,rgba(9,14,32,.6) 0%,rgba(9,14,32,0) 16%)}
+  .htext,.side-r .htext{left:var(--pad);right:var(--pad);top:calc(var(--hdr) + 14px);bottom:calc(16px + env(safe-area-inset-bottom));width:auto;display:flex;flex-direction:column}
+  .hl{font-size:min(48px,12.4vw);margin-top:8px}
+  .htext .sub{font-size:15px;line-height:19px;margin-top:8px}
+  .htext .rate{font-size:15px;margin-top:8px}
+  .season{margin-top:auto;height:42px;width:230px}
+  .slabel{font-size:10px;text-shadow:0 1px 6px rgba(6,10,24,.8)}
+  .cue{display:none}
+  /* the summer film's phone window holds the van's logo high in the frame, so in cooling season the words sit low, over the street */
+  html[data-season=cool] .htext{top:auto;justify-content:flex-end}
+  html[data-season=cool] .season{margin-top:14px}
+  html[data-season=cool] .hgrade{background:linear-gradient(to top,rgba(9,14,32,.9) 0%,rgba(9,14,32,.74) 30%,rgba(9,14,32,.25) 46%,rgba(9,14,32,0) 56%),linear-gradient(to bottom,rgba(9,14,32,.4) 0,rgba(9,14,32,0) 16%)}
+}
+
+/* ---- shared pinned stage ---- */
+.mo{position:relative}
+.mstage{position:relative;padding:calc(var(--hdr) + 20px) var(--pad) 30px}
+html.js .mstage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip;padding:var(--hdr) var(--pad) 0}
+.xticks{display:flex;gap:6px}
+.xticks i{display:block;width:30px;height:2px;background:var(--ink);opacity:.2;transition:opacity .3s linear}
+.xticks i.on{opacity:1}
+
+/* ---- 2. Tell us what's wrong: the thermostat as the page's control ---- */
+html.js .tst{height:470vh}
+.tst{background:radial-gradient(ellipse 50% 60% at 46% 52%,#F7F3EE 0%,rgba(247,243,238,0) 70%),var(--wash)}
+.tst .mstage{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,.9fr) minmax(0,1.1fr);column-gap:28px;align-items:center}
+.tlist{position:relative;z-index:2;align-self:center}
+.tlist>h2{margin-bottom:18px}
+.probs{display:flex;flex-direction:column;gap:2px}
+.tprob{display:flex;align-items:baseline;gap:12px;border:0;background:none;padding:0;cursor:pointer;text-align:left;color:var(--ink);transition:opacity .3s linear}
+.tprob .n{width:24px;flex-shrink:0;color:var(--sea)}
+.tprob .w{font-family:var(--display);font-stretch:75%;text-transform:uppercase;font-size:min(60px,6.6vh,4.1vw);line-height:.92}
+html.js .tprob{opacity:.24}
+html.js .tprob.on{opacity:1}
+.tprob:hover{opacity:.6}
+.tnums{display:none}
+.tseason{margin-top:22px;color:var(--ink)}
+.tseason .swap{border:0;background:none;cursor:pointer;font:inherit;text-transform:inherit;color:var(--sea);text-decoration:underline;text-underline-offset:4px;padding:6px 0}
+.tdial{position:relative;height:min(76vh,40vw);touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+.tdial.drag{cursor:grabbing}
+.tdial canvas,.tdial .still{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tdial .still{object-fit:contain}
+.tdial canvas{display:none}
+.gl-on .tdial canvas{display:block}.gl-on .tdial .still{display:none}
+.thint{position:absolute;left:0;right:0;bottom:-6px;text-align:center;pointer-events:none;opacity:.8}
+.tanss{display:grid;align-self:center}
+.tans{grid-area:1/1;transition:opacity .35s linear}
+html.js .tans{opacity:0;visibility:hidden;transition:opacity .35s linear,visibility 0s .35s}
+html.js .tans.on{opacity:1;visibility:visible;transition:opacity .35s linear}
+html:not(.js) .tans{grid-area:auto;margin-bottom:40px}
+.tph{position:relative}
+.tph img{width:100%;height:min(31vh,280px);object-fit:cover;border-radius:16px;box-shadow:0 16px 40px rgba(40,30,15,.16)}
+.tph figcaption{margin-top:8px;font-size:10.5px;opacity:.85}
+.tw{margin-top:14px}
+.tk{color:var(--sea);margin-bottom:6px}
+.means{font-size:min(16px,2vh);line-height:1.3;opacity:.78;margin-bottom:10px}
+.means .mono{font-size:10.5px}
+.tw .lbl{font-size:10.5px;margin-bottom:3px}
+.tw .do{font-size:min(21px,2.55vh);line-height:1.24;letter-spacing:-.008em}
+.rq{margin:12px 0 16px;padding-left:16px;border-left:2px solid var(--sea)}
+.rq p{font-size:min(16px,1.95vh);line-height:1.34;font-style:italic}
+.rq cite{display:block;font-style:normal;margin-top:6px;font-size:10.5px}
+@media (max-width:767px){
+  html.js .tst{height:500vh}
+  .tst .mstage{grid-template-columns:118px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:14px;align-items:start;padding-top:calc(var(--hdr) + 10px)}
+  .tdial{grid-area:1/1;height:128px;margin:-4px -6px 0 -8px}
+  .thint{display:none}
+  .tlist{grid-area:1/2;align-self:center}
+  .tlist>h2{margin-bottom:4px;font-size:10.5px}
+  .probs{display:grid}
+  .tprob{grid-area:1/1}
+  html.js .tprob{opacity:0;pointer-events:none}
+  html.js .tprob.on{opacity:1;pointer-events:auto}
+  .tprob .n{display:none}
+  .tprob .w{font-size:min(38px,10vw);line-height:.92}
+  html[data-season] .tnums{display:flex}
+  html[data-season=heat] .tnums.s-cool,html[data-season=cool] .tnums.s-heat{display:none}
+  .tnums{margin:2px 0 0 -10px}
+  .tnum{border:0;background:none;min-width:38px;height:36px;font-family:var(--mono);font-size:12px;color:var(--ink);opacity:.45;cursor:pointer}
+  .tnum.on{opacity:1;text-decoration:underline;text-underline-offset:5px;color:var(--sea)}
+  .tseason{margin-top:0;font-size:10px}
+  .tseason .swap{padding:4px 0}
+  .tanss{grid-area:2/1/3/3;align-self:start;margin-top:10px}
+  .tph img{height:20svh;border-radius:12px}
+  .tph figcaption{display:none}
+  .tw{margin-top:10px}
+  .tk{display:none}
+  .means{font-size:14px;line-height:18px;margin-bottom:8px}
+  .tw .do{font-size:16px;line-height:21px}
+  .rq{margin:10px 0 12px;padding-left:12px}
+  .rq p{font-size:14.5px;line-height:19px}
+}
+@media (max-width:767px) and (max-height:760px){.tph img{height:15svh}.means{display:none}}
+
+/* ---- 3. Why Alliance: the gauge film held at each reason ---- */
+html.js .why{height:400vh}
+.why .mstage{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);grid-template-rows:auto minmax(0,1fr) auto;column-gap:40px;padding-bottom:30px}
+html.js .why .mstage{padding:calc(var(--hdr) + 20px) var(--pad) 30px}
+.whead{grid-area:1/1}
+.whead h2{font-size:min(92px,10vh);line-height:.86;margin-top:12px}
+.wwin{grid-area:1/2/4/3;position:relative;border-radius:18px;overflow:hidden;min-height:340px;box-shadow:0 24px 60px rgba(30,24,14,.22)}
+.wteam{position:absolute;inset:0;opacity:0;margin:0}
+.wteam img{width:100%;height:100%;object-fit:cover}
+.wteam figcaption{position:absolute;left:16px;bottom:14px;color:var(--ink);background:rgba(240,236,230,.9);padding:8px 12px;border-radius:4px}
+.wstops{grid-area:2/1;display:grid;align-self:center}
+.wstop{grid-area:1/1}
+html.js .wstop{opacity:0;visibility:hidden;transition:opacity .35s linear,visibility 0s .35s}
+html.js .wstop.on{opacity:1;visibility:visible;transition:opacity .35s linear}
+html:not(.js) .wstop{grid-area:auto;margin-bottom:30px}
+.wstop .mono{color:var(--sea)}
+.wstop .fact{font-size:min(150px,16vh);line-height:.84;margin:8px 0 14px}
+.wstop .line{font-size:min(23px,2.8vh);line-height:1.26;max-width:520px}
+.wstop .rq{max-width:520px}
+.wstop .rq p{font-size:min(18px,2.2vh)}
+.why .xticks{grid-area:3/1}
+@media (max-width:767px){
+  html.js .why{height:420vh}
+  .why .mstage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 40svh minmax(0,1fr) auto;padding-bottom:14px}
+  html.js .why .mstage{padding:calc(var(--hdr) + 12px) var(--pad) 14px}
+  .whead h2{font-size:46px;margin-top:6px}
+  .whead h2 br{display:none}
+  .wwin{grid-area:2/1;min-height:0;margin-top:12px;border-radius:14px}
+  .wstops{grid-area:3/1;align-self:start;margin-top:14px}
+  .wstop .fact{font-size:64px;margin:4px 0 8px}
+  .wstop .line{font-size:16px;line-height:21px}
+  .wstop .rq p{font-size:14.5px;line-height:19px}
+  .why .xticks{grid-area:4/1}
+}
+
+/* ---- 4. What do you need? three chapters ordered by season ---- */
+.needs-head{padding-bottom:70px}
+.needs-head h2{font-size:min(125px,13vw);line-height:.86;margin-top:14px}
+.needs-head .sub{font-size:24px;line-height:1.28;max-width:640px;margin-top:22px}
+.needs{display:flex;flex-direction:column}
+html[data-season=cool] #ch-cool{order:-1}
+.ccurtain{position:relative;height:100vh;height:100svh}
+html.js .ccurtain{height:180vh;height:180svh}
+.cstage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip;display:flex;align-items:flex-end;justify-content:center}
+.cgrade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(14,12,10,.55) 0%,rgba(14,12,10,.18) 38%,rgba(14,12,10,0) 60%)}
+.cword{position:relative;z-index:2;color:#F6F1EA;font-size:min(560px,34vw,calc(90vw / var(--n) / .235));line-height:.8;padding-bottom:3vh;overflow:hidden}
+.cword .cw{display:flex}
+#ch-cool .cword,#ch-spec .cword{color:var(--ink)}
+#ch-cool .cgrade,#ch-spec .cgrade{background:linear-gradient(to top,rgba(240,236,230,.86) 0%,rgba(240,236,230,.6) 34%,rgba(240,236,230,0) 60%)}
+.cword .l{display:inline-block}
+html.js .cword .l{transform:translateY(105%)}
+.crows{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:60px;padding:110px var(--pad) 130px;align-items:start;
+  background-image:linear-gradient(rgba(29,47,107,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(29,47,107,.045) 1px,transparent 1px);background-size:48px 48px}
+.cph img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;box-shadow:0 18px 50px rgba(40,30,15,.18)}
+.cph figcaption{margin-top:10px}
+.rows{list-style:none;border-top:1px solid rgba(29,47,107,.35)}
+.rows li{display:grid;grid-template-columns:70px minmax(0,1fr);column-gap:10px;padding:26px 0 28px;border-bottom:1px solid rgba(29,47,107,.35)}
+.rows li .mono{grid-row:1/3;padding-top:10px;color:var(--sea)}
+.rows h4{font-size:min(68px,7vw);line-height:.9}
+.rows p{font-size:21px;line-height:1.3;margin-top:8px;max-width:560px}
+@media (max-width:767px){
+  .needs-head{padding-bottom:50px}.needs-head h2{font-size:58px}.needs-head .sub{font-size:18px}
+  html.js .ccurtain{height:160vh;height:160svh}
+  .cword{font-size:min(220px,calc(86vw / var(--n) / .235));padding-bottom:5vh}
+  .crows{grid-template-columns:minmax(0,1fr);gap:28px;padding:56px var(--pad) 72px}
+  .cph img{aspect-ratio:16/10}
+  .rows li{grid-template-columns:44px minmax(0,1fr);padding:18px 0 20px}
+  .rows li .mono{padding-top:6px;font-size:11px}
+  .rows h4{font-size:40px}
+  .rows p{font-size:16px;line-height:21px;margin-top:6px}
+}
+
+/* ---- 5. How a visit goes ---- */
+html.js .visit{height:330vh}
+.visit{background:var(--paper)}
+.visit .mstage{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:auto minmax(0,1fr);column-gap:50px}
+html.js .visit .mstage{padding:calc(var(--hdr) + 24px) var(--pad) 30px}
+.vhead h2{font-size:min(96px,10.5vh);line-height:.86;margin-top:12px}
+.vsteps{grid-area:2/1;list-style:none;align-self:center;border-top:1px solid rgba(29,47,107,.3)}
+.vstep{padding:20px 0 22px;border-bottom:1px solid rgba(29,47,107,.3);transition:opacity .35s linear}
+html.js .vstep{opacity:.28}
+html.js .vstep.on{opacity:1}
+.vstep .mono{color:var(--sea)}
+.vstep h3{font-size:min(56px,6.4vh);line-height:.92;margin:6px 0 6px}
+.vstep p{font-size:min(20px,2.5vh);line-height:1.28;max-width:520px}
+.vstack{grid-area:1/2/3/3;position:relative;margin:0 0 0;min-height:0}
+.vph{position:absolute;inset:0;margin:0;border-radius:18px;overflow:hidden;box-shadow:0 26px 70px rgba(30,24,14,.26);background:#F5F1EB;padding:12px 12px 0;display:flex;flex-direction:column;transform-origin:50% 100%}
+html.js .vph{transform:translate(0,112%)}
+html.js .vph:first-child{transform:none}
+.vph img{width:100%;flex:1;min-height:0;object-fit:cover;border-radius:10px}
+.vph figcaption{padding:12px 4px 14px;color:var(--ink)}
+.vph .dim{position:absolute;inset:0;background:#0d1220;opacity:0;pointer-events:none}
+@media (max-width:767px){
+  html.js .visit{height:340vh}
+  .visit .mstage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 40svh minmax(0,1fr)}
+  html.js .visit .mstage{padding:calc(var(--hdr) + 12px) var(--pad) 14px}
+  .vhead h2{font-size:46px;margin-top:6px}.vhead h2 br{display:none}
+  .vstack{grid-area:2/1;margin-top:12px}
+  .vsteps{grid-area:3/1;align-self:start;display:grid;border:0;margin-top:14px}
+  .vstep{grid-area:1/1;border:0;padding:0}
+  html.js .vstep{opacity:0}
+  html.js .vstep.on{opacity:1}
+  .vstep h3{font-size:40px}
+  .vstep p{font-size:16px;line-height:21px}
+  .vph{border-radius:14px;padding:8px 8px 0}.vph figcaption{padding:8px 2px 10px;font-size:10.5px}
+  .vstack{overflow:hidden;border-radius:14px}
+}
+
+/* ---- 6. Their work: large plates ---- */
+.work{background:var(--paper)}
+.work .sec-head .mono{max-width:300px;text-align:right}
+.plates{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:30px;align-items:start}
+.plate{margin:0}
+.plate .pw{overflow:hidden;border-radius:18px}
+.plate img{width:100%;object-fit:cover;border-radius:18px}
+.plate.sq{grid-column:1/8}.plate.sq img{aspect-ratio:1/1}
+.plate.tall{grid-column:8/13}.plate.tall img{aspect-ratio:3/4}
+.plate.tall+.plate.tall{grid-column:1/6;margin-top:30px}
+.plate.wide{grid-column:6/13;align-self:end}.plate.wide img{aspect-ratio:4/3}
+.plate figcaption{margin-top:12px;font-size:19px;line-height:1.3;max-width:520px}
+.plate figcaption .mono{display:block;margin-bottom:4px;color:var(--sea)}
+@keyframes plateIn{from{clip-path:inset(9% 7% 9% 7% round 18px);transform:scale(1.06)}to{clip-path:inset(0 0 0 0 round 18px);transform:none}}
+@supports (animation-timeline:view()){html.js .plate img{animation:plateIn linear both;animation-timeline:view();animation-range:entry 0% cover 42%}}
+@media (max-width:767px){
+  .work .sec-head .mono{text-align:left}
+  .plates{grid-template-columns:1fr 1fr;gap:18px 12px}
+  .plate.sq{grid-column:1/3}
+  .plate.tall,.plate.tall+.plate.tall{grid-column:auto;margin-top:0}
+  .plate.wide{grid-column:1/3}
+  .plate figcaption{font-size:15px;line-height:19px}
+  .plate.tall figcaption{font-size:14px;line-height:18px}
+  .plate img{border-radius:14px}
+}
+
+/* ---- the inside/ teaser ---- */
+.teaser{padding:0 var(--pad) 120px;background:var(--paper)}
+.tlink{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:center;gap:40px;text-decoration:none;border-top:1px solid rgba(29,47,107,.35);border-bottom:1px solid rgba(29,47,107,.35);padding:26px 0}
+.tpic img{width:100%;aspect-ratio:4/3;object-fit:contain;transition:transform .6s var(--p3out)}
+.tlink:hover .tpic img{transform:translate(0,-6px) rotate(-1.5deg)}
+.ttxt{display:flex;flex-direction:column;gap:10px}
+.ttxt .disp{font-size:min(72px,7vw);line-height:.9}
+.ttxt .tl{font-size:21px;line-height:1.3;max-width:620px}
+.ttxt .go{color:var(--sea)}
+@media (max-width:767px){.teaser{padding-bottom:80px}.tlink{grid-template-columns:110px minmax(0,1fr);gap:16px;padding:18px 0}.ttxt .disp{font-size:34px}.ttxt .tl{font-size:15px;line-height:19px}.ttxt{gap:6px}}
+
+/* ---- 7. Lower half: reviews, cost, area, questions (each with its own backdrop) ---- */
+.reviews .veil{background:linear-gradient(to bottom,var(--paper) 0,rgba(235,230,224,.62) 14%,rgba(235,230,224,.62) 88%,var(--wash) 100%)}
+.reviews .gl{text-decoration:none;border-bottom:1px solid currentColor}
+.feed{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 60px}
+.feed li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:20px;padding:30px 0;border-top:1px solid rgba(29,47,107,.35)}
+.feed time{color:var(--sea);padding-top:6px}
+.feed blockquote p{font-size:24px;line-height:1.3;letter-spacing:-.01em}
+.feed cite{display:block;font-style:normal;margin-top:14px}
+@media (max-width:767px){.feed{grid-template-columns:1fr}.feed li{grid-template-columns:1fr;gap:8px;padding:22px 0}.feed blockquote p{font-size:18px;line-height:24px}}
+
+.cost .veil{background:linear-gradient(to bottom,var(--wash) 0,rgba(214,193,152,.84) 16%,rgba(205,182,138,.86) 100%)}
+.ctop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:70px;align-items:end}
+.cost h2{font-size:min(125px,12vw);line-height:.86;margin:14px 0 26px}
+.cost .line{font-size:24px;line-height:1.3;max-width:560px}
+.cost blockquote{font-size:min(46px,4vw);line-height:1.12;letter-spacing:-.015em}
+.cost cite{display:block;font-style:normal;margin-top:22px}
+.cost .stars{color:var(--ink)}
+@media (max-width:767px){.ctop{grid-template-columns:1fr;gap:40px}.cost h2{font-size:64px}.cost .line{font-size:18px}.cost blockquote{font-size:28px}}
+
+.area .veil{background:linear-gradient(to bottom,rgba(205,182,138,.86) 0,rgba(228,226,220,.8) 18%,rgba(228,226,220,.74) 100%)}
+.arows{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-bottom:56px}
+.area .line{font-size:25px;line-height:1.28}
+.towns{list-style:none;display:flex;flex-wrap:wrap;gap:6px 0;font-family:var(--mono);font-size:13px;line-height:24px;text-transform:uppercase}
+.towns li:not(:last-child):after{content:"·";margin:0 10px;color:var(--sea)}
+.maphole{position:relative;height:58vh;min-height:360px;border-radius:18px;overflow:hidden;display:flex;align-items:center;justify-content:center;outline:1px solid rgba(29,47,107,.25);outline-offset:-1px}
+.maphole .mpic{position:absolute;inset:0}
+.maphole .mpic img{width:100%;height:100%;object-fit:cover;opacity:.55}
+.maphole:before{content:"";position:absolute;inset:26px;border:1px dashed rgba(29,47,107,.5);border-radius:10px;z-index:1}
+.maphole p{position:relative;z-index:1;background:rgba(235,230,224,.86);padding:10px 14px;border-radius:4px}
+@media (max-width:767px){.arows{grid-template-columns:1fr;gap:22px;margin-bottom:34px}.area .line{font-size:19px;line-height:24px}.towns{font-size:12px;line-height:21px}.maphole{height:46vh;min-height:280px}.maphole:before{inset:14px}}
+
+.faq{overflow:hidden;overflow:clip;background-color:var(--wash);background-image:linear-gradient(rgba(29,47,107,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(29,47,107,.05) 1px,transparent 1px);background-size:48px 48px}
+.faq .air{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.faq>*:not(.air){position:relative;z-index:1}
+.faq-list{border-top:1px solid rgba(29,47,107,.4);max-width:1100px}
+.faq-list details{border-bottom:1px solid rgba(29,47,107,.4)}
+.faq-list summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:90px 1fr 40px;align-items:center;padding:26px 0;font-size:30px;line-height:34px;letter-spacing:-.009em}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary .x{width:30px;height:30px;border-radius:50%;background:var(--ink);position:relative;justify-self:end}
+.faq-list summary .x:before,.faq-list summary .x:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.6px;background:var(--paper);transform:translate(-50%,-50%);transition:transform .4s var(--ease-io)}
+.faq-list summary .x:after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq-list details[open] summary .x:after{transform:translate(-50%,-50%) rotate(0)}
+.faq-list .a{padding:0 40px 30px 90px;font-size:20px;line-height:26px;max-width:900px}
+@media (max-width:767px){.faq-list summary{grid-template-columns:44px 1fr 34px;font-size:21px;line-height:25px;padding:20px 0}.faq-list .a{padding:0 0 22px 44px;font-size:17px;line-height:23px}}
+
+/* ---- sign-off: logo sheen and the proof row ---- */
+.signoff{padding:120px var(--pad) 130px;text-align:center;background:var(--wash);border-top:1px solid rgba(29,47,107,.18)}
+.signoff .lg{position:relative;width:min(760px,86vw);margin:0 auto}
+.signoff .lg img{width:100%}
+.sheen{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(../img/logo-color.png) center/100% 100% no-repeat;mask:url(../img/logo-color.png) center/100% 100% no-repeat;
+  background:linear-gradient(105deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.95) 50%,rgba(255,255,255,0) 58%);background-size:300% 100%;background-repeat:no-repeat;background-position:var(--sx,100%) 0}
+.proof{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:80px auto 0;max-width:1200px;border-top:1px solid rgba(29,47,107,.35)}
+.proof li{display:flex;flex-direction:column;align-items:center;gap:10px;padding:30px 10px 0}
+.proof li+li{border-left:1px solid rgba(29,47,107,.2)}
+.roll{position:relative;font-size:min(120px,10vw);line-height:1;height:1em;overflow:hidden;display:inline-flex}
+.roll .col span{text-align:center}
+.roll .col{display:flex;flex-direction:column}
+.roll .col span{display:block;height:1em}
+@media (max-width:767px){.signoff{padding:80px var(--pad) 90px}.proof{grid-template-columns:1fr 1fr;margin-top:50px}.proof li{padding:24px 6px}.proof li:nth-child(3){border-left:0}.proof li:nth-child(n+3){border-top:1px solid rgba(29,47,107,.2)}.roll{font-size:64px}.proof .mono{font-size:10.5px}}
+
+/* ---- closing photograph ---- */
+.closing{position:relative;height:100vh;height:100svh;overflow:hidden;overflow:clip;background:#101626}
+.closing .ph{position:absolute;inset:0}
+.closing .ph img{width:100%;height:100%;object-fit:cover}
+@keyframes slowIn{from{transform:scale(1.12)}to{transform:scale(1)}}
+@supports (animation-timeline:view()){html.js .closing .ph img{animation:slowIn linear both;animation-timeline:view();animation-range:entry 0% cover 60%}}
+.closing .grade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,12,28,.7) 0%,rgba(8,12,28,.34) 40%,rgba(8,12,28,0) 62%)}
+.closing .words{position:absolute;left:var(--pad);bottom:8vh;color:#F6F1EA}
+.closing .big{font-size:min(220px,17vw,24vh);line-height:.84}
+@media (max-width:767px){.closing .grade{background:linear-gradient(to top,rgba(8,12,28,.78) 0%,rgba(8,12,28,.3) 40%,rgba(8,12,28,0) 60%)}.closing .ph img{object-position:72% 50%}.closing .big{font-size:24vw}}
+@keyframes logoIn{from{transform:scale(.82);opacity:.2}to{transform:none;opacity:1}}
+@supports (animation-timeline:view()){html.js .foot .logo{animation:logoIn linear both;animation-timeline:view();animation-range:entry 0% cover 40%}}
+@media (max-width:767px) and (max-height:700px){html[data-season=cool] .htext .kick{display:none}}
+
+</style>
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="#top" aria-label="Alliance Heating &amp; Air Conditioning, home"><img src="../img/wordmark-color.png" alt="Alliance" width="2382" height="369"></a>
+  <nav aria-label="Contact">
+    <a class="pill call" href="tel:+12033359464"><span class="lbl"><span class="d">Call (203) 335-9464</span><span class="m">Call</span></span></a>
+    <a class="pill book" href="book/"><span class="lbl">Book online</span></a>
+  </nav>
+</header>
+<script type="application/json" id="films-json">{"about": "Alliance scroll films, Run 2 (2026-12-11). Made by make-film-frames.py from Flow Omni 1.2 Flash takes upscaled to 4K. Every set: 80 frames, NNN.webp (q64) + NNN.jpg, first/last.webp, poster.jpg, endblur.webp/jpg. -d 1280x720 full frame; -m 720x1280 phone window cut from the 4K frame along the path; -dh 1920x1080 and -mh 1080x1920 HD twins (WebP only, same frame numbers). <name>-poster.jpg = first frame 2560x1440; <name>-poster-m.jpg = its phone window 1080x1920. Log: media/flow/FLOW.md, Run 2.", "films": {"hero-winter": {"frames": 80, "folders": ["hero-winter-d", "hero-winter-m", "hero-winter-dh", "hero-winter-mh"], "sizes": {"d": "1280x720", "m": "720x1280", "dh": "1920x1080", "mh": "1080x1920"}, "webp_mb": {"d": 8.5, "m": 5.4}, "source": "media/flow/films/hero-winter-4k.mp4 (take t3, 192 frames at 24 fps)", "path": [[0, 0.44], [30, 0.42], [55, 0.34], [79, 0.28]], "stops": [], "notes": "Blue-hour dolly past the van's front corner toward the lit colonial; camera moves the whole way (snap to nearest frame, do not blend). Wrap correct in every checked frame. Phone window keeps the ALLIANCE logo in frame throughout; from about frame 70 the logo is as wide as the window, so its edges and the first phone digit touch the sides. Thin chimney smoke top centre (from the keyframe)."}, "hero-summer": {"frames": 80, "folders": ["hero-summer-d", "hero-summer-m", "hero-summer-dh", "hero-summer-mh"], "sizes": {"d": "1280x720", "m": "720x1280", "dh": "1920x1080", "mh": "1080x1920"}, "webp_mb": {"d": 16.4, "m": 12.0}, "source": "media/flow/films/hero-summer-4k.mp4 (take t3)", "path": [[0, 0.93], [30, 0.93], [55, 0.92], [79, 0.91]], "stops": [], "notes": "July push-in on the van, same front three-quarter angle. A near maple branch dips into the top-left corner around frames 20-40 (desktop only; outside the phone window). Heaviest set (leaf detail): 16 MB desktop WebP. Phone window holds the logo, phone number and website; the logo just fits the window around frames 15-25."}, "heat-room": {"frames": 80, "folders": ["heat-room-d", "heat-room-m", "heat-room-dh", "heat-room-mh"], "sizes": {"d": "1280x720", "m": "720x1280", "dh": "1920x1080", "mh": "1080x1920"}, "webp_mb": {"d": 3.4, "m": 4.7}, "source": "media/flow/films/heat-room-4k.mp4 (take t1)", "path": [[0, 0.76], [79, 0.76]], "stops": [], "loop": "Start and end keyframe are the same image (first-last difference under 1/255), so it can loop.", "notes": "Right-hand sheer billows strongly over the window: it starts lifting around frame 12, is largest over frames 20-40 and settles through frame 70; it stays on its rod. Locked framing with a slow push. Phone window: twelve-pane window, moving curtain and radiator."}, "cool-room": {"frames": 80, "folders": ["cool-room-d", "cool-room-m", "cool-room-dh", "cool-room-mh"], "sizes": {"d": "1280x720", "m": "720x1280", "dh": "1920x1080", "mh": "1080x1920"}, "webp_mb": {"d": 3.6, "m": 3.5}, "source": "media/flow/films/cool-room-4k.mp4 (take t4)", "path": [[0, 0.62], [79, 0.62]], "stops": [{"frame": 16, "what": "vane fully open (opens over frames 4-16)"}], "notes": "Wall unit's vane swings open (frames 4-16), then the sheer beside the window drifts, largest around frames 52-58, and settles. No vapour. Phone window: unit, sheer, window seat, hydrangeas."}, "pool": {"frames": 80, "folders": ["pool-d", "pool-m", "pool-dh", "pool-mh"], "sizes": {"d": "1280x720", "m": "720x1280", "dh": "1920x1080", "mh": "1080x1920"}, "webp_mb": {"d": 6.9, "m": 6.6}, "source": "media/flow/films/pool-4k-trim.mp4 = frames 0-112 of pool-4k.mp4 (take t3)", "path": [[0, 0.66], [79, 0.66]], "stops": [], "notes": "TRIMMED: the set uses only the first 113 of 192 frames. Every take morphs the pool's near deck over the water later (t3: frames 118-127), so the set ends at frame 112 with the glass clear from the bottom up and a light haze left in the upper panes; the fully clear end is not used. The camera moves forward; snap, do not blend. Phone window: the window wall and deck."}, "gauge": {"frames": 80, "folders": ["gauge-d", "gauge-m", "gauge-dh", "gauge-mh"], "sizes": {"d": "1280x720", "m": "720x1280", "dh": "1920x1080", "mh": "1080x1920"}, "webp_mb": {"d": 9.4, "m": 9.3}, "source": "media/flow/films/gauge-in-4k.mp4 (take t2) then gauge-sweep-4k.mp4 (take t3), joined with a 0.17 s crossfade (380 frames)", "path": [[0, 0.78], [10, 0.74], [22, 0.58], [34, 0.49], [79, 0.48]], "stops": [{"frame": 40, "what": "push-in ends; dial fills the frame, needle at far left"}, {"frame": 60, "what": "needle settled straight up (sweep frames 44-59, tiny overshoot near 58)"}], "notes": "Frames 0-4 nearly still, push-in 5-40. The needle's slim tip goes clockwise from the stop pin at lower left to 12 o'clock and passes over the word ALLIANCE (between I and A at rest). Frames 41-79 are a locked camera, so blending neighbours is fine there. At rest from frame 40 the dial is wider than the phone window; the window is centred on it."}}}</script>
+<main>
+<!-- First screen, season-led: the hero-winter film (heating) or the hero-summer film (cooling), scrubbed by scroll. -->
+<section class="hero" id="top" aria-label="Alliance Heating &amp; Air Conditioning, Bridgeport, Connecticut">
+  <div class="hpin">
+    <div class="film s-heat" data-film="hero-winter" data-anch=".42,.5" data-anchm=".5,.5"><picture class="fposter"><source media="(orientation: portrait)" srcset="../img/film/hero-winter-poster-m.jpg"><img src="../img/film/hero-winter-poster.jpg" alt="A winter evening: the Alliance van, and a warm, lit home at blue hour" width="2560" height="1440" fetchpriority="high" decoding="async"></picture><canvas aria-hidden="true"></canvas></div>
+    <div class="film s-cool" data-film="hero-summer" data-anch=".45,.5" data-anchm=".4,.5"><picture class="fposter"><source media="(orientation: portrait)" srcset="../img/film/hero-summer-poster-m.jpg"><img src="../img/film/hero-summer-poster.jpg" alt="The Alliance van parked on a leafy residential street" width="2560" height="1440" loading="lazy" decoding="async"></picture><canvas aria-hidden="true"></canvas></div>
+    <i class="hgrade" aria-hidden="true"></i>
+    <div class="htext">
+      <p class="mono kick">[ Heating &amp; cooling · Bridgeport, Connecticut ]</p>
+      <h1 class="disp hl"><span class="s-heat">Cold house?<br>Tell us what’s wrong.</span><span class="s-cool">Too warm inside?<br>Tell us what’s wrong.</span></h1>
+      <p class="rate"><a href="https://www.google.com/maps/place/Alliance+Heating+%26+Air+Conditioning/@41.187707,-73.1562719,17z/data=!4m6!3m5!1s0x89e80c4a50fb94a9:0xbe74398cc58fc5c9" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span> <b>4.8</b> on Google from <b>132</b> reviews</a></p>
+      <p class="sub"><span class="s-heat">No heat, a cold room, a boiler that worries you: Alliance Heating &amp; Air Conditioning looks after homes across Fairfield County from Bridgeport.</span><span class="s-cool">No cooling, a hot upstairs, sticky air: Alliance Heating &amp; Air Conditioning looks after homes across Fairfield County from Bridgeport.</span></p>
+      <div class="season" role="group" aria-label="Show heating or cooling first">
+        <button type="button" data-s="heat">Heating</button><button type="button" data-s="cool">Cooling</button><i class="knob" aria-hidden="true"></i>
+      </div>
+      <p class="mono slabel"><span class="s-heat">Showing heating first · switch to cooling</span><span class="s-cool">Showing cooling first · switch to heating</span></p>
+    </div>
+    <p class="mono cue" aria-hidden="true">[ Scroll ]</p>
+  </div>
+</section>
+<!-- Tell us what's wrong: the 3D thermostat is the page's control. Scroll, drag or tap it; each problem is answered as Alliance. -->
+<section class="mo tst" id="wrong" aria-labelledby="tst-h">
+  <div class="mstage">
+    <div class="tlist">
+      <h2 class="mono" id="tst-h">[ Tell us what’s wrong ]</h2>
+      <div class="probs s-heat"><button class="tprob on" type="button" data-i="0"><span class="n mono">01</span><span class="w">No heat</span></button><button class="tprob" type="button" data-i="1"><span class="n mono">02</span><span class="w">A cold room</span></button><button class="tprob" type="button" data-i="2"><span class="n mono">03</span><span class="w">A boiler that worries you</span></button><button class="tprob" type="button" data-i="3"><span class="n mono">04</span><span class="w">High bills</span></button><button class="tprob" type="button" data-i="4"><span class="n mono">05</span><span class="w">Time for a new system</span></button></div><div class="tnums s-heat"><button class="tnum on" type="button" data-i="0" aria-label="No heat">01</button><button class="tnum" type="button" data-i="1" aria-label="A cold room">02</button><button class="tnum" type="button" data-i="2" aria-label="A boiler that worries you">03</button><button class="tnum" type="button" data-i="3" aria-label="High bills">04</button><button class="tnum" type="button" data-i="4" aria-label="Time for a new system">05</button></div>
+      <div class="probs s-cool"><button class="tprob on" type="button" data-i="0"><span class="n mono">01</span><span class="w">No cooling</span></button><button class="tprob" type="button" data-i="1"><span class="n mono">02</span><span class="w">A hot upstairs</span></button><button class="tprob" type="button" data-i="2"><span class="n mono">03</span><span class="w">Damp, sticky air</span></button><button class="tprob" type="button" data-i="3"><span class="n mono">04</span><span class="w">High summer bills</span></button><button class="tprob" type="button" data-i="4"><span class="n mono">05</span><span class="w">Time for a new system</span></button></div><div class="tnums s-cool"><button class="tnum on" type="button" data-i="0" aria-label="No cooling">01</button><button class="tnum" type="button" data-i="1" aria-label="A hot upstairs">02</button><button class="tnum" type="button" data-i="2" aria-label="Damp, sticky air">03</button><button class="tnum" type="button" data-i="3" aria-label="High summer bills">04</button><button class="tnum" type="button" data-i="4" aria-label="Time for a new system">05</button></div>
+      <p class="mono tseason"><span class="s-heat">Showing heating problems · </span><span class="s-cool">Showing cooling problems · </span><button type="button" class="swap" data-swap><span class="s-heat">switch to cooling</span><span class="s-cool">switch to heating</span></button></p>
+    </div>
+    <div class="tdial" id="tdial" role="img" aria-label="A round wall thermostat. Its ring turns to the problem you pick.">
+      <img class="still" src="r4/still/thermostat.jpg" alt="" loading="lazy" width="840" height="1152">
+      <canvas aria-hidden="true"></canvas>
+      <p class="mono thint" aria-hidden="true"><span class="notouch">[ Scroll, drag or click the dial ]</span><span class="touch">[ Scroll or tap the dial ]</span></p>
+    </div>
+    <div class="tanss s-heat"><article class="tans on" aria-label="No heat">
+        <figure class="tph"><img src="../img/tech-furnace.jpg" alt="An Alliance technician at an open furnace, a meter lead in his hand" width="1080" height="1080" loading="lazy" decoding="async" style="object-position:35% 40%"><figcaption class="mono">[ An Alliance technician at an open furnace ]</figcaption></figure>
+        <div class="tw"><p class="mono tk"><span class="pn">01 / 05 · No heat</span></p>
+          <p class="means"><span class="mono">[ Usually ]</span> Usually one part has stopped: an igniter, a safety switch or a pump.</p>
+          <p class="mono lbl">[ What we do ]</p><p class="do">Call us any hour: we run 24/7 emergency service. A technician finds the cause, explains it in plain words, then does the repair.</p>
+          <blockquote class="rq"><p>“Very good customer service, also came out when we called them. Took care of the problem fast”</p><cite class="mono"><span class="stars" aria-label="5 stars">★★★★★</span> petrice D. · Google · a day ago</cite></blockquote>
+          <a class="pillbtn call" href="tel:+12033359464">Call (203) 335-9464</a></div>
+      </article>
+      <article class="tans" aria-label="A cold room">
+        <figure class="tph"><img src="../img/tech-furnace-2.jpg" alt="An Alliance technician kneeling at a furnace with a meter" width="1080" height="1080" loading="lazy" decoding="async" style="object-position:40% 45%"><figcaption class="mono">[ An Alliance technician taking readings ]</figcaption></figure>
+        <div class="tw"><p class="mono tk"><span class="pn">02 / 05 · A cold room</span></p>
+          <p class="means"><span class="mono">[ Usually ]</span> Usually air or hot water isn’t reaching that room evenly; the thermostat is rarely the cause.</p>
+          <p class="mono lbl">[ What we do ]</p><p class="do">We look at the whole house, not only the thermostat: ducts, radiators, zoning. Then we tell you plainly what will even it out, from a simple fix to a ductless unit for that one room.</p>
+          <blockquote class="rq"><p>“Most recently, they were able to diagnose and resolve an issue in five minutes that another large, reputable company insisted would require replacing all of the control components.”</p><cite class="mono"><span class="stars" aria-label="5 stars">★★★★★</span> Christopher C. · Google · a month ago</cite></blockquote>
+          <a class="pillbtn book" href="book/">Book online</a></div>
+      </article>
+      <article class="tans" aria-label="A boiler that worries you">
+        <figure class="tph"><img src="../img/boiler-service.jpg" alt="Two Alliance technicians working on an open high-efficiency boiler" width="1500" height="2000" loading="lazy" decoding="async" style="object-position:50% 35%"><figcaption class="mono">[ Alliance technicians at an open high-efficiency boiler ]</figcaption></figure>
+        <div class="tw"><p class="mono tk"><span class="pn">03 / 05 · A worrying boiler</span></p>
+          <p class="means"><span class="mono">[ Usually ]</span> Banging pipes, a drip or a climbing pressure gauge are early signs, worth a look before the cold sets in.</p>
+          <p class="mono lbl">[ What we do ]</p><p class="do">We service and repair boilers, show you what we found, and only suggest a new one when that is the honest answer.</p>
+          <blockquote class="rq"><p>“Buderus part replacement — They quickly decreed the issue, received the part and complete the job in less than one hour ! Very knowledgeable and efficient!”</p><cite class="mono"><span class="stars" aria-label="5 stars">★★★★★</span> Claudia C. · Google · a month ago</cite></blockquote>
+          <a class="pillbtn call" href="tel:+12033359464">Call (203) 335-9464</a></div>
+      </article>
+      <article class="tans" aria-label="High bills">
+        <figure class="tph"><img src="../img/old-boiler.jpg" alt="An old green oil boiler with red valves in a basement" width="1500" height="2000" loading="lazy" decoding="async" style="object-position:50% 55%"><figcaption class="mono">[ An old oil boiler with red valves ]</figcaption></figure>
+        <div class="tw"><p class="mono tk"><span class="pn">04 / 05 · High bills</span></p>
+          <p class="means"><span class="mono">[ Usually ]</span> Usually the system is running longer to do the same job.</p>
+          <p class="mono lbl">[ What we do ]</p><p class="do">A tune-up comes first: filter, burner and the whole system checked. If an old oil boiler is the cause, we can convert you to gas, propane or all-electric.</p>
+          <blockquote class="rq"><p>“We used to do business with another firm, and have switched to Alliance for ongoing maintenance. They are extremely responsive and do excellent work.”</p><cite class="mono"><span class="stars" aria-label="5 stars">★★★★★</span> Mark H. · Google · 2 months ago</cite></blockquote>
+          <a class="pillbtn book" href="book/">Book online</a></div>
+      </article>
+      <article class="tans" aria-label="Time for a new system">
+        <figure class="tph"><img src="../img/boiler-copper.jpg" alt="A new floor-standing boiler with clean copper piping in a basement" width="960" height="1280" loading="lazy" decoding="async" style="object-position:50% 50%"><figcaption class="mono">[ A new boiler with clean copper piping ]</figcaption></figure>
+        <div class="tw"><p class="mono tk"><span class="pn">05 / 05 · A new system</span></p>
+          <p class="means"><span class="mono">[ Usually ]</span> Repairs are adding up, or the system no longer keeps up on the coldest days.</p>
+          <p class="mono lbl">[ What we do ]</p><p class="do">We come out, look at the house and give you honest options in plain words. You choose; we install it cleanly and look after it.</p>
+          <blockquote class="rq"><p>“I got three quotes. He was the most professional and knowledgeable and was there when I called and when the installation was happening, he stopped by to make sure it was going smoothly.”</p><cite class="mono"><span class="stars" aria-label="5 stars">★★★★★</span> Joseph V. · Google · 6 months ago</cite></blockquote>
+          <a class="pillbtn book" href="book/">Book online</a></div>
+      </article></div>
+    <div class="tanss s-cool"><article class="tans on" aria-label="No cooling">
+        <figure class="tph"><img src="../img/tech-furnace.jpg" alt="An Alliance technician at an open furnace, a meter lead in his hand" width="1080" height="1080" loading="lazy" decoding="async" style="object-position:35% 40%"><figcaption class="mono">[ An Alliance technician at an open air handler ]</figcaption></figure>
+        <div class="tw"><p class="mono tk"><span class="pn">01 / 05 · No cooling</span></p>
+          <p class="means"><span class="mono">[ Usually ]</span> Air moving but not cold usually means low refrigerant, a failed capacitor or a blocked coil.</p>
+          <p class="mono lbl">[ What we do ]</p><p class="do">Call us any hour: we run 24/7 emergency service. A technician finds the cause, explains it in plain words, then does the repair.</p>
+          <blockquote class="rq"><p>“This year we had the experience of our air conditioning system having died. … Alliance who did a fabulous job in one day to restore our air-conditioning.”</p><cite class="mono"><span class="stars" aria-label="5 stars">★★★★★</span> Joseph K., Greenwich · Google · 4 months ago</cite></blockquote>
+          <a class="pillbtn call" href="tel:+12033359464">Call (203) 335-9464</a></div>
+      </article>
+      <article class="tans" aria-label="A hot upstairs">
+        <figure class="tph"><img src="../img/tech-furnace-2.jpg" alt="An Alliance technician kneeling at a furnace with a meter" width="1080" height="1080" loading="lazy" decoding="async" style="object-position:40% 45%"><figcaption class="mono">[ An Alliance technician taking readings ]</figcaption></figure>
+        <div class="tw"><p class="mono tk"><span class="pn">02 / 05 · A hot upstairs</span></p>
+          <p class="means"><span class="mono">[ Usually ]</span> Heat rises, and upstairs ducts are often too few or too long.</p>
+          <p class="mono lbl">[ What we do ]</p><p class="do">We check the ducts, the returns and the size of the system, then tell you plainly what will even it out, from a simple fix to a ductless mini-split upstairs.</p>
+          <blockquote class="rq"><p>“Most recently, they were able to diagnose and resolve an issue in five minutes that another large, reputable company insisted would require replacing all of the control components.”</p><cite class="mono"><span class="stars" aria-label="5 stars">★★★★★</span> Christopher C. · Google · a month ago</cite></blockquote>
+          <a class="pillbtn book" href="book/">Book online</a></div>
+      </article>
+      <article class="tans" aria-label="Damp, sticky air">
+        <figure class="tph"><img src="../img/poolpak-natatorium.jpg" alt="An indoor-pool dehumidification unit in a mechanical room, copper and PVC piping" width="1500" height="2000" loading="lazy" decoding="async" style="object-position:50% 45%"><figcaption class="mono">[ A pool-room dehumidifier Alliance looks after ]</figcaption></figure>
+        <div class="tw"><p class="mono tk"><span class="pn">03 / 05 · Sticky air</span></p>
+          <p class="means"><span class="mono">[ Usually ]</span> Air conditioning dries the air as it cools; when it can’t keep up, the house feels sticky.</p>
+          <p class="mono lbl">[ What we do ]</p><p class="do">We fit whole-house dehumidifiers and air purifiers, and we look after the machines that keep indoor pool rooms dry.</p>
+          <blockquote class="rq"><p>“We used to do business with another firm, and have switched to Alliance for ongoing maintenance. They are extremely responsive and do excellent work.”</p><cite class="mono"><span class="stars" aria-label="5 stars">★★★★★</span> Mark H. · Google · 2 months ago</cite></blockquote>
+          <a class="pillbtn book" href="book/">Book online</a></div>
+      </article>
+      <article class="tans" aria-label="High summer bills">
+        <figure class="tph"><img src="../img/training-class.jpg" alt="Alliance technicians in company shirts at a training session" width="1536" height="1536" loading="lazy" decoding="async" style="object-position:50% 60%"><figcaption class="mono">[ Alliance technicians at a training session ]</figcaption></figure>
+        <div class="tw"><p class="mono tk"><span class="pn">04 / 05 · High bills</span></p>
+          <p class="means"><span class="mono">[ Usually ]</span> A dirty coil or a clogged filter makes the system run all afternoon to keep up.</p>
+          <p class="mono lbl">[ What we do ]</p><p class="do">A cooling tune-up by a trained technician: coil cleaned, filter changed, the system checked end to end. A maintenance plan keeps it that way, if you want one.</p>
+          <blockquote class="rq"><p>“Alliance has helped us out with both repairing our Central Air System and prepping our Natural Gas Boiler this year. Both technicians were very professional and personable. They were also helpful and open in explaining what they were doing, why they were doing it, etc.”</p><cite class="mono"><span class="stars" aria-label="5 stars">★★★★★</span> Ryan M. · Google · 2 months ago</cite></blockquote>
+          <a class="pillbtn book" href="book/">Book online</a></div>
+      </article>
+      <article class="tans" aria-label="Time for a new system">
+        <figure class="tph"><img src="../img/crew-three.jpg" alt="Three Alliance crew members in front of an Alliance backdrop" width="1080" height="1350" loading="lazy" decoding="async" style="object-position:50% 30%"><figcaption class="mono">[ Three of the Alliance crew ]</figcaption></figure>
+        <div class="tw"><p class="mono tk"><span class="pn">05 / 05 · A new system</span></p>
+          <p class="means"><span class="mono">[ Usually ]</span> Repairs are adding up, or the system no longer keeps up on the hottest days.</p>
+          <p class="mono lbl">[ What we do ]</p><p class="do">We come out, look at the house and give you honest options in plain words, heat pumps and ductless included. You choose; we install it cleanly.</p>
+          <blockquote class="rq"><p>“I got three quotes. He was the most professional and knowledgeable and was there when I called and when the installation was happening, he stopped by to make sure it was going smoothly.”</p><cite class="mono"><span class="stars" aria-label="5 stars">★★★★★</span> Joseph V. · Google · 6 months ago</cite></blockquote>
+          <a class="pillbtn book" href="book/">Book online</a></div>
+      </article></div>
+  </div>
+</section>
+<script type="application/json" id="tst-data">{"heat": {"cols": ["#F3A06B", "#F0B77E", "#EFA36E", "#E9C27F", "#F2C9A0"], "disp": [{"top": "HEAT \u00b7 CALLING", "big": "58\u00b0", "bot": "SET 70\u00b0 \u00b7 CALL ALLIANCE", "arc": [0.18, 0.52], "icon": "flame"}, {"top": "BEDROOM", "big": "62\u00b0", "bot": "HALL 70\u00b0 \u00b7 BOOK A VISIT", "arc": [0.3, 0.56], "icon": "house"}, {"top": "BOILER", "big": "CHECK", "bot": "BANGS \u00b7 DRIPS \u00b7 CALL ALLIANCE", "arc": [0.0, 0.7], "icon": "gauge"}, {"top": "RUN TIME TODAY", "big": "19 H", "bot": "SET 70\u00b0 \u00b7 BOOK A TUNE-UP", "arc": [0.05, 0.92], "icon": "clock"}, {"top": "TIME FOR A", "big": "NEW", "bot": "BOOK AN ESTIMATE", "arc": [0.4, 1.0], "icon": "house"}]}, "cool": {"cols": ["#8EC5F2", "#9FD0EE", "#9DDCD3", "#B5CFF0", "#C3DDF3"], "disp": [{"top": "COOL \u00b7 CALLING", "big": "84\u00b0", "bot": "SET 72\u00b0 \u00b7 CALL ALLIANCE", "arc": [0.5, 0.82], "icon": "snow"}, {"top": "UPSTAIRS", "big": "81\u00b0", "bot": "DOWNSTAIRS 72\u00b0 \u00b7 BOOK A VISIT", "arc": [0.42, 0.74], "icon": "house"}, {"top": "INDOOR HUMIDITY", "big": "68%", "bot": "BOOK A VISIT", "arc": [0.0, 0.68], "icon": "drop"}, {"top": "RUN TIME TODAY", "big": "16 H", "bot": "SET 72\u00b0 \u00b7 BOOK A TUNE-UP", "arc": [0.05, 0.8], "icon": "clock"}, {"top": "TIME FOR A", "big": "NEW", "bot": "BOOK AN ESTIMATE", "arc": [0.4, 1.0], "icon": "house"}]}}</script>
+<!-- Why Alliance: the gauge film (ALLIANCE on its dial) holds at each reason; the last stop opens onto the real team. -->
+<section class="mo why" id="why" aria-labelledby="why-h">
+  <div class="mstage">
+    <div class="whead"><p class="mono">[ Why Alliance ]</p><h2 class="disp" id="why-h">Why people <br>stay with us.</h2></div>
+    <div class="wwin">
+      <div class="film" data-film="gauge" data-blend="1" data-blendfrom="40" data-anch=".62,.5" data-anchm=".62,.5"><picture class="fposter"><source media="(orientation: portrait)" srcset="../img/film/gauge-poster-m.jpg"><img src="../img/film/gauge-poster.jpg" alt="A copper refrigerant line and a brass service valve with a round gauge on a cedar-shingle wall" width="2560" height="1440" loading="lazy" decoding="async"></picture><canvas aria-hidden="true"></canvas></div>
+      <figure class="wteam"><img src="../img/team-building.jpg" alt="The Alliance team, about fifty people in grey company shirts, in front of their stone-and-clapboard building" width="2000" height="1293" loading="lazy" decoding="async" style="object-position:50% 60%"><figcaption class="mono">[ The Alliance team ]</figcaption></figure>
+    </div>
+    <div class="wstops"><div class="wstop on"><p class="mono">[ 01 / 04 ]</p><p class="fact disp">Since 1979</p><p class="line">A Bridgeport company since 1979, with customers who have stayed for decades.</p><blockquote class="rq"><p>“Alliance has been my Heating and AC service company for 45 years, in three different homes and my office. Their service and sales departments are professional, honest and reliable.”</p><cite class="mono"><span class="stars" aria-label="5 stars">★★★★★</span> Richard G. · Google · a month ago</cite></blockquote></div><div class="wstop"><p class="mono">[ 02 / 04 ]</p><p class="fact disp">BBB A+</p><p class="line">Rated A+ by the Better Business Bureau, and accredited since 2013.</p><blockquote class="rq"><p>“Alliance is first rate. They’re professional and punctual. We’d been through two HVAC companies which screwed up repeatedly. Alliance has been much better and documents all their work in detail.”</p><cite class="mono"><span class="stars" aria-label="5 stars">★★★★★</span> J F · Google · a month ago</cite></blockquote></div><div class="wstop"><p class="mono">[ 03 / 04 ]</p><p class="fact disp">Licensed</p><p class="line">Licensed for heating and cooling work in Connecticut: HVAC license HTG.0401809-S1.</p><blockquote class="rq"><p>“Alliance’s Mr. Matthew “Matt” Wright came, saw, worked, worked, worked, worked and worked, acquitting himself perfectly with many HVAC maintenance tasks.”</p><cite class="mono"><span class="stars" aria-label="5 stars">★★★★★</span> Ricard dlR. · Google · a week ago</cite></blockquote></div><div class="wstop"><p class="mono">[ 04 / 04 ]</p><p class="fact disp">The team</p><p class="line">The people behind every visit, outside their own building.</p><blockquote class="rq"><p>“Shout out to this Company and their amazing service tech. She did a fantastic job - friendly, and was clearly skilled!”</p><cite class="mono"><span class="stars" aria-label="5 stars">★★★★★</span> Michael R. · Google · 3 months ago</cite></blockquote></div></div>
+    <div class="xticks" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+<!-- What do you need? Services by need: heating first in heating season, cooling first in cooling season. Chapter films: heat-room, cool-room, pool. -->
+<section class="needs-sec" id="services" aria-labelledby="needs-h">
+  <header class="needs-head sec"><p class="mono" data-rv>[ What do you need? ]</p><h2 class="disp" id="needs-h" data-rv style="--d:.08s">Heat, cool,<br>or something special.</h2>
+  <p class="sub" data-rv style="--d:.16s"><span class="s-heat">It’s heating season, so heating comes first. Every service is ours: repaired, tuned up or installed by Alliance.</span><span class="s-cool">It’s cooling season, so cooling comes first. Every service is ours: repaired, tuned up or installed by Alliance.</span></p></header>
+  <div class="needs">
+  <article class="chap" id="ch-heat" aria-label="Heating">
+    <div class="ccurtain"><div class="cstage">
+      <div class="film" data-film="heat-room" data-blend="1" data-anch="0.62,.5"><picture class="fposter"><source media="(orientation: portrait)" srcset="../img/film/heat-room-poster-m.jpg"><img src="../img/film/heat-room-poster.jpg" alt="A cast-iron radiator under a window on a snowy evening, a sheer curtain, the room lit warm" width="2560" height="1440" loading="lazy" decoding="async"></picture><canvas aria-hidden="true"></canvas></div>
+      <i class="cgrade" aria-hidden="true"></i>
+      <h3 class="cword disp" style="--n:7" aria-label="Heating"><span class="cw" aria-hidden="true"><span class="l" style="--i:0">H</span><span class="l" style="--i:1">E</span><span class="l" style="--i:2">A</span><span class="l" style="--i:3">T</span><span class="l" style="--i:4">I</span><span class="l" style="--i:5">N</span><span class="l" style="--i:6">G</span></span></h3>
+    </div></div>
+    <div class="crows">
+      <figure class="cph" data-rv><img src="../img/oil-burner.jpg" alt="An old blue oil boiler with a red burner" width="1055" height="1055" loading="lazy" decoding="async" style="object-position:50% 50%"><figcaption class="mono">[ An oil boiler and burner, the kind we convert ]</figcaption></figure>
+      <ol class="rows"><li data-rv><span class="mono">[ 01 ]</span><h4 class="disp">Heating repair</h4><p>Furnaces and boilers diagnosed and fixed, the cause explained before we start.</p></li><li data-rv><span class="mono">[ 02 ]</span><h4 class="disp">Energy conversion</h4><p>Oil to gas, oil to propane, or all-electric, planned with you and installed cleanly.</p></li><li data-rv><span class="mono">[ 03 ]</span><h4 class="disp">Geothermal</h4><p>Ground-source heating and cooling, installed and looked after.</p></li></ol>
+    </div>
+  </article>
+  <article class="chap" id="ch-cool" aria-label="Cooling">
+    <div class="ccurtain"><div class="cstage">
+      <div class="film" data-film="cool-room" data-blend="1" data-anch="0.70,.5"><picture class="fposter"><source media="(orientation: portrait)" srcset="../img/film/cool-room-poster-m.jpg"><img src="../img/film/cool-room-poster.jpg" alt="A bright white room in summer with a wall-mounted ductless unit above a window seat" width="2560" height="1440" loading="lazy" decoding="async"></picture><canvas aria-hidden="true"></canvas></div>
+      <i class="cgrade" aria-hidden="true"></i>
+      <h3 class="cword disp" style="--n:7" aria-label="Cooling"><span class="cw" aria-hidden="true"><span class="l" style="--i:0">C</span><span class="l" style="--i:1">O</span><span class="l" style="--i:2">O</span><span class="l" style="--i:3">L</span><span class="l" style="--i:4">I</span><span class="l" style="--i:5">N</span><span class="l" style="--i:6">G</span></span></h3>
+    </div></div>
+    <div class="crows">
+      <figure class="cph" data-rv><img src="../img/condensers-four.jpg" alt="Four central-air condensers on a pad beside an old stone building" width="1500" height="2000" loading="lazy" decoding="async" style="object-position:50% 60%"><figcaption class="mono">[ Four condensers, set level beside a stone building ]</figcaption></figure>
+      <ol class="rows"><li data-rv><span class="mono">[ 01 ]</span><h4 class="disp">Air conditioning</h4><p>Central air repaired, tuned up or replaced before the heat arrives.</p></li><li data-rv><span class="mono">[ 02 ]</span><h4 class="disp">Heat pumps &amp; ductless</h4><p>Heating and cooling in one efficient system, mini-splits for the rooms ducts never reached.</p></li><li data-rv><span class="mono">[ 03 ]</span><h4 class="disp">Indoor air quality</h4><p>Humidifiers, dehumidifiers and air purifiers, so every room feels right.</p></li></ol>
+    </div>
+  </article>
+  <article class="chap" id="ch-spec" aria-label="Specialty">
+    <div class="ccurtain"><div class="cstage">
+      <div class="film" data-film="pool" data-anch="0.70,.5"><picture class="fposter"><source media="(orientation: portrait)" srcset="../img/film/pool-poster-m.jpg"><img src="../img/film/pool-poster.jpg" alt="An indoor pool room in winter, its wall of windows fogged, then clearing" width="2560" height="1440" loading="lazy" decoding="async"></picture><canvas aria-hidden="true"></canvas></div>
+      <i class="cgrade" aria-hidden="true"></i>
+      <h3 class="cword disp" style="--n:9" aria-label="Specialty"><span class="cw" aria-hidden="true"><span class="l" style="--i:0">S</span><span class="l" style="--i:1">P</span><span class="l" style="--i:2">E</span><span class="l" style="--i:3">C</span><span class="l" style="--i:4">I</span><span class="l" style="--i:5">A</span><span class="l" style="--i:6">L</span><span class="l" style="--i:7">T</span><span class="l" style="--i:8">Y</span></span></h3>
+    </div></div>
+    <div class="crows">
+      <figure class="cph" data-rv><img src="../img/tech-pumps.jpg" alt="An Alliance technician working on red pump and motor assemblies" width="2000" height="1500" loading="lazy" decoding="async" style="object-position:45% 50%"><figcaption class="mono">[ An Alliance technician on commercial pumps and motors ]</figcaption></figure>
+      <ol class="rows"><li data-rv><span class="mono">[ 01 ]</span><h4 class="disp">Specialty climates</h4><p>Exact climates for wine cellars, indoor pools, stables, collector cars, museums and more.</p></li><li data-rv><span class="mono">[ 02 ]</span><h4 class="disp">Commercial HVAC</h4><p>Rooftop units, building controls, fit-outs and maintenance plans for businesses.</p></li></ol>
+    </div>
+  </article>
+  </div>
+</section>
+<!-- How a visit goes: three steps, each a real photo dealt onto the stack as you scroll. -->
+<section class="mo visit" id="visit" aria-labelledby="visit-h">
+  <div class="mstage">
+    <div class="vhead"><p class="mono">[ How a visit goes ]</p><h2 class="disp" id="visit-h">Three steps, <br>no surprises.</h2></div>
+    <ol class="vsteps"><li class="vstep on"><span class="mono">[ Step 01 ]</span><h3 class="disp">Call, text or book.</h3><p>Tell us what’s going on and where.</p></li><li class="vstep"><span class="mono">[ Step 02 ]</span><h3 class="disp">We come out and explain.</h3><p>Honest options in plain words; we only suggest what you actually need.</p></li><li class="vstep"><span class="mono">[ Step 03 ]</span><h3 class="disp">Done properly.</h3><p>Shoe covers on, workspace left clean, and a maintenance plan if you want one.</p></li></ol>
+    <div class="vstack"><figure class="vph" style="--k:0"><img src="../img/van-side-logo.jpg" alt="The side of an Alliance van: the logo, “Design · Sales · Installation · Service” and 203-335-9464" width="2000" height="1563" loading="lazy" decoding="async" style="object-position:30% 55%"><figcaption class="mono">[ The number on every van: (203) 335-9464 ]</figcaption></figure><figure class="vph" style="--k:1"><img src="../img/hd/van-rear-quarter.jpg" alt="A silver Alliance van, rear quarter, under a blue sky" width="2560" height="2227" loading="lazy" decoding="async" style="object-position:55% 60%"><figcaption class="mono">[ An Alliance van on its way out ]</figcaption></figure><figure class="vph" style="--k:2"><img src="../img/van-back.jpg" alt="The rear doors of an Alliance van with the phone number and website" width="1285" height="2000" loading="lazy" decoding="async" style="object-position:50% 45%"><figcaption class="mono">[ The number is on the back, too, for next time ]</figcaption></figure></div>
+  </div>
+</section>
+<!-- Their work: the real job photos, large, with true captions. -->
+<section class="sec work" id="work" aria-labelledby="work-h">
+  <div class="sec-head"><h2 class="disp" id="work-h" data-rv>Our work,<br>up close</h2><p class="mono" data-rv style="--d:.1s">[ Real jobs · photographed by the team ]</p></div>
+  <div class="plates"><figure class="plate sq" data-plate><img src="../img/boiler-room-white.jpg" alt="A boiler room with white piping, grey boilers and a green circulator pump" width="1536" height="1536" loading="lazy" decoding="async" style="object-position:50% 50%"><figcaption><span class="mono">[ Boiler room ]</span>Grey boilers, white piping run square, a green circulator pump.</figcaption></figure><figure class="plate tall" data-plate><img src="../img/combi-boiler-service.jpg" alt="An Alliance technician servicing an opened wall-hung boiler" width="1500" height="2000" loading="lazy" decoding="async" style="object-position:50% 40%"><figcaption><span class="mono">[ Service visit ]</span>A wall-hung boiler opened up for its service.</figcaption></figure><figure class="plate tall" data-plate><img src="../img/boiler-room-twin.jpg" alt="Two grey high-efficiency boilers with white venting in a commercial mechanical room" width="1500" height="2000" loading="lazy" decoding="async" style="object-position:50% 55%"><figcaption><span class="mono">[ Commercial ]</span>Two high-efficiency boilers and their venting in a commercial mechanical room.</figcaption></figure><figure class="plate wide" data-plate><img src="../img/training-room.jpg" alt="Alliance technicians in a classroom training session" width="2000" height="1500" loading="lazy" decoding="async" style="object-position:50% 50%"><figcaption><span class="mono">[ Training ]</span>Technicians in a training session, learning the next thing.</figcaption></figure></div>
+</section>
+
+<!-- One short teaser low on the page: the lessons live on inside/. -->
+<section class="teaser" id="inside-teaser" aria-labelledby="ti-h">
+  <a class="tlink" href="inside/">
+    <span class="tpic"><img src="r3/still/boiler.jpg" alt="" width="1400" height="1338" loading="lazy" decoding="async" style="object-position:50% 50%"></span>
+    <span class="ttxt"><span class="mono">[ For the curious ]</span><span class="disp" id="ti-h">Inside the equipment we service</span><span class="tl">Take a boiler, a heat pump and a pool-room dehumidifier apart, one part at a time.</span><span class="go mono">Open the guide →</span></span>
+  </a>
+</section>
+<!-- Reviews: the newest on Google, dated, on a frosted photograph -->
+<section class="sec hasbg reviews" id="reviews" aria-labelledby="rv-h">
+  <div class="fbg" aria-hidden="true"><img src="../img/gen/air-bedroom-frost.jpg" alt="" loading="lazy" decoding="async" width="1600" height="900" data-drift><i class="veil"></i></div>
+  <div class="sec-head"><h2 class="disp" id="rv-h" data-rv>Newest<br>on Google</h2><a class="mono gl" href="https://www.google.com/maps/place/Alliance+Heating+%26+Air+Conditioning/@41.187707,-73.1562719,17z/data=!4m6!3m5!1s0x89e80c4a50fb94a9:0xbe74398cc58fc5c9" rel="noopener" data-rv style="--d:.1s">[ Read every review on Google → ]</a></div>
+  <ol class="feed"><li data-rv style="--d:0.00s"><time class="mono">Dec 10, 2026</time><blockquote><p>“I was able to get an appointment for HVAC maintenance on the day that was convenient for me. Service person was prompt and professional. He answered some questions I had. I was very pleased with the service.”</p><cite class="mono"><span class="stars" aria-label="5 stars">★★★★★</span> Mary C. · Google</cite></blockquote></li><li data-rv style="--d:0.06s"><time class="mono">Dec 9, 2026</time><blockquote><p>“I’ve been a client for almost 25 years and I have received tremendous service. I have NEVER been disappointed with care given to me.”</p><cite class="mono"><span class="stars" aria-label="5 stars">★★★★★</span> Ellen L. · Google</cite></blockquote></li><li data-rv style="--d:0.12s"><time class="mono">Nov 2026</time><blockquote><p>“Very communicative from the front office to the service technician. They are very easy to work with”</p><cite class="mono"><span class="stars" aria-label="5 stars">★★★★★</span> David F. · Google</cite></blockquote></li><li data-rv style="--d:0.18s"><time class="mono">Oct 2026</time><blockquote><p>“We recently had a particularly tricky problem with one of our rooftop units and Alliance got it fixed. They respond to requests and questions quickly and knowledgeably.”</p><cite class="mono"><span class="stars" aria-label="5 stars">★★★★★</span> Community Synagogue of Rye · Google</cite></blockquote></li></ol>
+</section>
+
+<!-- What it costs: gold frost over the mechanical room -->
+<section class="sec hasbg cost" id="cost" aria-labelledby="cost-h">
+  <div class="fbg" aria-hidden="true"><img src="../img/gen/mech-room-frost.jpg" alt="" loading="lazy" decoding="async" width="1600" height="900" data-drift><i class="veil"></i></div>
+  <div class="ctop">
+    <div data-rv><p class="mono">[ What it costs ]</p><h2 class="disp" id="cost-h">The price,<br>before the work.</h2>
+      <p class="line">Every recommendation comes with transparent pricing before work starts. Financing is available through Synchrony for new systems.</p></div>
+    <blockquote data-rv style="--d:.15s">“Alliance did not submit the lowest estimate but the premium was worth it for peace of mind.”<cite class="mono"><span class="stars" aria-label="5 stars">★★★★★</span> Daphne · Google · 2 months ago</cite></blockquote>
+  </div>
+</section>
+
+<!-- Where we work: the coast from the air, the towns, the map slot -->
+<section class="sec hasbg area" id="area" aria-labelledby="area-h">
+  <div class="fbg" aria-hidden="true"><img src="../img/gen/coast-aerial-frost.jpg" alt="" loading="lazy" decoding="async" width="1600" height="900" data-drift><i class="veil"></i></div>
+  <div class="sec-head"><h2 class="disp" id="area-h" data-rv>Where we work</h2></div>
+  <div class="arows">
+    <p class="line" data-rv>Based in Bridgeport and across Connecticut, especially Fairfield and New Haven counties, plus Westchester, Putnam and Dutchess counties in New York.</p>
+    <ul class="towns" data-rv style="--d:.1s"><li>Bridgeport</li><li>Fairfield</li><li>Westport</li><li>Norwalk</li><li>Darien</li><li>Stamford</li><li>Greenwich</li><li>Danbury</li><li>Trumbull</li></ul>
+  </div>
+  <div class="maphole" data-rv><span class="mpic"><img src="../img/gen/coast-aerial.jpg" srcset="../img/gen/coast-aerial-m.jpg 1200w, ../img/gen/coast-aerial.jpg 2560w" sizes="(max-width:767px) 100vw, 90vw" alt="The Fairfield County shoreline from the air at golden hour" width="2560" height="1440" loading="lazy" decoding="async"></span><p class="mono">[ Service-area map goes here ]</p></div>
+</section>
+
+<!-- Questions: on a faint drafting grid, with airflow lines that move only as you scroll -->
+<section class="sec faq" id="faq" aria-labelledby="faq-h">
+  <canvas class="air" aria-hidden="true"></canvas>
+  <div class="sec-head"><h2 class="disp" id="faq-h" data-rv>Questions</h2></div>
+  <div class="faq-list" data-rv>
+    <details><summary><span class="mono">[01]</span><span>Do you handle emergencies?</span><i class="x" aria-hidden="true"></i></summary><p class="a">Yes. Alliance offers 24/7 emergency service; call (203) 335-9464.</p></details>
+    <details><summary><span class="mono">[02]</span><span>Do you install heat pumps and geothermal?</span><i class="x" aria-hidden="true"></i></summary><p class="a">Yes. Alliance is an Energize CT participating heat-pump contractor and a ClimateMaster geothermal dealer.</p></details>
+    <details><summary><span class="mono">[03]</span><span>Can I finance a new system?</span><i class="x" aria-hidden="true"></i></summary><p class="a">Yes, through Synchrony. The team will walk you through options before you decide.</p></details>
+    <details><summary><span class="mono">[04]</span><span>Do you work outside Connecticut?</span><i class="x" aria-hidden="true"></i></summary><p class="a">Yes, in Westchester, Putnam and Dutchess counties in New York.</p></details>
+  </div>
+</section>
+</main>
+
+<!-- Sign-off: the logo with a sheen that crosses the red letters as you scroll, and the proof row rolling in like a counter -->
+<section class="signoff" id="signoff" aria-label="Alliance in brief">
+  <div class="lg"><img src="../img/logo-color.png" alt="Alliance Heating &amp; Air Conditioning, Inc. Residential · Commercial Mechanical Contractors" width="2382" height="642" loading="lazy"><i class="sheen" aria-hidden="true"></i></div>
+  <ul class="proof" aria-label="Proof">
+    <li><span class="roll disp" data-roll="4.8">4.8</span><span class="mono">On Google · 132 reviews</span></li>
+    <li><span class="roll disp" data-roll="A+">A+</span><span class="mono">BBB · accredited since 2013</span></li>
+    <li><span class="roll disp" data-roll="1979">1979</span><span class="mono">Doing this since</span></li>
+    <li><span class="roll disp" data-roll="CT">CT</span><span class="mono">HVAC license HTG.0401809-S1</span></li>
+  </ul>
+</section>
+
+<section class="closing" id="closing" aria-label="Comfort, dialed in">
+  <div class="ph"><img src="../img/gen/register-room.jpg" srcset="../img/gen/register-room-m.jpg 1200w, ../img/gen/register-room.jpg 2560w" sizes="100vw" alt="A quiet living room by the water in winter: a stone fireplace, a blue sofa, tall French doors and a brass floor register" width="2560" height="1440" loading="lazy" decoding="async" style="object-position:50% 50%"></div><i class="grade"></i>
+  <div class="words"><p class="big disp" data-rv>Comfort,<br>dialed in.</p></div>
+</section>
+
+<footer class="foot hasbg">
+  <div class="fbg" aria-hidden="true"><img src="../img/gen/register-room-frost.jpg" alt="" loading="lazy" decoding="async" width="1600" height="900"><i class="veil"></i></div>
+  <img class="logo" id="flogo" src="../img/logo-white.png" alt="Alliance Heating &amp; Air Conditioning, Inc." loading="lazy" width="2382" height="642">
+  <p class="info">Alliance Heating &amp; Air Conditioning, Inc. · 25 Brookfield Avenue, Bridgeport, CT 06610<br>(203) 335-9464 · CT HVAC license HTG.0401809-S1</p>
+  <nav aria-label="Footer"><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#area">Service area</a><a href="inside/">Inside the equipment</a><a href="book/">Book online</a></nav>
+  <div class="corners"><span>[ Residential · Commercial Mechanical Contractors ]</span><span>[ Demo · Colonia Zacamil reference · round 4 · “Tell us what’s wrong” ]</span></div>
+</footer>
+<script>
+(function(){
+/* Round 4 "Tell us what's wrong". Nothing here loops: every piece is redrawn from one scheduler that runs only after a scroll,
+   a resize, an input or a newly loaded frame, so the page draws nothing at rest. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
+const seg = (p, a, b) => clamp((p - a) / (b - a));
+const eio = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const eo = (t) => 1 - Math.pow(1 - t, 3);
+const isMobile = () => matchMedia('(max-width:767px)').matches;
+const H = document.documentElement;
+const pinP = (sec, st) => { const span = sec.offsetHeight - st.offsetHeight; return span > 0 ? clamp(-sec.getBoundingClientRect().top / span) : 0; };
+const setO = (el, v) => { const s = v.toFixed(3); if (el._o !== s) { el._o = s; el.style.opacity = s; } };
+const setT = (el, v) => { if (el._t !== v) { el._t = v; el.style.transform = v; } };
+const MO = []; let moQ = 0, forceAll = false;
+function moTick() { if (!moQ) moQ = requestAnimationFrame(moRun); }
+
+/* ---------------- season: the visitor's lens (default by month, ?season= overrides, the switch changes it) ---------------- */
+const seasonListeners = [];
+const season = () => H.dataset.season === 'cool' ? 'cool' : 'heat';
+function setSeason(s) {
+  if (s === season()) return;
+  H.dataset.season = s;
+  try { const u = new URL(location.href); u.searchParams.set('season', s); history.replaceState(null, '', u); } catch (e) {}
+  $$('.season button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.s === s)));
+  seasonListeners.forEach((f) => f(s));
+  layoutAll();
+}
+$$('.season button').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.s === season())); b.addEventListener('click', () => setSeason(b.dataset.s)); });
+$$('[data-swap]').forEach((b) => b.addEventListener('click', () => setSeason(season() === 'heat' ? 'cool' : 'heat')));
+
+/* ---------------- reveals (hidden only once JS runs; a skipped transition just lands on the final state) ---------------- */
+const rio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+$$('[data-rv]').forEach((el) => rio.observe(el));
+
+/* ---------------- films: canvas frame sequences (never <video>), wired by name from img/film/FILMS.json ----------------
+   Until a film's frames exist, its poster (the matching still) stands in. Frames load coarse to fine when the film is within
+   1.5 screens; portrait boxes take the -m set (a 9:16 window cut from the same 4K film); an HD twin set replaces each frame
+   where the screen can show it. Drawing happens only when the frame changes. Runs with Reduce Motion too: scroll is the playhead. */
+const FILM_DIR = '../img/film/';
+let FJ = null; try { FJ = JSON.parse(($('#films-json') || {}).textContent || 'null'); } catch (e) { FJ = null; }
+const pick = (o, ...k) => { for (const x of k) if (o && o[x] != null) return o[x]; return null; };
+function entry(name) {
+  if (!FJ) return null;
+  let e = FJ[name];
+  if (!e && FJ.films) e = Array.isArray(FJ.films) ? FJ.films.find((f) => f.name === name) : FJ.films[name];
+  if (!e || typeof e !== 'object') return null;
+  const n = +pick(e, 'frames', 'n', 'count', 'frame_count', 'nframes') || 0; if (!n) return null;
+  const f = e.folders || e.sets || {}, leaf = (v, dflt) => String(v || dflt).replace(/\/$/, '').split('/').pop();
+  return { n, d: leaf(pick(f, 'd', 'desktop') || e.d, name + '-d'), m: leaf(pick(f, 'm', 'mobile', 'phone') || e.m, name + '-m'),
+    dh: leaf(pick(f, 'dh', 'desktop_hd') || e.dh, name + '-dh'), mh: leaf(pick(f, 'mh', 'mobile_hd') || e.mh, name + '-mh'),
+    hd: e.hd !== false, stops: pick(e, 'stops', 'stop_frames', 'holds') };
+}
+let EXT = 'webp';
+const webpP = new Promise((r) => { const t = new Image(); t.onload = () => r(t.width > 0 ? 'webp' : 'jpg'); t.onerror = () => r('jpg'); t.src = 'data:image/webp;base64,UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA'; }).then((x) => (EXT = x));
+const net = navigator.connection || {};
+class Film {
+  constructor(el) {
+    this.el = el; this.name = el.dataset.film; this.can = el.querySelector('canvas'); this.ctx = this.can.getContext('2d');
+    this.e = entry(this.name); this.frames = []; this.loaded = 0; this.hdn = 0; this.p = 0; this.key = ''; this.blend = el.dataset.blend === '1'; this.blendFrom = +(el.dataset.blendfrom || 0);
+    this.A = (el.dataset.anch || '.5,.5').split(',').map(Number); this.Am = (el.dataset.anchm || el.dataset.anch || '.5,.5').split(',').map(Number);
+    el._film = this; this.draws = 0;
+    if (this.e) { el.classList.add('has-film'); this.io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) this.load(); }, { rootMargin: '150% 0px 150% 0px' }); this.io.observe(el); }
+  }
+  size() { const W = this.el.clientWidth, Hh = this.el.clientHeight; if (!W || !Hh) return false; const dpr = Math.min(devicePixelRatio || 1, 3, 2560 / Math.max(W, Hh)); const cw = Math.round(W * dpr), ch = Math.round(Hh * dpr); if (cw !== this.can.width || ch !== this.can.height) { this.can.width = cw; this.can.height = ch; this.key = ''; } this.portrait = Hh > W * 1.05; return true; }
+  async load() {
+    if (this.started || !this.e) return; if (!this.size()) return; this.started = true; if (this.io) this.io.disconnect();
+    await webpP; const N = this.e.n, base = FILM_DIR + (this.portrait ? this.e.m : this.e.d) + '/';
+    const one = (i) => new Promise((res) => { if (this.frames[i]) return res(); const im = new Image(); im.decoding = 'async'; im.src = base + String(i).padStart(3, '0') + '.' + EXT;
+      im.onload = () => (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => { if (!this.frames[i]) { this.frames[i] = im; this.loaded++; this.key = ''; forceAll = true; moTick(); } res(); }); im.onerror = () => res(); });
+    await one(0); await one(N - 1);
+    for (const st of [8, 4, 2, 1]) { const q = []; for (let i = 0; i < N; i += st) q.push(i); for (let k = 0; k < q.length; k += 6) await Promise.all(q.slice(k, k + 6).map(one)); }
+    // HD twins where the screen can show more, never on data saver or slow connections; ?hd=0 turns them off
+    const fw = this.portrait ? 720 : 1280; if (!this.e.hd || EXT !== 'webp' || /[?&]hd=0\b/.test(location.search) || net.saveData || /(^|-)2g|3g/.test(net.effectiveType || '') || this.can.width < fw * 1.1) return;
+    const hb = FILM_DIR + (this.portrait ? this.e.mh : this.e.dh) + '/', seen = new Set(), q = [], add = (i) => { if (!seen.has(i)) { seen.add(i); q.push(i); } };
+    add(Math.round(this.p * (N - 1))); for (const st of [8, 4, 2, 1]) for (let i = 0; i < N; i += st) add(i);
+    const hd = (i) => new Promise((res) => { const im = new Image(); im.decoding = 'async'; im.src = hb + String(i).padStart(3, '0') + '.webp';
+      im.onload = () => (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => { this.frames[i] = im; this.hdn++; this.key = ''; forceAll = true; moTick(); res(); }); im.onerror = () => res(); });
+    for (let k = 0; k < q.length; k += 4) await Promise.all(q.slice(k, k + 4).map(hd));
+  }
+  near(i) { const F = this.frames, N = this.e.n; if (F[i]) return F[i]; for (let d = 1; d < N; d++) { if (F[i - d]) return F[i - d]; if (F[i + d]) return F[i + d]; } return null; }
+  set(p) {
+    this.p = clamp(p); if (!this.e || !this.loaded) return;
+    const N = this.e.n, fi = this.p * (N - 1), bl = this.blend && fi >= this.blendFrom, i0 = bl ? Math.floor(fi) : Math.round(fi), t = bl ? fi - i0 : 0; // camera moves: snap; locked camera: blend neighbours
+    const key = i0 + ':' + (t > .02 ? t.toFixed(2) : 0) + ':' + this.loaded + ':' + this.hdn + ':' + this.can.width;
+    if (key === this.key) return; this.key = key;
+    const a = this.near(i0), b = t > .02 ? this.near(Math.min(N - 1, i0 + 1)) : null; if (!a) return;
+    const c = this.ctx, A = this.portrait ? this.Am : this.A;
+    const dr = (im, al) => { const s = Math.max(this.can.width / im.naturalWidth, this.can.height / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s; c.globalAlpha = al; c.drawImage(im, (this.can.width - w) * A[0], (this.can.height - h) * A[1], w, h); };
+    dr(a, 1); if (b && b !== a) dr(b, t); c.globalAlpha = 1; this.draws++;
+    if (!this.el.classList.contains('ready')) this.el.classList.add('ready');
+  }
+}
+const films = $$('.film').map((el) => new Film(el));
+window.__films = films;
+
+/* ---------------- 1. first screen: the season's film runs under the scroll; the words leave near the end ---------------- */
+(() => {
+  const sec = $('#top'), pin = sec.querySelector('.hpin'), text = sec.querySelector('.htext'), cue = sec.querySelector('.cue');
+  MO.push({ sec, st: pin, p: -1, update(p) {
+    const f = films.find((x) => x.el.closest('#top') && x.el.offsetParent !== null);
+    if (f) f.set(seg(p, 0, .92));
+    const t = seg(p, .4, .66); setO(text, 1 - t); setT(text, t ? `translate(0,${(-40 * eio(t)).toFixed(1)}px)` : 'none');
+    if (cue) setO(cue, 1 - seg(p, .02, .08));
+  } });
+})();
+
+/* ---------------- 3D (three.js, loaded once in idle time; one WebGL context draws every piece) ---------------- */
+let SYS = null, sysP = null;
+const idle = window.requestIdleCallback || ((f) => setTimeout(f, 60));
+const dprFor = (W, Hh) => { let d = Math.min(devicePixelRatio || 1, 2); while (W * Hh * d * d > 3.4e6 && d > 1) d -= .25; return d; };
+function loadSys() {
+  return sysP || (sysP = import('./r4/system.js').then((m) => m.createSystem()).then((s) => { SYS = s; return s; })
+    .catch((err) => { console.warn('3D unavailable; showing the still picture.', err && err.message); return null; }));
+}
+
+/* ---------------- 2. Tell us what's wrong: scroll steps through five problems; drag the ring or tap it to move a stop ---------------- */
+(() => {
+  const sec = $('#wrong'); if (!sec) return;
+  const st = sec.querySelector('.mstage'), box = $('#tdial'), cv = box.querySelector('canvas');
+  const DATA = JSON.parse($('#tst-data').textContent);
+  const set = () => { const s = season(); return { probs: $$(`.probs.s-${s} .tprob`, sec), nums: $$(`.tnums.s-${s} .tnum`, sec), ans: $$(`.tanss.s-${s} .tans`, sec) }; };
+  let E = set(), N = 5, piece = null, W = 0, Hh = 0, on = -1, ov = null, ovT = 0, lastP = 0;
+  const o = { sec, st, p: -1 };
+  const sOf = (p) => { const u = clamp(p) * N, i = Math.min(N - 1, Math.floor(u)), q = u - i; return i >= N - 1 ? N - 1 : i + eio(seg(q, .62, 1)); };
+  const goto = (i) => { const span = sec.offsetHeight - st.offsetHeight, top = sec.getBoundingClientRect().top + scrollY; scrollTo({ top: Math.round(top + span * ((i + .3) / N)), behavior: 'smooth' }); };
+  sec._layout = () => { W = box.clientWidth; Hh = box.clientHeight; };
+  o.update = (p) => {
+    lastP = p; const s = ov != null ? ov : sOf(p), k = Math.round(s);
+    if (k !== on) { on = k; [E.probs, E.nums, E.ans].forEach((a) => a.forEach((el, i) => el.classList.toggle('on', i === k))); }
+    if (piece && W > 0) SYS.draw(piece, cv, { s, p, W, H: Hh, dpr: dprFor(W, Hh), phone: isMobile() });
+  };
+  const apply = () => { if (piece) { const d = DATA[season()]; piece.setSet(d.disp, d.cols, season()); } };
+  seasonListeners.push(() => { E = set(); on = -1; apply(); o.p = -1; });
+  o.build = () => { piece = SYS.piece('thermostat'); apply(); sec.classList.add('gl-on'); sec._layout(); if (document.fonts) document.fonts.ready.then(() => { piece.redraw(); o.p = -1; moTick(); }); };
+  sec.addEventListener('click', (e) => { const b = e.target.closest('.tprob,.tnum'); if (b) goto(+b.dataset.i); });
+  let d = null;
+  const settle = (target) => {
+    const from = ov == null ? sOf(lastP) : ov, t0 = performance.now();
+    const step = (now) => { const t = clamp((now - t0) / 240); ov = from + (target - from) * eo(t); o.update(lastP); if (t < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step); goto(target);
+    clearTimeout(ovT); ovT = setTimeout(() => { ov = null; o.p = -1; moTick(); }, 1100);
+  };
+  box.addEventListener('pointerdown', (e) => { if (e.button) return; clearTimeout(ovT); d = { x: e.clientX, s0: ov == null ? sOf(lastP) : ov, moved: false, id: e.pointerId }; box.classList.add('drag'); });
+  addEventListener('pointermove', (e) => { if (!d || e.pointerId !== d.id) return; const dx = e.clientX - d.x; if (Math.abs(dx) > 6) d.moved = true; if (!d.moved) return; ov = clamp(d.s0 + dx / (W * .2), 0, N - 1); o.update(lastP); });
+  const end = (e, cancel) => { if (!d || e.pointerId !== d.id) return; const was = d; d = null; box.classList.remove('drag');
+    if (cancel) { if (ov != null) settle(Math.round(ov)); return; }
+    settle(was.moved ? Math.round(ov) : (on + 1) % N); };
+  addEventListener('pointerup', (e) => end(e, false)); addEventListener('pointercancel', (e) => end(e, true));
+  MO.push(o);
+  const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect();
+    idle(() => loadSys().then((s) => { if (!s) return; idle(() => { try { o.build(); } catch (err) { console.warn('3D piece failed', err && err.message); return; } o.p = -1; moTick(); }, { timeout: 600 }); }), { timeout: 1200 }); } }, { rootMargin: '150% 0px 150% 0px' });
+  io.observe(sec);
+})();
+
+/* ---------------- 3. Why Alliance: the gauge film holds at each reason; the last stop opens onto the team ---------------- */
+(() => {
+  const sec = $('#why'); if (!sec) return;
+  const st = sec.querySelector('.mstage'), stops = $$('.wstop', sec), ticks = $$('.xticks i', sec), team = sec.querySelector('.wteam'), f = sec.querySelector('.film')._film;
+  const N = stops.length; let on = 0;
+  // where the film should be at each stop: the push-in, the needle swing, the needle settled (from FILMS.json when it gives them)
+  const fs = () => { if (!f.e) return [0, .45, 1, 1]; const n = f.e.n - 1, S = f.e.stops; let a = null, b = null;
+    if (Array.isArray(S) && S.length) { const v = S.map((x) => typeof x === 'object' ? +pick(x, 'frame', 'f', 'at') : +x).filter((x) => x >= 0); a = v[0]; b = v[v.length - 1]; }
+    else if (S && typeof S === 'object') { a = +pick(S, 'push_end', 'pushEnd', 'push', 'in'); b = +pick(S, 'needle_settled', 'settle', 'settled', 'set', 'end'); }
+    a = a > 0 ? a / n : .45; b = b > 0 ? b / n : 1; return [0, a, b, b]; };
+  MO.push({ sec, st, p: -1, update(p) {
+    const u = clamp(p) * N, i = Math.min(N - 1, Math.floor(u)), q = u - i, s = i >= N - 1 ? N - 1 : i + eio(seg(q, .55, 1));
+    const k = Math.round(s); if (k !== on) { on = k; stops.forEach((el, j) => el.classList.toggle('on', j === k)); ticks.forEach((el, j) => el.classList.toggle('on', j === k)); }
+    const F = fs(), i0 = Math.min(N - 2, Math.floor(s)), fp = lerp(F[i0], F[i0 + 1], s - i0); f.set(fp);
+    setO(team, seg(s, 2.5, 2.95));
+  } });
+})();
+
+/* ---------------- 4. chapters: the film runs as the chapter arrives; the giant word rises letter by letter ---------------- */
+$$('.chap').forEach((ch) => {
+  const sec = ch.querySelector('.ccurtain'), st = ch.querySelector('.cstage'), f = ch.querySelector('.film')._film, ls = $$('.cword .l', ch), n = ls.length;
+  MO.push({ sec, st, p: -1, live: true, update(p) {
+    // p counts while the stage is pinned; the film also runs as the stage slides in from below
+    const r = sec.getBoundingClientRect(), vh = innerHeight, pre = clamp(1 - r.top / vh);
+    f.set(clamp(pre * .25 + p * .75));
+    ls.forEach((l, i) => { const t = eo(seg(pre * .55 + p * .9, .35 + i * .035, .62 + i * .035)); setT(l, t >= 1 ? 'none' : `translate(0,${((1 - t) * 105).toFixed(1)}%)`); });
+  } });
+});
+
+/* ---------------- 5. how a visit goes: each step deals its photo onto the stack ---------------- */
+(() => {
+  const sec = $('#visit'); if (!sec) return;
+  const st = sec.querySelector('.mstage'), steps = $$('.vstep', sec), ph = $$('.vph', sec), N = steps.length; let on = 0;
+  ph.forEach((p) => { const d = document.createElement('i'); d.className = 'dim'; p.appendChild(d); p._dim = d; });
+  MO.push({ sec, st, p: -1, update(p) {
+    const u = clamp(p) * N, i = Math.min(N - 1, Math.floor(u)), q = u - i, s = i >= N - 1 ? N - 1 : i + eio(seg(q, .5, 1));
+    const k = Math.round(s); if (k !== on) { on = k; steps.forEach((el, j) => el.classList.toggle('on', j === k)); }
+    ph.forEach((el, j) => {
+      const t = j === 0 ? 1 : clamp(s - (j - 1)), after = clamp(s - j);
+      const sc = 1 - .06 * after, y = (1 - t) * 112, rot = (1 - t) * (j % 2 ? 4 : -4);
+      setT(el, t >= 1 && after <= 0 ? 'none' : `translate(0,${y.toFixed(2)}%) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(4)})`);
+      setO(el._dim, after * .45);
+    });
+  } });
+})();
+
+/* ---------------- sign-off: the sheen crosses the logo, the proof row rolls in like a counter ---------------- */
+(() => {
+  const sec = $('#signoff'); if (!sec) return;
+  const lg = sec.querySelector('.lg'), rolls = $$('.roll', sec);
+  const ABC = 'ABCDEFGHJKLMNPRSTUVWXYZ';
+  rolls.forEach((r) => { const txt = r.dataset.roll; r.setAttribute('aria-label', txt); r.textContent = ''; r._cols = [];
+    [...txt].forEach((ch, ci) => { const c = document.createElement('span'); c.className = 'col'; c.setAttribute('aria-hidden', 'true'); let seq;
+      if (/\d/.test(ch)) { seq = []; for (let d = 0; d <= +ch; d++) seq.push(String(d)); if (seq.length < 4) seq = ['7', '8', '9'].concat(seq); }
+      else if (/[A-Z]/.test(ch)) { seq = []; for (let k = 0; k < 5; k++) seq.push(ABC[(ABC.indexOf(ch) + 23 - (5 - k) * 3 + ci) % ABC.length]); seq.push(ch); }
+      else seq = [ch];
+      seq.forEach((x) => { const s = document.createElement('span'); s.textContent = x; c.appendChild(s); }); r.appendChild(c); r._cols.push({ c, n: seq.length }); }); });
+  const proof = sec.querySelector('.proof');
+  // each counter column is as wide as the character it lands on, so the row reads as one word
+  const sizeCols = () => rolls.forEach((ro) => ro._cols.forEach((c) => { const t = document.createElement('span'); t.style.cssText = 'position:absolute;visibility:hidden;white-space:pre'; t.textContent = c.c.lastChild.textContent; ro.appendChild(t); c.c.style.width = t.getBoundingClientRect().width + 'px'; t.remove(); }));
+  sizeCols(); if (document.fonts) document.fonts.ready.then(sizeCols);
+  MO.push({ sec, st: null, p: -1, view: true, update() {
+    const vh = innerHeight, lr = lg.getBoundingClientRect(), pr = proof.getBoundingClientRect();
+    // the sheen crosses while the logo rises through the lower two-thirds of the screen; the counters land before the row reaches the middle
+    lg.style.setProperty('--sx', (100 - eio(seg((vh - lr.top) / vh, .15, .75)) * 100).toFixed(2) + '%');
+    const t = (vh - pr.top) / vh;
+    rolls.forEach((ro, i) => ro._cols.forEach((c, j) => { const k = eo(seg(t, .06 + i * .04 + j * .02, .3 + i * .04 + j * .02)); setT(c.c, `translate(0,${(-(c.n - 1) * k).toFixed(3)}em)`); }));
+  } });
+})();
+
+/* ---------------- questions: fine airflow lines that move only with the scroll, tinted by the season ---------------- */
+(() => {
+  const sec = $('#faq'), cv = sec && sec.querySelector('.air'); if (!cv) return;
+  const c = cv.getContext('2d'); let W = 0, Hh = 0, dpr = 1;
+  sec._layout = () => { W = sec.clientWidth; Hh = sec.clientHeight; dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr); };
+  MO.push({ sec, st: null, p: -1, view: true, update() {
+    if (!W) sec._layout(); const r = sec.getBoundingClientRect(), ph = (innerHeight - r.top) / (innerHeight + r.height);
+    c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, Hh);
+    const col = getComputedStyle(H).getPropertyValue('--sea').trim() || '#C9733F'; c.strokeStyle = col; c.lineWidth = 1;
+    for (let k = 0; k < 16; k++) { const y0 = Hh * (k + .5) / 16, amp = 18 + (k % 5) * 7, fr = .0026 + (k % 4) * .0007, sh = ph * 9 + k * 1.7;
+      c.globalAlpha = .1 + (k % 3) * .05; c.beginPath();
+      for (let x = 0; x <= W; x += 12) { const y = y0 + Math.sin(x * fr + sh) * amp + Math.sin(x * fr * 2.3 - sh * .6) * amp * .3; x ? c.lineTo(x, y) : c.moveTo(x, y); }
+      c.stroke(); }
+    c.globalAlpha = 1;
+  } });
+  seasonListeners.push(() => moTick());
+})();
+
+/* ---------------- frosted backdrops drift slower than the page where CSS scroll-driven animations are missing ---------------- */
+const noTL = !(CSS.supports && CSS.supports('animation-timeline: view()'));
+const driftEls = noTL ? $$('[data-drift]') : [];
+const flogo = noTL ? $('#flogo') : null;
+function driftUpdate() {
+  const vh = innerHeight;
+  driftEls.forEach((el) => { const r = el.parentElement.getBoundingClientRect(); if (r.bottom < -60 || r.top > vh + 60) return;
+    const t = clamp((vh - r.top) / (vh + r.height)); setT(el, `translate(0,${(-4.5 + 9 * t).toFixed(2)}%)`); });
+  if (flogo) { const r = flogo.getBoundingClientRect(); if (r.top < vh + 40 && r.bottom > -40) { const t = clamp((vh - r.top) / (vh * .45)); setT(flogo, `scale(${(.82 + .18 * t).toFixed(4)})`); setO(flogo, .2 + .8 * t); } }
+}
+
+/* ---------------- one scheduler for all of the above ---------------- */
+function moRun() {
+  moQ = 0; const vh = innerHeight, fa = forceAll; forceAll = false;
+  MO.forEach((m) => { const r = m.sec.getBoundingClientRect(); if (r.bottom < -vh * .5 || r.top > vh * 1.5) return;
+    const p = m.st ? pinP(m.sec, m.st) : -2 - r.top; if (m.p !== p || m.live || fa) { m.p = p; m.update(p); } });
+  driftUpdate();
+}
+function layoutAll() { films.forEach((f) => { if (f.size()) { f.key = ''; if (f.e && !f.started && f.el.offsetParent !== null) { const r = f.el.getBoundingClientRect(); if (r.top < innerHeight * 2.5 && r.bottom > -innerHeight * 1.5) f.load(); } } });
+  MO.forEach((m) => { m.sec._layout && m.sec._layout(); m.p = -1; }); moRun(); }
+addEventListener('scroll', moTick, { passive: true });
+let rzT = 0; addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(layoutAll, 60); });
+layoutAll();
+if (document.fonts) document.fonts.ready.then(layoutAll);
+addEventListener('load', layoutAll);
+})();
+
+</script>
+</body>
+</html>

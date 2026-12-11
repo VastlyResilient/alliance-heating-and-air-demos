@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en" data-season="heat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Inside the equipment we service · Alliance Heating &amp; Air Conditioning (demo)</title>
+<meta name="description" content="A boiler, a heat pump and a pool-room dehumidifier taken apart one part at a time: what each part does and what you notice when it fails, from the Alliance technicians.">
+<script>(function(){var d=document.documentElement;d.classList.add('js');var q=(location.search.match(/[?&]season=(heat|cool)\b/)||[])[1];var m=new Date().getMonth();d.setAttribute('data-season',q||((m>=9||m<=3)?'heat':'cool'));})()</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic:wdth@75..100&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Round 4 · "Tell us what's wrong": shared base (Colonia Zacamil type and paper, Alliance navy and red) ===== */
+:root{
+  --paper:#EBE6E0; --paper2:#DFD8CF; --ink:#1D2F6B; --red:#D3001F; --gold:#B48E46; --gold-l:#D4C19D;
+  --display:'League Gothic','Heathergreen',Impact,sans-serif;
+  --serif:'Newsreader','Reckless Neue',Georgia,serif;
+  --mono:'Roboto Mono',ui-monospace,monospace;
+  --ease-io:cubic-bezier(.645,.045,.355,1); --p3out:cubic-bezier(.215,.61,.355,1); --p4io:cubic-bezier(.77,0,.175,1);
+  --hdr:72px; --pad:30px;
+  /* season wash: warm in heating season, cool in cooling season (switched by html[data-season]) */
+  --sea:#C9733F; --seaL:#E8CDB8; --seaD:#6E3D29; --wash:#EDE3D8;
+}
+html[data-season=cool]{--sea:#3F6FA8; --seaL:#BFD0E2; --seaD:#22385F; --wash:#E1E6EA}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{font-family:var(--serif);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.disp{font-family:var(--display);font-stretch:75%;font-weight:400;text-transform:uppercase;line-height:.9}
+.mono{font-family:var(--mono);font-size:12px;line-height:15px;text-transform:uppercase;letter-spacing:.01em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:767px){:root{--hdr:60px;--pad:18px}}
+@media (pointer:coarse){.notouch{display:none!important}}
+@media (hover:hover) and (pointer:fine){.touch{display:none!important}}
+html[data-season=heat] .s-cool,html[data-season=cool] .s-heat{display:none!important}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* Header: frosted bar, wordmark left, Call and Book right (the only pair on screen) */
+.hdr{position:fixed;top:0;left:0;right:0;height:var(--hdr);z-index:600;display:flex;align-items:center;justify-content:space-between;padding:0 27px;
+  background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(10px) saturate(1.15);backdrop-filter:blur(10px) saturate(1.15);border-bottom:1px solid rgba(29,47,107,.16)}
+.hdr .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.hdr .brand img{height:30px;width:auto}
+.hdr .back{font-family:var(--mono);font-size:12px;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor}
+.hdr nav{display:flex;gap:10px}
+.pill{height:45px;border-radius:30px;display:flex;align-items:center;font-family:var(--mono);font-size:14px;line-height:18px;text-transform:uppercase;text-decoration:none;white-space:nowrap;position:relative;overflow:hidden;padding:0 20px}
+.pill .lbl{position:relative}
+.pill .lbl:after{content:"";position:absolute;left:50%;bottom:-13px;width:14px;height:6px;background:#fff;border-radius:12px 12px 0 0;transform:translate(-50%,120%);transition:transform .4s var(--ease-io)}
+.pill:hover .lbl:after,.pill:focus-visible .lbl:after{transform:translate(-50%,-2px)}
+.pill.call{background:rgba(211,0,31,.9);color:#fff}
+.pill.book{background:rgba(29,47,107,.88);color:var(--paper)}
+.pill .m{display:none}
+@media (max-width:767px){.hdr{padding:0 14px}.hdr .brand img{height:19px}.hdr nav{gap:7px}.pill{height:38px;font-size:12px;padding:0 14px}.pill .d{display:none}.pill .m{display:inline}.hdr .back{display:none}}
+
+/* the one extra action allowed inside an interactive piece (its result) */
+.pillbtn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;border-radius:30px;font-family:var(--mono);font-size:14px;line-height:18px;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.pillbtn.call{background:var(--red);color:#fff}.pillbtn.book{background:var(--ink);color:var(--paper)}
+@media (max-width:767px){.pillbtn{height:44px;font-size:13px;padding:0 20px}}
+
+/* reveals: hidden only once JS is running */
+html.js [data-rv]{opacity:0;transform:translateY(26px);transition:opacity .8s var(--p3out) var(--d,0s),transform .9s var(--p3out) var(--d,0s)}
+html.js [data-rv].in{opacity:1;transform:none}
+
+/* sections and reading type */
+.sec{padding:150px var(--pad);position:relative}
+@media (max-width:767px){.sec{padding:104px var(--pad)}}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:56px}
+.sec-head h2{font-size:min(125px,13vw);line-height:.86}
+@media (max-width:767px){.sec-head{flex-direction:column;align-items:flex-start;margin-bottom:34px;gap:12px}.sec-head h2{font-size:72px}}
+.stars{color:var(--gold);letter-spacing:.08em}
+
+/* frosted photographs behind reading sections (ready-blurred files, never a live blur) */
+.hasbg{position:relative;overflow:hidden;overflow:clip}
+.hasbg>*{position:relative;z-index:1}
+.hasbg>.fbg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.fbg img{position:absolute;left:0;top:-7%;width:100%;height:114%;object-fit:cover}
+.fbg .veil{position:absolute;inset:0}
+@keyframes drift{from{transform:translateY(-4.5%)}to{transform:translateY(4.5%)}}
+@supports (animation-timeline:view()){html.js [data-drift]{animation:drift linear both;animation-timeline:view()}}
+
+/* footer */
+.foot{padding:120px var(--pad) 30px;text-align:center;color:#F4F0EA}
+.foot .logo{height:86px;width:auto;margin:0 auto 30px;transform-origin:50% 100%}
+.foot .info{font-family:var(--mono);font-size:12px;line-height:20px;text-transform:uppercase}
+.foot nav{display:flex;justify-content:center;gap:28px;margin:30px 0 70px;font-family:var(--mono);font-size:13px;text-transform:uppercase}
+.foot nav a{text-decoration:none;border-bottom:1px solid currentColor}
+.foot .corners{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;line-height:13px;text-transform:uppercase;color:rgba(244,240,234,.8);text-align:left;gap:12px}
+.foot .fbg .veil{background:linear-gradient(to bottom,rgba(16,22,44,.72),rgba(16,22,44,.86))}
+@media (max-width:767px){.foot{padding:84px 20px 20px}.foot .logo{height:auto;width:100%;max-width:330px;margin:0 auto 24px}.foot .info{font-size:11px;line-height:18px}.foot nav{flex-wrap:wrap;gap:14px 22px;margin:26px 0 54px;font-size:12px}.foot .corners{flex-direction:column;gap:6px}}
+/* ===== inside/: round-3 "come apart" pieces, moved off the home page ===== */
+.mo h2.disp{font-size:min(112px,11.5vh);line-height:.86;margin:14px 0 0}
+.mo{position:relative}
+html.js .mo{height:var(--pin,400vh)}
+.mstage{position:relative;padding:calc(var(--hdr) + 20px) 30px 30px}
+html.js .mstage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;padding:var(--hdr) 30px 0}
+.mo h2.disp{font-size:min(112px,11.5vh);line-height:.86;margin:14px 0 0}
+.pillbtn{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:30px;font-family:var(--mono);font-size:14px;line-height:18px;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.pillbtn.call{background:var(--red);color:#fff}.pillbtn.book{background:var(--ink);color:var(--paper)}
+
+/* --- pieces that come apart (boiler, heat pump, dehumidifier) and the visit --- */
+.xp .mstage{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);grid-template-rows:auto auto;column-gap:30px}
+.xp.flip .mstage{grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr)}
+.xhead{grid-column:1;grid-row:1;align-self:end;position:relative;z-index:2}
+.xpanel{grid-column:1;grid-row:2;align-self:start;position:relative;z-index:2;margin-top:26px;max-width:470px}
+.xp.flip .xhead,.xp.flip .xpanel{grid-column:2}
+.x3d{grid-column:2;grid-row:1/3;position:relative;min-height:0;height:calc(100svh - var(--hdr));touch-action:pan-y;margin-right:-30px}
+.xp.flip .x3d{margin-right:0;margin-left:-30px}
+.xslot-sm{margin-right:30px}.xp.flip .xslot-sm{margin-right:0;margin-left:30px}
+.xp.flip .x3d{grid-column:1}
+.x3d canvas,.x3d .still{position:absolute;inset:0;width:100%;height:100%;display:block}
+.x3d .still{object-fit:contain}
+.x3d canvas{display:none}
+.gl-on .x3d canvas{display:block}.gl-on .x3d .still{display:none}
+.xls{display:grid}
+.xl{grid-area:1/1;transition:opacity .35s linear}
+html.js .xl{opacity:0;pointer-events:none}
+html.js .xl.on{opacity:1;pointer-events:auto}
+html:not(.js) .xl{grid-area:auto;margin-bottom:22px}
+.xl .mono{display:block;color:var(--bg,var(--ink))}
+.xl h3{font-family:var(--display);font-stretch:75%;font-weight:400;text-transform:uppercase;font-size:min(64px,7vh);line-height:.9;margin:8px 0 12px}
+.xl p.t{font-size:min(23px,2.9vh);line-height:1.24;letter-spacing:-.009em}
+.xl p.f{margin-top:14px;padding-top:12px;border-top:1px solid rgba(29,47,107,.3);font-size:min(19px,2.5vh);line-height:1.28;letter-spacing:-.009em}
+.xl p.f .mono{margin-bottom:5px}
+.xl.intro p.t{font-size:min(25px,3vh)}
+.xticks{display:flex;gap:6px;margin-top:22px}
+.xticks i{display:block;width:30px;height:2px;background:var(--ink);opacity:.2;transition:opacity .3s linear}
+.xticks i.on{opacity:1}
+.xdot{position:absolute;left:0;top:0;width:0;height:0;z-index:4;pointer-events:none;opacity:0}
+.xdot:before{content:"";position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px #fff,0 3px 10px rgba(0,0,0,.3)}
+.xdot:after{content:"";position:absolute;left:-17px;top:-17px;width:34px;height:34px;border-radius:50%;border:1px solid var(--gold)}
+.xp[data-mode=visit] .xdot:before{display:none}
+.xp[data-mode=visit] .xdot:after{left:-22px;top:-22px;width:44px;height:44px;border-width:1.5px}
+.xslot-big{position:absolute;inset:0;margin:auto;height:76%;aspect-ratio:3/4;max-width:92%;pointer-events:none}
+.xslot-sm{position:absolute;top:26px;right:0;height:23%;aspect-ratio:3/4;pointer-events:none}
+.xp.flip .xslot-sm{right:auto;left:0}
+.xcap{position:absolute;top:calc(100% + 10px);right:0;width:190px;text-align:right;color:var(--ink)}
+.xp.flip .xcap{right:auto;left:0;text-align:left}
+.xphoto{position:absolute;left:0;top:0;z-index:3;overflow:hidden;border-radius:18px;transform-origin:0 0;background:var(--paper2);box-shadow:0 18px 50px rgba(40,30,15,.18)}
+.xphoto img{width:100%;height:100%;object-fit:cover}
+html:not(.js) .xphoto{position:static;width:240px;aspect-ratio:3/4}
+@media (max-width:767px){
+  html.js .mstage{padding:var(--hdr) 15px 0}
+  .mo h2.disp{font-size:min(54px,6.6svh);margin-top:8px}
+  .xp .mstage,.xp.flip .mstage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+  .xhead,.xp.flip .xhead{grid-column:1;grid-row:1;align-self:start;padding:16px 96px 0 9px;min-height:118px}
+  .x3d,.xp.flip .x3d{grid-column:1;grid-row:2;height:auto}
+  .xpanel,.xp.flip .xpanel{grid-column:1;grid-row:3;margin:0;padding:0 9px 18px;max-width:none}
+  .xl h3{font-size:38px;margin:4px 0 6px}
+  .xl p.t,.xl.intro p.t{font-size:16px;line-height:20px}
+  .xl p.f{font-size:16px;line-height:20px;margin-top:8px;padding-top:7px}
+  .xl .mono{font-size:11px}
+  .xticks{margin-top:12px}
+  .xp[data-mode=visit] .xdot:before{display:none}
+.xp[data-mode=visit] .xdot:after{left:-22px;top:-22px;width:44px;height:44px;border-width:1.5px}
+.xslot-big{height:86%}
+  .xslot-sm,.xp.flip .xslot-sm{top:calc(-118px + 14px);right:6px;left:auto;height:100px}
+  .xcap{display:none}
+  .xphoto{border-radius:14px}
+}
+
+
+/* ===== inside/: hero, contents, bridges, ending ===== */
+.ihero{padding:calc(var(--hdr) + 90px) var(--pad) 110px;background:var(--paper)}
+.ihero h1{font-size:min(170px,13vw);line-height:.84;margin-top:16px}
+.ihtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
+.ihpic img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;box-shadow:0 20px 50px rgba(40,30,15,.18)}
+.iintro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:end;margin-top:40px;border-top:1px solid rgba(29,47,107,.35);padding-top:26px}
+.iintro p:first-child{font-size:25px;line-height:1.3;max-width:720px}
+.iintro .mono{text-align:right}
+.itoc{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:80px}
+.itoc a{display:flex;flex-direction:column;gap:8px;text-decoration:none}
+.itoc img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#E4DED6;border-radius:18px;transition:transform .6s var(--p3out)}
+.itoc a:hover img{transform:translate(0,-6px)}
+.itoc .disp{font-size:min(52px,4.4vw);line-height:.92;margin-top:6px}
+.itoc .t{font-size:18px;line-height:1.3}
+.ibridge{padding:120px var(--pad);background:var(--bg);color:#F4EFE8;text-align:center}
+.ibridge .disp{font-size:min(160px,14vw);line-height:.86;margin-top:12px}
+.iend{padding:150px var(--pad);background:var(--paper)}
+.iend h2{font-size:min(125px,12vw);line-height:.86}
+.iend p{font-size:24px;line-height:1.3;max-width:700px;margin-top:26px}
+.backlink{display:inline-block;margin-top:30px;text-decoration:none;border-bottom:1px solid currentColor}
+@media (max-width:767px){
+  .ihero{padding:calc(var(--hdr) + 50px) var(--pad) 70px}.ihero h1{font-size:64px}.ihtop{grid-template-columns:1fr;gap:24px}
+  .iintro{grid-template-columns:1fr;gap:16px;margin-top:26px}.iintro p:first-child{font-size:18px}.iintro .mono{text-align:left}
+  .itoc{grid-template-columns:1fr;gap:18px;margin-top:40px}
+  .itoc a{display:grid;grid-template-columns:110px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:14px;row-gap:2px}
+  .itoc img{grid-row:1/4;border-radius:12px}.itoc .disp{font-size:30px;margin:0}.itoc .t{font-size:15px;line-height:19px}
+  .ibridge{padding:80px var(--pad)}.ibridge .disp{font-size:60px}
+  .iend{padding:100px var(--pad)}.iend h2{font-size:56px}.iend p{font-size:18px}
+}
+
+</style>
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="../" aria-label="Alliance Heating &amp; Air Conditioning, home"><img src="../../img/wordmark-color.png" alt="Alliance" width="2382" height="369"><span class="back">← Home</span></a>
+  <nav aria-label="Contact">
+    <a class="pill call" href="tel:+12033359464"><span class="lbl"><span class="d">Call (203) 335-9464</span><span class="m">Call</span></span></a>
+    <a class="pill book" href="../book/"><span class="lbl">Book online</span></a>
+  </nav>
+</header>
+<main>
+<!-- inside/: where the lessons live now. Three units the technicians open every day, taken apart one part at a time. -->
+<section class="ihero" id="top" aria-labelledby="ih">
+  <p class="mono" data-rv>[ Alliance · for the curious ]</p>
+  <div class="ihtop"><h1 class="disp" id="ih" data-rv style="--d:.06s">Inside the <br>equipment <br>we service.</h1>
+  <figure class="ihpic" data-rv style="--d:.1s"><img src="../../img/gen/hp-studio.jpg" srcset="../../img/gen/hp-studio-m.jpg 1200w, ../../img/gen/hp-studio.jpg 2560w" sizes="(max-width:767px) 100vw, 50vw" alt="A heat pump's outdoor unit, photographed in a studio" width="2560" height="1440"></figure></div>
+  <div class="iintro" data-rv style="--d:.12s">
+    <p>Our technicians open these machines every day. Here are three of them, taken apart one part at a time: what each part does, and what you notice at home when it starts to fail.</p>
+    <p class="mono">[ Scroll to take each one apart ]</p>
+  </div>
+  <ol class="itoc">
+    <li data-rv><a href="#boiler"><img src="../r3/still/boiler.jpg" alt="" width="1400" height="1338" loading="lazy"><span class="mono">[ 01 ]</span><span class="disp">A boiler</span><span class="t">Five parts that heat the water and send it round the house.</span></a></li>
+    <li data-rv style="--d:.06s"><a href="#heatpump"><img src="../r3/still/heatpump.jpg" alt="" width="1400" height="1338" loading="lazy"><span class="mono">[ 02 ]</span><span class="disp">A heat pump</span><span class="t">Six parts that move heat out in summer and in during winter.</span></a></li>
+    <li data-rv style="--d:.12s"><a href="#poolroom"><img src="../r3/still/dehum.jpg" alt="" width="1400" height="1338" loading="lazy"><span class="mono">[ 03 ]</span><span class="disp">A pool-room dehumidifier</span><span class="t">Six parts that keep an indoor pool room dry.</span></a></li>
+  </ol>
+</section>
+
+<section class="unit" style="--bg:#93543A;--bgL:#D3B29D" aria-label="Inside a boiler">
+  <!-- Round 3 · Inside a boiler: real 3D, comes apart on scroll, one part held at a time. Job: what each part does and what you notice when it fails. -->
+  <div class="mo xp" id="boiler" data-piece="boiler" data-n="5" style="--pin:650vh" role="group" aria-labelledby="boiler-h">
+    <div class="mstage">
+      <div class="xhead"><p class="mono">[ Inside a boiler ]</p><h2 class="disp" id="boiler-h">What heats<br>the water.</h2></div>
+      <div class="x3d">
+        <img class="still" src="../r3/still/boiler.jpg" alt="" loading="lazy" width="1400" height="1338">
+        <canvas aria-hidden="true"></canvas>
+        <i class="xdot" aria-hidden="true"></i>
+        <div class="xslot-big"></div>
+        <div class="xslot-sm"><p class="mono xcap">[ On the job: boilers, white piping, a green pump ]</p></div>
+      </div>
+      <div class="xpanel">
+        <div class="xls">
+        <div class="xl intro on"><p class="t">A boiler heats water and sends it round the house. Five parts do the work. Keep scrolling to take one apart.</p></div>
+        <div class="xl"><span class="mono">[ 01 / 05 ]</span><h3>Burner</h3><p class="t">Mixes gas with air and burns it in a clean blue flame under the heat exchanger.</p><p class="f"><span class="mono">[ When it fails, you notice ]</span>No heat at all, a yellow or noisy flame, or a boiler that tries to light and gives up.</p></div>
+        <div class="xl"><span class="mono">[ 02 / 05 ]</span><h3>Heat exchanger</h3><p class="t">Cast-iron sections that pass the flame’s heat into the water inside them.</p><p class="f"><span class="mono">[ When it fails, you notice ]</span>Water on the floor under the boiler, or bills that rise as soot builds up on the iron.</p></div>
+        <div class="xl"><span class="mono">[ 03 / 05 ]</span><h3>Circulator pump</h3><p class="t">Pushes the heated water out to the radiators and brings it back to be heated again.</p><p class="f"><span class="mono">[ When it fails, you notice ]</span>The boiler is hot but the radiators stay cold, or there is a hum or grinding at the pump.</p></div>
+        <div class="xl"><span class="mono">[ 04 / 05 ]</span><h3>Expansion tank</h3><p class="t">Gives water room to expand as it heats, so the pressure in the system stays steady.</p><p class="f"><span class="mono">[ When it fails, you notice ]</span>The relief valve drips, or the pressure gauge climbs every time the heat comes on.</p></div>
+        <div class="xl"><span class="mono">[ 05 / 05 ]</span><h3>Flue</h3><p class="t">Carries the burnt gases up and out of the house.</p><p class="f"><span class="mono">[ When it fails, you notice ]</span>Soot or rust streaks above the boiler, or a carbon monoxide alarm. If one sounds, get everyone outside first.</p></div>
+        </div>
+        <div class="xticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <figure class="xphoto"><img src="../../img/boiler-room-white.jpg" alt="A boiler room with white piping, grey boilers and a green pump" loading="lazy" width="1500" height="2000" style="object-position:50% 50%"></figure>
+    </div>
+  </div>
+
+</section>
+<div class="ibridge" style="--bg:#2E4478"><p class="mono">[ 02 / 03 ]</p><p class="disp">From water to air.</p></div>
+<section class="unit" style="--bg:#2E4478;--bgL:#AEB8CF" aria-label="Inside a heat pump">
+  <!-- Round 3 · Inside a heat pump: real 3D, comes apart on scroll, one part held at a time. Job: what each part does and what you notice when it fails. -->
+  <div class="mo xp flip" id="heatpump" data-piece="heatpump" data-n="6" style="--pin:720vh" role="group" aria-labelledby="heatpump-h">
+    <div class="mstage">
+      <div class="xhead"><p class="mono">[ Inside a heat pump ]</p><h2 class="disp" id="heatpump-h">It moves heat.<br>It doesn’t<br>make it.</h2></div>
+      <div class="x3d">
+        <img class="still" src="../r3/still/heatpump.jpg" alt="" loading="lazy" width="1400" height="1338">
+        <canvas aria-hidden="true"></canvas>
+        <i class="xdot" aria-hidden="true"></i>
+        <div class="xslot-big"></div>
+        <div class="xslot-sm"><p class="mono xcap">[ On the job: four condensers beside a stone building ]</p></div>
+      </div>
+      <div class="xpanel">
+        <div class="xls">
+        <div class="xl intro on"><p class="t">A heat pump carries heat out of the house in summer and into it in winter. Six parts do the work. Keep scrolling to take one apart.</p></div>
+        <div class="xl"><span class="mono">[ 01 / 06 ]</span><h3>Fan guard</h3><p class="t">Keeps hands, leaves and branches away from the fan while letting the air leave freely.</p><p class="f"><span class="mono">[ When it fails, you notice ]</span>A rattle on windy days or after a storm. A bent guard can touch the blades.</p></div>
+        <div class="xl"><span class="mono">[ 02 / 06 ]</span><h3>Fan</h3><p class="t">Pulls outdoor air across the coil so heat can pass between the air and the refrigerant.</p><p class="f"><span class="mono">[ When it fails, you notice ]</span>The unit hums but the blades don’t turn, and the house stops heating or cooling.</p></div>
+        <div class="xl"><span class="mono">[ 03 / 06 ]</span><h3>Coil</h3><p class="t">Thin aluminium fins on copper tubes, where the refrigerant gives heat to the outdoor air or takes it.</p><p class="f"><span class="mono">[ When it fails, you notice ]</span>Longer run times and weaker comfort as the fins clog, or ice that doesn’t clear in winter.</p></div>
+        <div class="xl"><span class="mono">[ 04 / 06 ]</span><h3>Compressor</h3><p class="t">Pumps refrigerant round the loop and raises its pressure and temperature. Everything else depends on it.</p><p class="f"><span class="mono">[ When it fails, you notice ]</span>A hard start, a tripped breaker, or a loud buzz followed by warm air in summer.</p></div>
+        <div class="xl"><span class="mono">[ 05 / 06 ]</span><h3>Reversing valve</h3><p class="t">Switches the direction the refrigerant flows, which turns a cooler into a heater.</p><p class="f"><span class="mono">[ When it fails, you notice ]</span>The system is stuck in one mode: it cools when you ask for heat, or the other way round.</p></div>
+        <div class="xl"><span class="mono">[ 06 / 06 ]</span><h3>Line set</h3><p class="t">Two copper lines that carry refrigerant between the outdoor unit and the house.</p><p class="f"><span class="mono">[ When it fails, you notice ]</span>Oily spots or frost on the lines, a faint hiss, and cooling that fades over a few weeks.</p></div>
+        </div>
+        <div class="xticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <figure class="xphoto"><img src="../../img/condensers-four.jpg" alt="Four central-air condensers on a pad beside an old stone building" loading="lazy" width="1500" height="2000" style="object-position:50% 50%"></figure>
+    </div>
+  </div>
+
+</section>
+<div class="ibridge" style="--bg:#5F8482"><p class="mono">[ 03 / 03 ]</p><p class="disp">From comfort to climate.</p></div>
+<section class="unit" style="--bg:#5F8482;--bgL:#AFC1C0" aria-label="Inside a pool-room dehumidifier">
+  <!-- Round 3 · Inside a pool-room dehumidifier: real 3D, comes apart on scroll, one part held at a time. Job: what each part does and what you notice when it fails. -->
+  <div class="mo xp" id="poolroom" data-piece="dehum" data-n="6" style="--pin:720vh" role="group" aria-labelledby="poolroom-h">
+    <div class="mstage">
+      <div class="xhead"><p class="mono">[ Pool-room dehumidifier ]</p><h2 class="disp" id="poolroom-h">Dry air for<br>a wet room.</h2></div>
+      <div class="x3d">
+        <img class="still" src="../r3/still/dehum.jpg" alt="" loading="lazy" width="1400" height="1338">
+        <canvas aria-hidden="true"></canvas>
+        <i class="xdot" aria-hidden="true"></i>
+        <div class="xslot-big"></div>
+        <div class="xslot-sm"><p class="mono xcap">[ On the job: an indoor-pool unit in its mechanical room ]</p></div>
+      </div>
+      <div class="xpanel">
+        <div class="xls">
+        <div class="xl intro on"><p class="t">An indoor pool puts water into the air all day. This machine takes it back out and returns the heat. Six parts do the work.</p></div>
+        <div class="xl"><span class="mono">[ 01 / 06 ]</span><h3>Filter</h3><p class="t">Catches dust and lint before the damp air reaches the coils.</p><p class="f"><span class="mono">[ When it fails, you notice ]</span>Weaker airflow, a musty smell, and coils that ice over behind a clogged filter.</p></div>
+        <div class="xl"><span class="mono">[ 02 / 06 ]</span><h3>Cold coil</h3><p class="t">Chills the air below its dew point, so the water in it condenses on the fins.</p><p class="f"><span class="mono">[ When it fails, you notice ]</span>The room stays humid and the windows fog even though the unit is running.</p></div>
+        <div class="xl"><span class="mono">[ 03 / 06 ]</span><h3>Drain pan</h3><p class="t">Collects the water that drips off the cold coil and sends it to a drain.</p><p class="f"><span class="mono">[ When it fails, you notice ]</span>Water on the mechanical-room floor, or a unit that shuts itself off on a float switch.</p></div>
+        <div class="xl"><span class="mono">[ 04 / 06 ]</span><h3>Compressor</h3><p class="t">Pumps refrigerant between the two coils, carrying heat from the cold one to the warm one.</p><p class="f"><span class="mono">[ When it fails, you notice ]</span>A loud start, tripped breakers, or air that comes out no drier than it went in.</p></div>
+        <div class="xl"><span class="mono">[ 05 / 06 ]</span><h3>Reheat coil</h3><p class="t">Gives the captured heat back to the dried air or to the pool water instead of wasting it.</p><p class="f"><span class="mono">[ When it fails, you notice ]</span>A chilly pool room, and a heater that works harder to keep the water warm.</p></div>
+        <div class="xl"><span class="mono">[ 06 / 06 ]</span><h3>Blower</h3><p class="t">Moves the dry, warm air back across the glass and round the room.</p><p class="f"><span class="mono">[ When it fails, you notice ]</span>Fog that lingers on the windows, a squeal or rumble, or one end of the room staying damp.</p></div>
+        </div>
+        <div class="xticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <figure class="xphoto"><img src="../../img/poolpak-natatorium.jpg" alt="An indoor-pool dehumidification unit in a mechanical room, with copper and PVC piping" loading="lazy" width="1500" height="2000" style="object-position:50% 50%"></figure>
+    </div>
+  </div>
+
+</section>
+
+<section class="iend" aria-labelledby="ie-h">
+  <h2 class="disp" id="ie-h" data-rv>Noticed one of these<br>at home?</h2>
+  <p data-rv style="--d:.08s">Tell us what’s going on and where. A technician comes out, explains what they find in plain words, and only suggests what you actually need. Call or book from the bar at the top.</p>
+  <a class="mono backlink" href="../#wrong" data-rv style="--d:.14s">← Back to “Tell us what’s wrong”</a>
+</section>
+</main>
+
+<footer class="foot hasbg">
+  <div class="fbg" aria-hidden="true"><img src="../../img/gen/dusk-colonial-frost.jpg" alt="" loading="lazy" decoding="async" width="1600" height="900"><i class="veil"></i></div>
+  <img class="logo" src="../../img/logo-white.png" alt="Alliance Heating &amp; Air Conditioning, Inc." loading="lazy" width="2382" height="642">
+  <p class="info">Alliance Heating &amp; Air Conditioning, Inc. · 25 Brookfield Avenue, Bridgeport, CT 06610<br>(203) 335-9464 · CT HVAC license HTG.0401809-S1</p>
+  <nav aria-label="Footer"><a href="../#services">Services</a><a href="../#reviews">Reviews</a><a href="../#area">Service area</a><a href="../book/">Book online</a></nav>
+  <div class="corners"><span>[ Residential · Commercial Mechanical Contractors ]</span><span>[ Demo · round 4 · Inside the equipment we service ]</span></div>
+</footer>
+<script type="module">
+/* inside/: the boiler, heat pump and pool-room dehumidifier from round 3, each starting as Alliance's own job photo.
+   One WebGL context draws all three into their own canvases, only when scroll or input changed (0 draws at rest). */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const seg = (p, a, b) => clamp((p - a) / (b - a));
+const eio = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const isMobile = () => matchMedia('(max-width:767px)').matches;
+const pinP = (sec, st) => { const span = sec.offsetHeight - st.offsetHeight; return span > 0 ? clamp(-sec.getBoundingClientRect().top / span) : 0; };
+const setO = (el, v) => { const s = v.toFixed(3); if (el._o !== s) { el._o = s; el.style.opacity = s; } };
+const dprFor = (W, H) => { let d = Math.min(devicePixelRatio || 1, 2); while (W * H * d * d > 3.4e6 && d > 1) d -= .25; return d; };
+const rio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+$$('[data-rv]').forEach((el) => rio.observe(el));
+const MO = []; let SYS = null, sysP = null, moQ = 0;
+const idle = window.requestIdleCallback || ((f) => setTimeout(f, 60));
+function loadSys() {
+  return sysP || (sysP = import('../r4/system.js').then((m) => m.createSystem()).then((s) => { SYS = s; return s; })
+    .catch((err) => { console.warn('3D unavailable; showing the still pictures.', err && err.message); return null; }));
+}
+function arm(o) {
+  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect();
+    idle(() => loadSys().then((s) => { if (!s) return; idle(() => { try { o.build(); } catch (err) { console.warn('3D piece failed', err && err.message); return; } o.p = -1; moTick(); }, { timeout: 600 }); }), { timeout: 1200 }); } }, { rootMargin: '150% 0px 150% 0px' });
+  io.observe(o.sec);
+}
+$$('.xp').forEach((sec) => {
+  const st = sec.querySelector('.mstage'), box = sec.querySelector('.x3d'), cv = box.querySelector('canvas'), still = box.querySelector('.still');
+  const labs = $$('.xl', sec), ticks = $$('.xticks i', sec), dot = sec.querySelector('.xdot');
+  const photo = sec.querySelector('.xphoto'), big = sec.querySelector('.xslot-big'), sm = sec.querySelector('.xslot-sm'), cap = sec.querySelector('.xcap');
+  const name = sec.dataset.piece, N = +sec.dataset.n;
+  let piece = null, W = 0, H = 0, R = { dx: 0, dy: 0, s: 1 }, on = -9;
+  const o = { sec, st, p: -1 };
+  sec._layout = () => {
+    W = box.clientWidth; H = box.clientHeight;
+    if (!photo) return;
+    photo.style.transform = 'none';
+    const sr = st.getBoundingClientRect(), b = big.getBoundingClientRect(), s = sm.getBoundingClientRect();
+    photo.style.left = (b.left - sr.left) + 'px'; photo.style.top = (b.top - sr.top) + 'px'; photo.style.width = b.width + 'px'; photo.style.height = b.height + 'px';
+    R = { dx: s.left - b.left, dy: s.top - b.top, s: s.width / b.width };
+  };
+  o.update = (p) => {
+    let k, f;
+    if (p < .3) { k = -1; f = 0; } else { const u = (p - .3) / .68 * N; k = Math.min(N - 1, Math.floor(u)); f = clamp(u - k); }
+    if (k !== on) { on = k; labs.forEach((l, i) => l.classList.toggle('on', i === k + 1)); ticks.forEach((t, i) => t.classList.toggle('on', i === k)); }
+    if (photo) {
+      const t = eio(seg(p, .025, .12)), s = 1 + (R.s - 1) * t;
+      photo.style.transform = `translate(${(R.dx * t).toFixed(1)}px,${(R.dy * t).toFixed(1)}px) scale(${s.toFixed(4)})`;
+      photo.style.borderRadius = (18 / s).toFixed(1) + 'px';
+      setO(cap, seg(p, .11, .15)); const a = seg(p, .05, .13); setO(cv, a); setO(still, a);
+    }
+    let shown = 0;
+    if (piece && W > 0) {
+      const out = SYS.draw(piece, cv, { p, k, f, W, H, dpr: dprFor(W, H), phone: isMobile() });
+      if (out.anchors && k >= 0) { const an = out.anchors[k]; dot.style.transform = `translate(${an.x.toFixed(1)}px,${an.y.toFixed(1)}px)`; shown = clamp(Math.sin(Math.PI * f) * 2.4); }
+    }
+    setO(dot, shown);
+  };
+  o.build = () => { piece = SYS.piece(name); sec.classList.add('gl-on'); sec._layout(); };
+  MO.push(o); arm(o);
+});
+function moRun() { moQ = 0; MO.forEach((m) => { const r = m.sec.getBoundingClientRect(); if (r.bottom < -innerHeight || r.top > innerHeight * 2) return; const p = pinP(m.sec, m.st); if (m.p !== p) { m.p = p; m.update(p); } }); }
+function moTick() { if (!moQ) moQ = requestAnimationFrame(moRun); }
+function layout() { MO.forEach((m) => { m.sec._layout && m.sec._layout(); m.p = -1; }); moRun(); }
+addEventListener('scroll', moTick, { passive: true });
+addEventListener('resize', layout);
+layout();
+if (document.fonts) document.fonts.ready.then(layout);
+addEventListener('load', layout);
+
+</script>
+</body>
+</html>

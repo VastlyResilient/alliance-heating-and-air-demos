@@ -1,0 +1,1952 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Alliance Heating &amp; Air Conditioning · Bridgeport, CT (demo 3: The House)</title>
+<meta name="description" content="Heating and cooling repairs, maintenance and new systems across Fairfield and New Haven counties and nearby New York, from a Bridgeport team.">
+<script>document.documentElement.classList.add('js')</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Reference substitutes (as in the library rebuild): Heathergreen -> League Gothic at wdth 75, Reckless Neue -> Newsreader; Roboto Mono is the reference's own face. -->
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic:wdth@75..100&family=Newsreader:opsz,wght@6..72,400&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EBE6E0; --paper2:#DFD8CF; --ink:#1D2F6B; --red:#D3001F; --gold:#B48E46; --gold-l:#D4C19D;
+  --display:'League Gothic','Heathergreen',Impact,sans-serif;
+  --serif:'Newsreader','Reckless Neue',Georgia,serif;
+  --mono:'Roboto Mono',ui-monospace,monospace;
+  --ease-io:cubic-bezier(.645,.045,.355,1); --ease-out:cubic-bezier(.25,1,.5,1); --ease-in:cubic-bezier(.55,.055,.675,.19);
+  --p3out:cubic-bezier(.215,.61,.355,1); --p4out:cubic-bezier(.165,.84,.44,1); --p4io:cubic-bezier(.77,0,.175,1);
+  --hdr:72px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{font-family:var(--serif);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.disp{font-family:var(--display);font-stretch:75%;font-weight:400;text-transform:uppercase;line-height:.9}
+.mono{font-family:var(--mono);font-size:12px;line-height:15px;text-transform:uppercase;letter-spacing:.01em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:767px){:root{--hdr:60px}}
+@media (pointer:coarse){.notouch{display:none!important}}
+@media (hover:hover) and (pointer:fine){.touch{display:none!important}}
+
+/* ---------- Header: frosted bar, wordmark left, reference nav pills right ---------- */
+.hdr{position:fixed;top:0;left:0;right:0;height:var(--hdr);z-index:600;display:flex;align-items:center;justify-content:space-between;padding:0 27px;
+  background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(10px) saturate(1.15);backdrop-filter:blur(10px) saturate(1.15);border-bottom:1px solid rgba(29,47,107,.16)}
+.hdr .brand img{height:30px;width:auto}
+.hdr nav{display:flex;gap:10px}
+.pill{height:45px;border-radius:30px;display:flex;align-items:center;font-family:var(--mono);font-size:14px;line-height:18px;text-transform:uppercase;text-decoration:none;white-space:nowrap;position:relative;overflow:hidden;padding:0 20px}
+.pill .lbl{position:relative}
+.pill .lbl:after{content:"";position:absolute;left:50%;bottom:-13px;width:14px;height:6px;background:#fff;border-radius:12px 12px 0 0;transform:translate(-50%,120%);transition:transform .4s var(--ease-io)}
+.pill:hover .lbl:after,.pill:focus-visible .lbl:after{transform:translate(-50%,-2px)}
+.pill.call{background:rgba(211,0,31,.9);color:#fff}
+.pill.book{background:rgba(29,47,107,.88);color:var(--paper)}
+.pill .m{display:none}
+@media (max-width:767px){.hdr{padding:0 14px}.hdr .brand img{height:19px}.hdr nav{gap:7px}.pill{height:38px;font-size:12px;padding:0 14px}.pill .d{display:none}.pill .m{display:inline}}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* ---------- 1. Hero = the reference loader, scroll-driven (sticky stage, 2D transforms) ---------- */
+.z-hero{position:relative;height:250vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--paper)}
+.bgw{position:absolute;inset:0;animation:bgIn 1s linear both}
+.bgw .sc{position:absolute;inset:0;animation:bgScale 1.8s var(--ease-io) both}
+.bgw img{width:100%;height:100%;object-fit:cover;object-position:60% 34%;transform-origin:50% 50%}
+.bgw .feather{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(to top,rgba(14,18,34,.5),rgba(14,18,34,0))}
+@keyframes bgIn{from{opacity:0}to{opacity:1}}
+@keyframes bgScale{from{transform:scale(1.1)}to{transform:scale(1)}}
+.introduction{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:var(--hdr) 0 16vh;pointer-events:none}
+.title{display:flex;align-items:center;gap:44px;font-family:var(--display);font-stretch:75%;font-weight:400;text-transform:uppercase;color:var(--ink);font-size:min(10vw,150px,17vh);line-height:.88;position:relative}
+.title .tl{text-align:right;opacity:0}
+.title .tr{text-align:left;opacity:0}
+.title .tl>span,.title .tr>span{display:block}
+.picture-w{width:min(40vw,107vh);aspect-ratio:1080/300;flex-shrink:0;position:relative;top:4%}
+.desc{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);width:min(640px,calc(100% - 760px));min-width:420px;text-align:center;font-size:21px;line-height:26px;letter-spacing:-.009em;opacity:0}
+.corner{position:absolute;bottom:35px;color:var(--paper);transition:color .4s linear}
+.corner.l{left:35px}.corner.r{right:35px}
+.corner.onpaper{color:var(--ink)}
+.corner .stars{color:var(--gold);letter-spacing:1px}
+.cue{position:absolute;left:50%;bottom:35px;transform:translateX(-50%);color:var(--paper);font-family:var(--mono);font-size:14px;line-height:18px;text-transform:uppercase}
+.button-with-circle{position:absolute;left:50%;bottom:27vh;transform:translateX(-50%);z-index:2;height:37px;padding:0 62px 0 27px;border-radius:30px;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:16px;line-height:37px;text-decoration:none;white-space:nowrap;overflow:hidden;opacity:0;pointer-events:none;display:inline-block}
+.button-with-circle span{display:inline-block;transition:transform .5s var(--ease-io)}
+.button-circle-w{position:absolute;right:6px;top:6px;transition:transform .5s var(--ease-io)}
+.button-circle{width:25px;height:25px;border-radius:50%;background:var(--paper);position:relative}
+.button-circle:before{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%);transition:transform .4s var(--ease-in)}
+@media (hover:hover) and (pointer:fine){
+  .button-with-circle:hover .button-circle-w{transform:translateX(calc(var(--width) * -1 + 37px))}
+  .button-with-circle:hover span{transform:translateX(27px)}
+  .button-with-circle:hover .button-circle:before{transform:translate(-50%,-50%) scale(1.5)}
+}
+@media (max-width:767px){
+  .introduction{align-items:center;padding:var(--hdr) 24px 250px}
+  .title{flex-direction:column;align-items:stretch;gap:0;width:100%;font-size:min(24vw,13.5svh);line-height:.9}
+  .title .tl,.title .tr{display:flex;justify-content:space-between;text-align:left}
+  .title .tl>span,.title .tr>span{display:inline}
+  .picture-w{width:100%;aspect-ratio:330/175;margin:6px 0 10px;top:0}
+  .bgw img{object-position:85% 30%}
+  .desc{left:24px;right:24px;width:auto;min-width:0;transform:none;bottom:116px;font-size:16px;line-height:21px}
+  .button-with-circle{bottom:62px;font-size:15px}
+  .corner{left:24px!important;right:auto!important;font-size:11px}
+  .corner.l{bottom:36px}.corner.r{bottom:18px}
+  .cue{bottom:68px;font-size:12px}
+}
+
+/* ---------- 2. Services = pins on one real photo + gold story card ---------- */
+.pins-sec{padding:150px 30px 120px;position:relative}
+.ps-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:34px}
+.ps-head h2{font-size:125px;line-height:.86}
+.ps-head .tutline{display:flex;align-items:center;gap:20px;font-size:20px;line-height:24px;letter-spacing:-.009em;padding-bottom:10px}
+.ps-head .tutline i{display:block;width:44px;height:44px;border-radius:50%;background:var(--gold);position:relative;flex-shrink:0}
+.ps-head .tutline i:after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
+.pinframe{position:relative;border-radius:18px;overflow:hidden;height:min(56.25vw,calc(100vh - 250px));min-height:420px;background:var(--paper2)}
+.pinframe>img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;transition:transform 1.2s var(--ease-io)}
+.pinframe.zoom>img{transform:scale(1.12)}
+.pinframe .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 95% at 50% 45%,transparent 60%,rgba(0,0,0,.28) 100%)}
+.pins-w{position:absolute;inset:0;transition:opacity .4s linear}
+.pins-w.hidden{opacity:0}.pins-w.hidden .pin{pointer-events:none}
+.pin{position:absolute;left:var(--x);top:var(--y);margin:-18px 0 0 -18px;height:36px;max-width:36px;border:0;background:none;padding:0;cursor:pointer;white-space:nowrap;transition:max-width .8s var(--ease-io);--width:300px;text-align:left;font:inherit;color:inherit}
+.pin:after{content:"";position:absolute;inset:-12px}
+.pin>div{display:flex;align-items:center;gap:16px;background:var(--gold);border-radius:30px;transform:scale(.6);transform-origin:18px 18px;transition:transform .8s var(--ease-io);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.pin svg{flex-shrink:0;width:36px;height:36px;fill:none}
+.pin span{font-family:var(--mono);font-size:14px;line-height:18px;text-transform:uppercase;color:#fff;padding-right:24px;opacity:0;transition:opacity .4s linear}
+.pin svg circle:last-child{opacity:0;transition:opacity .4s linear}
+.pin.rv{left:auto;right:calc(100% - var(--x));margin:-18px -18px 0 0}
+.pin.rv>div{flex-direction:row-reverse;transform-origin:calc(100% - 18px) 18px}
+.pin.rv span{padding:0 0 0 24px}
+.pin:hover,.pin:focus-visible,.pinframe.expand .pin{max-width:var(--width);z-index:2}
+.pin:hover>div,.pin:focus-visible>div,.pinframe.expand .pin>div{transform:scale(1)}
+.pin:hover span,.pin:focus-visible span,.pinframe.expand .pin span{opacity:1;transition:opacity .4s linear .45s}
+.pin:hover svg circle:last-child,.pin:focus-visible svg circle:last-child,.pinframe.expand .pin svg circle:last-child{opacity:1}
+.pinframe.expand .pin{transition-delay:calc(var(--i) * .12s)}
+.pinframe.expand .pin>div{transition-delay:calc(var(--i) * .12s)}
+.pin:focus-visible{outline:none}.pin:focus-visible>div{outline:2px solid #fff;outline-offset:3px}
+@media (max-width:767px){
+  .pins-sec{padding:104px 15px 90px}
+  .ps-head{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:22px;padding:0 9px}
+  .ps-head h2{font-size:84px}
+  .ps-head .tutline{font-size:16px;line-height:20px;gap:14px;padding:0}
+  .ps-head .tutline i{width:32px;height:32px}
+  .pinframe{height:auto;min-height:0;aspect-ratio:1/1}
+  .pinframe>img{object-position:50% 50%}
+  .pin{left:var(--mx);top:var(--my);height:32px;max-width:32px;margin:-16px 0 0 -16px}
+  .pin.rv{left:var(--mx);right:auto;margin:-16px 0 0 -16px}
+  .pin.mrv{left:auto;right:calc(100% - var(--mx));margin:-16px -16px 0 0}
+  .pin.rv:not(.mrv)>div{flex-direction:row;transform-origin:16px 16px}.pin.rv:not(.mrv) span{padding:0 22px 0 0}
+  .pin.mrv>div{flex-direction:row-reverse;transform-origin:calc(100% - 16px) 16px}.pin.mrv span{padding:0 0 0 20px}
+  .pin svg{width:32px;height:32px}
+  .pin span{font-size:12px}
+  .pin>div{gap:10px}
+}
+
+/* gold story card (reference popin-detail) */
+.popin-detail{position:fixed;top:calc(var(--hdr) + 15px);right:15px;bottom:-15px;width:504px;background:var(--gold);color:var(--paper);border-radius:18px 18px 0 0;z-index:520;overflow:hidden;visibility:hidden;transform:translate(120%,20%) rotate(10deg)}
+.popin-detail.enter{visibility:visible;transition:transform 1.5s var(--ease-out);transform:none}
+.popin-detail.leave{visibility:visible;transition:transform .5s var(--ease-in),visibility 0s .5s;transform:translate(120%,20%) rotate(10deg)}
+.popin-detail header{height:90px;display:flex;align-items:center;padding:0 16px;gap:14px;position:relative}
+.popin-detail header .sp{flex:1}
+.cbtn{width:45px;height:45px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;border:0;flex-shrink:0}
+.cbtn svg{width:16px;height:16px}
+.hline{position:absolute;left:0;right:0;height:1px;background:currentColor;transform-origin:left;opacity:.9}
+.popin-detail header .hline{bottom:0}
+.popin-detail .scroller{position:absolute;inset:90px 0 0 0;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;padding-bottom:40px}
+.popin-detail .scroller::-webkit-scrollbar{display:none}
+.popin-detail h2{font-size:104px;line-height:.86;text-align:center;padding:34px 22px 0}
+.popin-detail .route{text-align:center;font-size:14px;margin:26px 0 24px}
+.popin-detail .pic{margin:0 30px;aspect-ratio:444/270;border-radius:18px;overflow:hidden}
+.popin-detail .pic img{width:100%;height:100%;object-fit:cover}
+.popin-detail blockquote{font-size:30px;line-height:34px;letter-spacing:-.009em;padding:30px 30px 34px}
+.popin-detail .meta{position:relative;display:flex;height:46px;font-family:var(--mono);font-size:14px;text-transform:uppercase}
+.popin-detail .meta div{flex:1;display:flex;align-items:center;justify-content:center}
+.popin-detail .meta .vline{position:absolute;left:50%;top:0;bottom:0;width:1px;background:currentColor;transform-origin:top}
+.popin-detail .meta .hline.t{top:0}.popin-detail .meta .hline.b{bottom:0}
+.popin-detail .go{display:table;margin:30px auto 0;position:relative;left:auto;bottom:auto;transform:none;opacity:1;pointer-events:all;background:#000;color:var(--paper)}
+.popin-detail .go .button-circle:before{background:#000}
+.popin-detail [data-oy]{opacity:0;transform:translateY(120px)}
+.popin-detail.mounted [data-oy]{opacity:1;transform:none;transition:opacity 1s linear var(--dl,0s),transform 1.3s var(--ease-out) var(--dl,0s)}
+.popin-detail [data-hl]{transform:scaleX(0)}.popin-detail.mounted [data-hl]{transform:scaleX(1);transition:transform 1.5s var(--ease-out) .2s}
+.popin-detail [data-vl]{transform:scaleY(0)}.popin-detail.mounted [data-vl]{transform:scaleY(1);transition:transform 1.5s var(--ease-out) .2s}
+@media (max-width:767px){
+  .popin-detail{left:10px;right:10px;width:auto;top:calc(var(--hdr) + 10px);transform:translate(8%,110%) rotate(10deg)}
+  .popin-detail.leave{transform:translate(8%,110%) rotate(10deg)}
+  .popin-detail header{height:70px}.popin-detail .scroller{top:70px}
+  .cbtn{width:40px;height:40px}
+  .popin-detail h2{font-size:68px;padding-top:24px}
+  .popin-detail .route{font-size:12px;margin:18px 0}
+  .popin-detail .pic{margin:0 18px}
+  .popin-detail blockquote{font-size:22px;line-height:26px;padding:22px 18px 24px}
+  .popin-detail .meta{font-size:12px}
+}
+
+/* ---------- 3. Route chapters: colour curtain + vertical magazine ---------- */
+.route{position:relative}
+.curtain{position:relative;height:170vh;background:linear-gradient(to bottom,var(--paper) 0,var(--bgL) 30vh,var(--bgL) calc(100% - 30vh),var(--paper) 100%)}
+.cstage{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cword{color:var(--bg);font-size:min(700px,40vw,calc(88vw / var(--n) / .235));line-height:83%;display:flex;overflow:hidden;padding:.04em 0 .02em;position:relative;top:-3%}
+.cword .l{display:inline-block;transform:translateY(105%);transition:transform 1s var(--p3out) calc(var(--i) * 55ms)}
+.cword.in .l{transform:none}
+.cword.out .l{transform:translateY(-105%);transition:transform 1s var(--p4io) calc(var(--i) * 50ms)}
+@media (max-width:767px){.cword{font-size:min(230px,calc(84vw / var(--n) / .235))}}
+
+.rhero{padding:110px 27px 90px;padding-right:12%}
+.rtag{margin-bottom:28px;color:var(--bg)}
+.rbig{display:inline;font-size:min(330px,31vh);line-height:min(280px,26.5vh);color:var(--ink)}
+.rbig .word{display:inline-block;overflow:hidden;padding-bottom:.05em;vertical-align:bottom}
+.rbig .char{display:inline-block;transform:translateY(100%);transition:transform 1.2s var(--p4out) var(--cd,0s)}
+.rbig.in .char{transform:none}
+.rbig img{display:inline-block;width:min(476px,44vh);aspect-ratio:476/270;object-fit:cover;border-radius:18px;margin:0 .08em;vertical-align:baseline;position:relative;top:3px}
+.rsmall{display:inline-block;vertical-align:top;max-width:min(560px,66vh);font-size:min(50px,5vh);line-height:1.08;letter-spacing:-.009em;margin-left:14px;margin-top:.4em}
+@media (max-width:767px){
+  .rhero{padding:80px 24px 60px}
+  .rbig{display:block;font-size:103px;line-height:90px}
+  .rbig img{width:140px;border-radius:10px;top:0;margin:0 .06em 0 0}
+  .rsmall{display:block;font-size:22px;line-height:26px;margin:22px 0 0;max-width:none}
+}
+.journal{display:flex;padding:40px 30px 90px;position:relative}
+.journal .col{flex:1;padding:0 44px;position:relative;min-width:0}
+.journal .col:first-child{padding-left:0}
+.journal .col:last-child{padding-right:0}
+.journal .vline{position:absolute;right:0;top:-16px;bottom:-16px;width:1px;background:var(--ink);opacity:.35;transform-origin:top;transform:scaleY(0);transition:transform 1.1s var(--p3out)}
+.journal .vline.in{transform:none}
+.journal h4{font-size:96px;line-height:.88;margin:16px 0 26px}
+.journal .sub{font-size:34px;line-height:38px;letter-spacing:-.009em;max-width:460px}
+.journal figure{flex:0 0 min(420px,30vw)}
+.journal figure img{width:100%;aspect-ratio:420/500;object-fit:cover;border-radius:4px}
+.journal figcaption{margin-top:12px}
+@media (max-width:767px){
+  .journal{flex-direction:column;padding:10px 24px 60px}
+  .journal .col{padding:28px 0 32px}
+  .journal .vline{left:0;right:0;top:auto;bottom:0;width:auto;height:1px;transform:scaleX(0);transform-origin:left}
+  .journal h4{font-size:72px;margin:12px 0 14px}
+  .journal .sub{font-size:24px;line-height:28px}
+  .journal figure{flex:none;padding-top:30px}
+  .journal figure img{aspect-ratio:1/1}
+}
+/* heating: image grid */
+.gridb{padding:20px 30px 120px}
+.gridb .tags{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;gap:10px}
+.gridb .tags i{width:7px;height:7px;border-radius:50%;background:var(--bg);display:block}
+.gridb .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gridb .tiles img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.gridb .tiles figcaption{margin-top:10px}
+@media (max-width:767px){.gridb{padding:10px 24px 90px}.gridb .tiles{gap:8px}.gridb .tiles figcaption{font-size:10px;line-height:13px}.gridb .tags{font-size:10px}}
+/* cooling: numbers block */
+.numbers{background:var(--bgL);padding:110px 30px 120px;display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:0}
+.numbers .num{position:relative;padding:0 40px}
+.numbers .num:first-child{padding-left:0}
+.numbers .num .hl{position:absolute;left:0;top:-22px;width:120px;height:1px;background:var(--bg)}
+.numbers .n{display:block;font-size:220px;line-height:.82;color:var(--bg)}
+.numbers .num .mono{display:block;margin-top:14px;max-width:220px}
+.numbers blockquote{font-size:28px;line-height:33px;letter-spacing:-.009em;padding-left:40px;border-left:1px solid rgba(29,47,107,.35)}
+.numbers cite{display:block;font-style:normal;margin-top:22px}
+@media (max-width:767px){
+  .numbers{grid-template-columns:1fr 1fr;padding:80px 24px 90px;row-gap:50px}
+  .numbers .num{padding:0 12px 0 0}
+  .numbers .n{font-size:150px}
+  .numbers blockquote{grid-column:1/-1;padding:0;border:0;font-size:22px;line-height:27px}
+}
+/* specialty: section-hole window with scrubbed drift */
+.hole{position:relative;height:84vh;border:solid var(--paper);border-width:100px 150px 125px;overflow:hidden;background:#222}
+.hole img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover}
+.hole-cap{text-align:center;margin:-96px 0 0;padding-bottom:120px;position:relative}
+@media (max-width:767px){.hole{height:50vh;border-width:30px}.hole-cap{margin-top:-16px;padding:0 24px 90px}}
+
+/* ---------- 4. Reviews (card/quote language, stacked) ---------- */
+.sec{padding:150px 30px}
+@media (max-width:767px){.sec{padding:104px 24px}}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:56px}
+.sec-head h2{font-size:125px;line-height:.86}
+@media (max-width:767px){.sec-head{flex-direction:column;align-items:flex-start;margin-bottom:34px;gap:12px}.sec-head h2{font-size:84px}}
+.rv-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px 60px}
+.rv blockquote{font-size:30px;line-height:35px;letter-spacing:-.009em;padding-bottom:30px}
+.rv .meta{position:relative;display:flex;height:46px;font-family:var(--mono);font-size:12px;text-transform:uppercase}
+.rv .meta span{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8px}
+.rv .meta .hline{background:var(--ink);opacity:.5}.rv .meta .hline.t{top:0}.rv .meta .hline.b{bottom:0}
+.rv .meta .vline{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--ink);opacity:.5}
+.rv .meta .stars{color:var(--gold);margin-right:6px;letter-spacing:1px}
+@media (max-width:767px){.rv-grid{grid-template-columns:1fr;gap:54px}.rv blockquote{font-size:22px;line-height:27px;padding-bottom:22px}.rv .meta{font-size:10.5px}}
+
+/* ---------- 5. What it costs + proof (gold, reference last-section feel) ---------- */
+.cost{background:linear-gradient(to bottom,var(--gold-l) 55%,#CDB68A 110%);padding:150px 30px 130px}
+.cost .top{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.cost h2{font-size:125px;line-height:.86;margin-bottom:30px}
+.cost .line{font-size:25px;line-height:30px;letter-spacing:-.009em;max-width:560px}
+.cost .lic{margin-top:26px}
+.cost blockquote{font-size:44px;line-height:48px;letter-spacing:-.012em}
+.cost cite{display:block;font-style:normal;margin-top:24px}
+.figs{display:grid;grid-template-columns:1fr 1fr;margin-top:110px;position:relative}
+.figs .hline{top:0;background:var(--ink);opacity:.45}
+.figs>div{padding:34px 40px 0 0;position:relative}
+.figs>div+div{padding-left:40px;border-left:1px solid rgba(29,47,107,.45)}
+.figs .n{display:block;font-size:180px;line-height:.82}
+.figs .mono{display:block;margin-top:14px}
+@media (max-width:767px){
+  .cost{padding:104px 24px 90px}
+  .cost .top{grid-template-columns:1fr;gap:50px}
+  .cost h2{font-size:84px;margin-bottom:20px}
+  .cost .line{font-size:20px;line-height:25px}
+  .cost blockquote{font-size:28px;line-height:32px}
+  .figs{margin-top:60px}.figs>div{padding:26px 10px 0 0}.figs>div+div{padding-left:18px}
+  .figs .n{font-size:118px}
+  .figs .mono{font-size:10.5px;line-height:14px}
+}
+
+/* ---------- 6. How it works (reference tutorial squares + rules) ---------- */
+.how .center{display:flex;justify-content:space-between;align-items:stretch}
+.how .lr{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px;padding:20px 30px}
+.how .sep{width:1px;background:rgba(29,47,107,.18)}
+.how svg{width:120px;height:auto;overflow:visible}
+.how h3{font-size:30px;line-height:34px;font-weight:400;letter-spacing:-.009em}
+.how p{font-size:19px;line-height:24px;letter-spacing:-.009em;max-width:330px;margin:10px auto 0;opacity:.85}
+@media (max-width:767px){.how .center{flex-direction:column}.how .sep{width:100%;height:1px;margin:10px 0}.how .lr{flex-direction:row;text-align:left;align-items:flex-start;gap:18px;padding:22px 0}.how svg{width:64px;flex-shrink:0}.how h3{font-size:23px;line-height:27px}.how p{font-size:16px;line-height:21px;margin:6px 0 0}}
+
+/* ---------- 7. Service area + empty framed map slot ---------- */
+.area .rows{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-bottom:60px}
+.area .line{font-size:25px;line-height:30px;letter-spacing:-.009em}
+.area .towns{font-family:var(--mono);font-size:13px;line-height:24px;text-transform:uppercase}
+.maphole{border:solid var(--paper);border-width:0;background:var(--paper2);border-radius:18px;height:62vh;min-height:380px;display:flex;align-items:center;justify-content:center;position:relative;outline:1px solid rgba(29,47,107,.25);outline-offset:-1px}
+.maphole:before{content:"";position:absolute;inset:26px;border:1px dashed rgba(29,47,107,.35);border-radius:10px}
+@media (max-width:767px){.area .rows{grid-template-columns:1fr;gap:26px;margin-bottom:36px}.area .line{font-size:20px;line-height:25px}.area .towns{font-size:12px;line-height:21px}.maphole{height:52vh;min-height:300px}.maphole:before{inset:14px}}
+
+/* ---------- 8. FAQ ---------- */
+.faq-list{border-top:1px solid rgba(29,47,107,.4)}
+.faq-list details{border-bottom:1px solid rgba(29,47,107,.4)}
+.faq-list summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:90px 1fr 40px;align-items:center;padding:26px 0;font-size:30px;line-height:34px;letter-spacing:-.009em}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary .x{width:30px;height:30px;border-radius:50%;background:var(--ink);position:relative;justify-self:end}
+.faq-list summary .x:before,.faq-list summary .x:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.6px;background:var(--paper);transform:translate(-50%,-50%);transition:transform .4s var(--ease-io)}
+.faq-list summary .x:after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq-list details[open] summary .x:after{transform:translate(-50%,-50%) rotate(0)}
+.faq-list .a{padding:0 40px 30px 90px;font-size:20px;line-height:26px;max-width:900px}
+@media (max-width:767px){.faq-list summary{grid-template-columns:44px 1fr 34px;font-size:21px;line-height:25px;padding:20px 0}.faq-list .a{padding:0 0 22px 44px;font-size:17px;line-height:23px}}
+
+/* ---------- Footer: paper + mono corners ---------- */
+.foot{padding:120px 30px 30px;text-align:center;position:relative;border-top:1px solid rgba(29,47,107,.2)}
+.foot .big{font-size:min(300px,19vw);line-height:.85}
+.foot .logo{height:64px;width:auto;margin:60px auto 30px}
+.foot .mbr{display:none}
+.foot .info{font-family:var(--mono);font-size:12px;line-height:20px;text-transform:uppercase}
+.foot nav{display:flex;justify-content:center;gap:28px;margin:30px 0 80px;font-family:var(--mono);font-size:13px;text-transform:uppercase}
+.foot nav a{text-decoration:none;border-bottom:1px solid currentColor}
+.foot .corners{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;line-height:13px;text-transform:uppercase;color:rgba(29,47,107,.8);text-align:left}
+@media (max-width:767px){.foot{padding:90px 20px 20px}.foot .big{font-size:27vw}.foot .mbr{display:block}.foot .logo{height:auto;width:100%;max-width:330px;margin:40px auto 24px}.foot .info{font-size:11px;line-height:18px}.foot nav{flex-wrap:wrap;gap:14px 22px;margin:26px 0 54px;font-size:12px}.foot .corners{flex-direction:column;gap:6px}}
+
+/* ---------- Reveal helper (reference: rise + fade, play once) ---------- */
+html.js [data-rv]{opacity:0;transform:translateY(60px);transition:opacity .9s linear var(--d,0s),transform 1.4s var(--p3out) var(--d,0s)}
+html.js [data-rv].in{opacity:1;transform:none}
+/* ================= Round 2: HVAC moments (ink drawings on paper) ================= */
+.mo{position:relative;overflow-x:clip}
+.mstage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip}
+.mo .mcopy .mono{color:var(--ink)}
+.mo h2.disp{font-size:min(112px,11.5vh);line-height:.86;margin:16px 0 22px}
+.mo .lede{font-size:min(25px,3vh);line-height:1.22;letter-spacing:-.009em;max-width:430px}
+.mo .fact{margin-top:22px;max-width:480px}
+.mo .status{margin-top:26px;display:flex;align-items:center;gap:12px}
+.mo .status i{display:block;width:7px;height:7px;border-radius:50%;background:var(--gold);flex-shrink:0}
+@media (max-width:767px){
+  .mo h2.disp{font-size:min(60px,7.4svh);margin:10px 0 12px}
+  .mo .lede{font-size:16px;line-height:21px;max-width:none}
+  .mo .fact{margin-top:10px;font-size:11px;line-height:14px}
+  .mo .status{margin-top:10px;font-size:11px}
+}
+
+/* --- E. Photos settle from a slight 3D tilt to flat as they enter (outside sticky stages) --- */
+.tilt{perspective:1200px}
+.tilt img{transform-origin:50% 100%;backface-visibility:hidden}
+@keyframes tiltIn{from{transform:rotateX(8deg) rotateY(var(--ry,0deg)) scale(.95)}to{transform:none}}
+@supports (animation-timeline:view()){
+  html.js .tilt img{animation:tiltIn linear both;animation-timeline:view();animation-range:entry 0% cover 48%}
+}
+
+/* --- G. First-screen counters --- */
+.corner .cnt{font-variant-numeric:tabular-nums}
+
+/* ================= Round 3: "The House" — photographs you scroll into, a home you explore ================= */
+/* shared: full-bleed photo stages, frosted glass panes (a pre-blurred copy of the photo, aligned by JS; no live blur) */
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.glass{position:relative;overflow:hidden;border-radius:16px;background-color:#27376A;background-repeat:no-repeat;color:var(--paper);border:1px solid rgba(255,255,255,.26)}
+.glass:before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(22,34,80,.58),rgba(18,28,66,.74))}
+.glass>*{position:relative}
+.glass .mono{color:inherit}
+.glass.lt{background-color:#E4DED5;color:var(--ink);border-color:rgba(255,255,255,.6)}
+.glass.lt:before{background:linear-gradient(160deg,rgba(240,236,230,.7),rgba(235,230,224,.82))}
+.mo .glass h2.disp,.mo .glass h3.disp{font-size:min(84px,9.4vh);line-height:.88;margin:12px 0 16px}
+.mo .glass .lede{font-size:min(22px,2.7vh);max-width:400px}
+.pane{position:absolute;left:30px;bottom:30px;width:min(470px,36vw);padding:26px 28px 26px}
+@media (max-width:767px){
+  .pane{left:12px;right:12px;bottom:12px;width:auto;padding:18px 18px 18px}
+  .mo .glass h2.disp,.mo .glass h3.disp{font-size:min(52px,6.6svh);margin:8px 0 10px}
+  .mo .glass .lede{font-size:16px;line-height:21px;max-width:none}
+}
+
+/* frosted photograph behind a whole section (reviews, cost, closing) */
+.onphoto{position:relative;overflow:clip;isolation:isolate}
+.fbk{position:absolute;inset:0;z-index:-1;overflow:hidden;background:var(--bk,#27376A)}
+.fbk img{position:absolute;left:0;top:-7%;width:100%;height:114%;object-fit:cover}
+.fbk:after{content:"";position:absolute;inset:0;background:var(--tint)}
+@keyframes drift{from{transform:translate(0,-5%)}to{transform:translate(0,5%)}}
+@supports (animation-timeline:view()){html.js .fbk img{animation:drift linear both;animation-timeline:view()}}
+#reviews.onphoto{color:var(--paper);--bk:#22315F;--tint:linear-gradient(to bottom,rgba(24,36,84,.8),rgba(20,30,72,.7) 50%,rgba(24,36,84,.84))}
+#reviews.onphoto .rv .meta .hline,#reviews.onphoto .rv .meta .vline{background:currentColor}
+#reviews.onphoto .rv .meta .stars{color:#E3C98E}
+.cost.onphoto{background:none;--bk:#D4C19D;--tint:linear-gradient(to bottom,rgba(222,206,174,.84),rgba(214,194,156,.7) 60%,rgba(208,186,144,.82))}
+.foot.onphoto{border-top:0;--bk:#E4DED5;--tint:linear-gradient(to bottom,rgba(235,230,224,.9),rgba(235,230,224,.72) 45%,rgba(235,230,224,.9))}
+
+/* --- 1. The house: WebGL model, five stops --- */
+.housem{position:relative;height:570vh}
+.hstage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip;background:radial-gradient(90% 80% at 64% 46%,#F6F3EE 0,#EBE6E0 58%,#DFD8CE 100%)}
+.hstage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .6s linear}
+.hstage canvas.grab{cursor:grabbing}
+.housem.gl-on canvas{opacity:1}
+.hstage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,#EBE6E0 0,rgba(235,230,224,.94) 24%,rgba(235,230,224,0) 46%)}
+.hcopy,.hpin,.hhint{z-index:2}
+.hstill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:opacity .6s linear}
+.housem.gl-on .hstill{opacity:0}
+.hcopy{position:absolute;left:30px;top:calc(var(--hdr) + 5vh);bottom:30px;width:min(440px,31vw);display:flex;flex-direction:column;pointer-events:none}
+.hcopy>*{pointer-events:auto}
+.hstops{position:relative;flex:1;margin-top:14px}
+.hstop h2.disp,.hstop h3.disp{font-size:min(104px,11vh);line-height:.86;margin:0 0 16px}
+.hstop .where{margin-bottom:14px;color:var(--ink)}
+.hstop .lede{font-size:min(24px,2.9vh);line-height:1.22;letter-spacing:-.009em;max-width:400px}
+.housem .button-with-circle{position:relative;left:auto;bottom:auto;transform:none;opacity:1;pointer-events:all;display:inline-block;margin-top:24px}
+.housem.live .hstop{position:absolute;left:0;top:0;right:0;opacity:0;visibility:hidden;transition:opacity .3s linear,visibility 0s .3s}
+.housem.live .hstop.on{opacity:1;visibility:visible;transition:opacity .45s linear .15s,visibility 0s}
+.housem:not(.live) .hstop{margin-bottom:28px}
+.hnav{list-style:none;border-top:1px solid rgba(29,47,107,.35)}
+.hnav button{display:grid;grid-template-columns:34px 1fr;align-items:center;width:100%;height:38px;border:0;border-bottom:1px solid rgba(29,47,107,.35);background:none;cursor:pointer;text-align:left;font-family:var(--mono);font-size:12px;text-transform:uppercase;color:var(--ink);opacity:.62;transition:opacity .3s linear;padding:0}
+.hnav button:hover,.hnav button.on{opacity:1}
+.hnav button i{display:block;width:9px;height:9px;border-radius:50%;border:1px solid var(--ink);transition:background .3s linear}
+.hnav button.on i{background:var(--gold);border-color:var(--gold)}
+.hpin{position:absolute;left:0;top:0;border:0;background:none;padding:0;cursor:pointer;font:inherit;visibility:hidden;white-space:nowrap}
+.hpin b{position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;background:var(--gold);box-shadow:0 5px 14px rgba(0,0,0,.2);transform:scale(.62);transition:transform .5s var(--ease-io)}
+.hpin b:after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#fff}
+.hpin:before{content:"";position:absolute;left:-22px;top:-22px;width:44px;height:44px}
+.hpin span{position:absolute;left:22px;top:-14px;height:28px;line-height:28px;padding:0 14px;border-radius:30px;background:var(--gold);color:#fff;font-family:var(--mono);font-size:12px;text-transform:uppercase;opacity:0;transition:opacity .3s linear;pointer-events:none}
+.hpin.lft span{left:auto;right:22px}
+.hpin:hover b,.hpin:focus-visible b,.hpin.on b{transform:scale(1)}
+.hpin:hover span,.hpin:focus-visible span,.hpin.on span{opacity:1}
+.hpin:focus-visible{outline:none}.hpin:focus-visible b{outline:2px solid #fff;outline-offset:2px}
+.hhint{position:absolute;right:30px;bottom:30px;color:var(--ink)}
+@media (max-width:767px){
+  .hstage{background:radial-gradient(120% 60% at 50% 36%,#F6F3EE 0,#EBE6E0 60%,#DFD8CE 100%)}
+  .hstage:after{background:linear-gradient(to top,#EBE6E0 0,rgba(235,230,224,.96) 262px,rgba(235,230,224,0) 350px)}
+  .hcopy{left:24px;right:24px;width:auto;top:auto;bottom:18px;height:250px}
+  .hstops{margin-top:8px}
+  .hstop h2.disp,.hstop h3.disp{font-size:54px;margin-bottom:8px}
+  .hstop .where{margin-bottom:8px;font-size:11px}
+  .hstop .lede{font-size:16px;line-height:21px;max-width:none}
+  .housem .button-with-circle{margin-top:12px;font-size:14px}
+  .hnav{display:none}
+  .hhint{right:auto;left:24px;bottom:auto;top:calc(var(--hdr) + 12px);font-size:11px}
+}
+
+/* --- 2. Two photographs, one scroll (season ring, ground wipe, glass clearing) --- */
+.season{height:240vh}.geo3{height:210vh}.pool3{height:210vh}
+.two .mstage{background:#1b2240}
+.two .sB{opacity:0}
+.season .sB,.geo3 .sB{opacity:1}
+.gcrop{position:absolute;inset:0;overflow:hidden;background:#E8DDCB}
+.gcrop img{transform:scale(1.85);transform-origin:50% 97%}
+.season .ring{position:absolute;inset:0;background:var(--gold-l)}
+.sTemp{font-size:min(210px,23vh);line-height:.8;margin:14px 0 4px}
+.sRow{display:flex;align-items:flex-end;gap:22px}
+.sRow .mono{padding-bottom:10px}
+.geo3 .edge{position:absolute;left:0;right:0;top:0;height:2px;background:var(--gold-l)}
+html:not(.js) .two .sB{display:none}
+@media (max-width:767px){.sTemp{font-size:min(104px,12svh);margin-top:6px}.season .glass h2.disp{font-size:44px}}
+
+/* --- 3. Portals: the page pushes into a photograph and comes out in the chapter colour --- */
+.curtain.portal{height:270vh}
+.portal .pphoto{position:absolute;inset:0;overflow:hidden}
+.portal .pphoto img{transform-origin:var(--ox,50%) var(--oy,50%)}
+.portal .pcap{position:absolute;left:30px;bottom:30px;padding:18px 22px;max-width:min(430px,calc(100% - 24px))}
+.portal .pcap p+p{font-family:var(--serif);font-size:25px;line-height:30px;letter-spacing:-.009em;margin-top:8px}
+html:not(.js) .portal .pphoto{position:relative;height:60vh}
+@media (max-width:767px){.portal .pcap{left:12px;bottom:12px;padding:14px 16px}.portal .pcap p+p{font-size:20px;line-height:24px}}
+
+/* --- 4. The heat pump, assembled then apart, one part at a time --- */
+.hp3{height:430vh}
+.hp3 .mstage{background:radial-gradient(70% 70% at 50% 62%,#E9DDCA 0,#DBCBB3 55%,#CDBB9F 100%)}
+.hp3 .hpfig{overflow:hidden}
+.hp3 .hpfig{position:absolute;inset:0}
+.hp3 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;opacity:0}
+.hp3 canvas.grab{cursor:grabbing}
+.hp3 .mcopy{position:absolute;left:30px;top:calc(var(--hdr) + 6vh);width:min(310px,21vw)}
+.hparts .intro{display:none}
+html.js .hparts{opacity:0;transition:opacity .4s linear}
+html.js .hparts.named{opacity:1}
+.hpdot{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid var(--gold);background:rgba(180,142,70,.22);opacity:0;transition:transform .7s var(--ease-io),opacity .3s linear}
+.hpdot:after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--gold)}
+.hparts{position:absolute;right:30px;top:50%;transform:translate(0,-46%);width:min(390px,29vw);list-style:none;border-top:1px solid rgba(29,47,107,.4)}
+.hparts li{border-bottom:1px solid rgba(29,47,107,.4);padding:13px 0 14px;opacity:.5;transition:opacity .35s linear}
+.hparts li.on{opacity:1}
+.hparts .mono{display:block;margin-bottom:6px}
+.hparts .does{display:block;font-size:min(21px,2.6vh);line-height:1.2;letter-spacing:-.009em}
+.hparts .fail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease-io)}
+.hparts .fail>span{overflow:hidden;font-size:min(17px,2.2vh);line-height:1.3;opacity:.9}
+.hparts .fail b{font-family:var(--mono);font-weight:400;font-size:11px;text-transform:uppercase;display:block;margin:9px 0 3px;color:#573503}
+.hparts li.on .fail,html:not(.js) .hparts .fail{grid-template-rows:1fr}
+html:not(.js) .hparts li{opacity:1}
+@media (max-width:767px){
+  .hp3{--fh:min(128vw,calc(100svh - var(--hdr) - 290px))}
+  .hp3 .hpfig{top:calc(var(--hdr) + 112px);bottom:auto;height:var(--fh)}
+  html.js .hparts{opacity:1}
+  html.js .hparts .intro{display:block}
+  .hp3 .hpfig:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,#D6C6AF 0,rgba(214,198,175,0) 12%,rgba(214,198,175,0) 90%,#D6C6AF 100%)}
+  .hp3 .mcopy{left:24px;right:24px;width:auto;top:calc(var(--hdr) + 14px)}
+  .hp3 .mcopy .lede{display:none}
+  .hp3 .mcopy h2.disp{font-size:44px;margin:6px 0 0}
+  .hparts{left:24px;right:24px;width:auto;top:calc(var(--hdr) + 112px + var(--fh) + 4px);transform:none;border-top:0}
+  html.js .hparts li{position:absolute;left:0;right:0;top:0;border-bottom:0;padding:0;opacity:0;visibility:hidden;transition:opacity .3s linear,visibility 0s .3s}
+  html.js .hparts li.on{opacity:1;visibility:visible;transition:opacity .4s linear .1s,visibility 0s}
+  .hparts .does{font-size:19px;line-height:23px}
+  .hparts .fail>span{font-size:16px;line-height:21px}
+  .hparts .fail{grid-template-rows:1fr;transition:none}
+}
+
+/* --- 5. Where we work: the shoreline from the air, towns as labels, reviews at their town --- */
+.coast{height:300vh}
+.coast .mstage{background:#30405f}
+.coast .cimg{transform-origin:50% 60%}
+.coast .cHead{position:absolute;left:30px;top:calc(var(--hdr) + 30px);width:min(520px,40vw);padding:26px 28px}
+.coast .cHead h2.disp{font-size:min(104px,11vh);margin:0 0 14px}
+.coast .cHead .line{font-size:min(21px,2.6vh);line-height:1.25;letter-spacing:-.009em}
+.towns{position:absolute;right:30px;top:calc(var(--hdr) + 30px);width:min(330px,26vw);list-style:none;padding:8px 24px 10px}
+.towns li{display:flex;align-items:center;gap:12px;height:36px;border-bottom:1px solid rgba(235,230,224,.3);font-family:var(--mono);font-size:13px;text-transform:uppercase}
+.towns li:last-child{border-bottom:0}
+.towns li i{display:block;width:7px;height:7px;border-radius:50%;background:var(--gold-l);flex-shrink:0}
+.towns li small{margin-left:auto;font-size:10.5px;opacity:.85}
+html.js .towns{opacity:0;transition:opacity .4s linear}
+html.js .towns.in{opacity:1}
+html.js .towns li{opacity:.0;transition:opacity .4s linear}
+html.js .towns li.in{opacity:1}
+.towns li.hot{color:#F3DDA6}
+.trev{position:absolute;right:calc(30px + min(330px,26vw) + 18px);width:min(440px,34vw);padding:22px 24px 20px}
+.trev.t1{top:calc(var(--hdr) + 30px + 8px)}
+.trev.t2{bottom:30px}
+.trev blockquote{font-size:min(22px,2.7vh);line-height:1.25;letter-spacing:-.009em}
+.trev figcaption{margin-top:14px;font-size:11px;line-height:15px}
+.trev .stars{color:#E3C98E;letter-spacing:1px;margin-right:6px}
+html.js .trev{opacity:0;visibility:hidden;transition:opacity .4s linear,visibility 0s .4s}
+html.js .trev.in{opacity:1;visibility:visible;transition:opacity .5s linear,visibility 0s}
+@media (max-width:767px){
+  .coast .cHead{left:12px;right:12px;width:auto;top:calc(var(--hdr) + 12px);padding:16px 18px}
+  .coast .cHead h2.disp{font-size:52px;margin-bottom:8px}
+  .coast .cHead .line{font-size:16px;line-height:21px}
+  .towns{left:12px;right:12px;width:auto;top:auto;bottom:12px;display:grid;grid-template-columns:1fr 1fr;column-gap:18px;padding:6px 16px}
+  .towns li{height:30px;font-size:11.5px;gap:9px}
+  .towns li:nth-last-child(2){border-bottom:0}
+  .towns li small{display:none}
+  .trev{left:12px;right:12px;width:auto;padding:16px 18px}
+  .trev.t1,.trev.t2{top:auto;bottom:calc(12px + 166px + 10px)}
+  .trev blockquote{font-size:17px;line-height:22px}
+}
+
+/* --- How it works: one framed photograph, three numbered rows --- */
+.how3{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:70px;align-items:stretch}
+.how3 figure{border-radius:18px;overflow:hidden;min-height:520px;position:relative}
+.how3 figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.how3 ol{list-style:none;border-top:1px solid rgba(29,47,107,.4);align-self:center}
+.how3 li{display:grid;grid-template-columns:110px 1fr;align-items:start;padding:30px 0 32px;border-bottom:1px solid rgba(29,47,107,.4)}
+.how3 li .n{font-size:120px;line-height:.8;color:var(--gold)}
+.how3 h3{font-size:34px;line-height:38px;font-weight:400;letter-spacing:-.009em}
+.how3 p{font-size:21px;line-height:27px;letter-spacing:-.009em;max-width:440px;margin:8px 0 0;opacity:1}
+@media (max-width:767px){
+  .how3{grid-template-columns:1fr;gap:26px}
+  .how3 figure{min-height:0;aspect-ratio:4/3}
+  .how3 li{grid-template-columns:62px 1fr;padding:20px 0 22px}
+  .how3 li .n{font-size:76px}
+  .how3 h3{font-size:24px;line-height:28px}
+  .how3 p{font-size:17px;line-height:23px;margin:6px 0 0}
+}
+.numbers .src{align-self:end;padding-left:40px;border-left:1px solid rgba(29,47,107,.35);font-size:28px;line-height:33px;letter-spacing:-.009em}
+.numbers .src a{text-decoration-thickness:1px;text-underline-offset:4px}
+.numbers .src .mono{display:block;margin-top:18px}
+@media (max-width:767px){.numbers .src{grid-column:1/-1;padding:0;border:0;font-size:22px;line-height:27px}}
+.journal figure.wide{flex:0 0 min(860px,58vw)}
+.journal figure.wide img{aspect-ratio:16/9;height:auto}
+@media (max-width:767px){.journal figure.wide{flex:none}.journal figure.wide img{aspect-ratio:4/3}}
+.coast .towns:before{background:linear-gradient(160deg,rgba(18,28,70,.78),rgba(16,24,60,.86))}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <a class="brand" href="#top" aria-label="Alliance Heating &amp; Air Conditioning, back to top"><img src="../img/wordmark-color.png" alt="Alliance" width="2382" height="369"></a>
+  <nav aria-label="Contact">
+    <a class="pill call" href="tel:+12033359464"><span class="lbl"><span class="d">Call (203) 335-9464</span><span class="m">Call</span></span></a>
+    <a class="pill book" href="book/"><span class="lbl">Book online</span></a>
+  </nav>
+</header>
+
+<main>
+<!-- 1. Loader as a scroll-driven first screen -->
+<section class="z-hero" id="top">
+  <div class="stage" id="stage">
+    <div class="bgw" id="bgw"><div class="sc"><img id="bgimg" src="../img/hd/van-street.jpg" alt="A silver Alliance Heating &amp; Air Conditioning van parked on a street" fetchpriority="high"></div><div class="feather" id="feather"></div></div>
+    <div class="introduction">
+      <h1 class="title" aria-label="We come to Fairfield County">
+        <span class="tl" id="textL" aria-hidden="true"><span>We come</span> <span>to</span></span>
+        <span class="picture-w" id="picw" aria-hidden="true"></span>
+        <span class="tr" id="textR" aria-hidden="true"><span>Fairfield</span> <span>County</span></span>
+      </h1>
+    </div>
+    <p class="desc" id="desc">Repairs, maintenance and new systems for homes and businesses across Fairfield and New Haven counties and nearby New York, from a Bridgeport team that has done this since 1979.</p>
+    <a class="button-with-circle" id="discover" href="#services"><span>Discover services</span><div class="button-circle-w"><div class="button-circle"></div></div></a>
+    <p class="cue" id="cue" aria-hidden="true">[ scroll ]</p>
+    <p class="corner l mono" id="labL">[Heating &amp; cooling · Bridgeport, Connecticut]</p>
+    <p class="corner r mono" id="labR"><span class="sr">4.8 on Google from 132 reviews</span><span aria-hidden="true">[<span class="stars">★★★★★</span> <span class="cnt" data-count="4.8" data-dec="1">4.8</span> on Google from <span class="cnt" data-count="132">132</span> reviews]</span></p>
+  </div>
+</section>
+
+<!-- 2. Services: pins on the team photo -> gold story card -->
+<section class="pins-sec" id="services" aria-labelledby="svc-h">
+  <div class="ps-head">
+    <h2 class="disp" id="svc-h" data-rv>Services</h2>
+    <p class="tutline" data-rv style="--d:.1s"><span class="notouch">Click on a pin</span><span class="touch">Tap a pin</span><i aria-hidden="true"></i><span>to learn more</span></p>
+  </div>
+  <div class="pinframe" id="pinframe" data-rv style="--d:.15s">
+    <img src="../img/team-building.jpg" alt="The Alliance team, about fifty people in grey company shirts, in front of their stone-and-clapboard building" loading="lazy">
+    <div class="vig"></div>
+    <div class="pins-w" id="pinsW">
+      <button class="pin" data-g="0" style="--x:14%;--y:28%;--mx:6%;--my:9%;--i:0;--width:310px"><div><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="1.4" stroke-width="2.4" stroke="#EBE6E0"/><circle cx="18" cy="18" r="15" stroke-width="1" stroke="#EBE6E0"/></svg><span>Home heating &amp; cooling</span></div></button>
+      <button class="pin mrv" data-g="1" style="--x:40%;--y:17%;--mx:94%;--my:23%;--i:1;--width:200px"><div><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="1.4" stroke-width="2.4" stroke="#EBE6E0"/><circle cx="18" cy="18" r="15" stroke-width="1" stroke="#EBE6E0"/></svg><span>Indoor air</span></div></button>
+      <button class="pin rv" data-g="2" style="--x:66%;--y:33%;--mx:6%;--my:37%;--i:2;--width:200px"><div><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="1.4" stroke-width="2.4" stroke="#EBE6E0"/><circle cx="18" cy="18" r="15" stroke-width="1" stroke="#EBE6E0"/></svg><span>Commercial</span></div></button>
+      <button class="pin rv mrv" data-g="3" style="--x:88%;--y:21%;--mx:94%;--my:51%;--i:3;--width:310px"><div><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="1.4" stroke-width="2.4" stroke="#EBE6E0"/><circle cx="18" cy="18" r="15" stroke-width="1" stroke="#EBE6E0"/></svg><span>Specialty environments</span></div></button>
+    </div>
+  </div>
+</section>
+
+<aside class="popin-detail" id="card" role="dialog" aria-modal="false" aria-labelledby="cTitle" aria-hidden="true">
+  <header>
+    <button class="cbtn" id="cPrev" data-oy style="--dl:.2s" aria-label="Previous service group"><svg viewBox="0 0 16 16"><path d="M15 8H2M7 3 2 8l5 5" stroke="#000" stroke-width="1.6" fill="none"/></svg></button>
+    <button class="cbtn" id="cNext" data-oy style="--dl:.25s" aria-label="Next service group"><svg viewBox="0 0 16 16"><path d="M1 8h13M9 3l5 5-5 5" stroke="#000" stroke-width="1.6" fill="none"/></svg></button>
+    <span class="sp"></span>
+    <button class="cbtn" id="cClose" data-oy style="--dl:.3s" aria-label="Close"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3 3 13" stroke="#000" stroke-width="1.8"/></svg></button>
+    <i class="hline" data-hl></i>
+  </header>
+  <div class="scroller">
+    <h2 class="disp" id="cTitle" data-oy></h2>
+    <p class="route mono" id="cRoute" data-oy style="--dl:.3s"></p>
+    <div class="pic" data-oy style="--dl:.45s"><img id="cPic" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""></div>
+    <blockquote id="cLine" data-oy style="--dl:.5s"></blockquote>
+    <div class="meta"><i class="hline t" data-hl></i><div data-oy style="--dl:.5s">Alliance</div><i class="vline" data-vl></i><div data-oy style="--dl:.5s" id="cNum"></div><i class="hline b" data-hl></i></div>
+    <a class="button-with-circle go" id="cGo" href="#heating" data-oy style="--dl:.5s"><span id="cGoT">Open the route</span><div class="button-circle-w"><div class="button-circle"></div></div></a>
+  </div>
+</aside>
+
+
+<!-- Round 3 · The house: a WebGL model the visitor opens by scrolling. Job: the services list, as a place. -->
+<section class="housem" id="house" aria-labelledby="house-h">
+  <div class="hstage">
+    <picture><source media="(max-width:767px)" srcset="house-still-m.jpg" width="780" height="1690"><img class="hstill" src="house-still.jpg" alt="An architectural model of a white clapboard New England colonial with navy shutters, a brick chimney and an outdoor heat pump on its pad" width="2400" height="1500" loading="lazy" decoding="async"></picture>
+    <canvas id="hc" aria-hidden="true"></canvas>
+    <button class="hpin" data-stop="1" aria-label="Go to the heat pump"><b></b><span>Heat pump</span></button>
+    <button class="hpin" data-stop="2" aria-label="Go to the attic air handler"><b></b><span>Air handler</span></button>
+    <button class="hpin" data-stop="3" aria-label="Go to the indoor air equipment"><b></b><span>Indoor air</span></button>
+    <button class="hpin" data-stop="4" aria-label="Go to the boiler"><b></b><span>Boiler</span></button>
+    <button class="hpin" data-stop="5" aria-label="Go to the oil tank"><b></b><span>Oil tank</span></button>
+    <div class="hcopy">
+      <p class="mono" id="hCount">[ Five stops ]</p>
+      <div class="hstops">
+        <div class="hstop on"><h2 class="disp" id="house-h">Open<br>the house.</h2><p class="lede">Scroll to lift the roof and the floors. Each stop is a place we work.</p></div>
+        <div class="hstop"><p class="where mono">[ Outside, on its pad ]</p><h3 class="disp">Heat pumps &amp; ductless</h3><p class="lede">One outdoor unit heats the house in winter and cools it in summer, through ducts or ductless mini-splits.</p><a class="button-with-circle" href="#hp"><span>See inside a heat pump</span><div class="button-circle-w"><div class="button-circle"></div></div></a></div>
+        <div class="hstop"><p class="where mono">[ Attic · air handler and ducts ]</p><h3 class="disp">Air conditioning</h3><p class="lede">Central air repaired, tuned up or replaced before the heat arrives. From up here, cooled air goes down every duct.</p><a class="button-with-circle" href="#cooling"><span>Go to cooling</span><div class="button-circle-w"><div class="button-circle"></div></div></a></div>
+        <div class="hstop"><p class="where mono">[ On the air handler ]</p><h3 class="disp">Indoor air quality</h3><p class="lede">A humidifier and an air purifier fitted here treat the air for every room at once.</p><a class="button-with-circle" href="#svc-iaq"><span>Go to indoor air</span><div class="button-circle-w"><div class="button-circle"></div></div></a></div>
+        <div class="hstop"><p class="where mono">[ Basement · boiler ]</p><h3 class="disp">Heating repair</h3><p class="lede">When the heat quits, the cause is often a single part: an igniter, a circulator pump or a control. We find it and fix it.</p><a class="button-with-circle" href="#heating"><span>Go to heating</span><div class="button-circle-w"><div class="button-circle"></div></div></a></div>
+        <div class="hstop"><p class="where mono">[ Basement · oil tank ]</p><h3 class="disp">Energy conversion</h3><p class="lede">The oil tank and burner come out. Gas, propane or an all-electric system goes in.</p><a class="button-with-circle" href="#svc-conversion"><span>Go to energy conversion</span><div class="button-circle-w"><div class="button-circle"></div></div></a></div>
+        <div class="hstop"><p class="where mono">[ Basement to attic ]</p><h3 class="disp">One team for all of it.</h3><p class="lede">Repairs, maintenance and new systems, whatever your house runs on.</p><a class="button-with-circle" href="book/"><span>Book online</span><div class="button-circle-w"><div class="button-circle"></div></div></a></div>
+      </div>
+      <ol class="hnav" aria-label="Stops in the house">
+        <li><button data-stop="1"><i></i>Heat pumps &amp; ductless</button></li>
+        <li><button data-stop="2"><i></i>Air conditioning</button></li>
+        <li><button data-stop="3"><i></i>Indoor air quality</button></li>
+        <li><button data-stop="4"><i></i>Heating repair</button></li>
+        <li><button data-stop="5"><i></i>Energy conversion</button></li>
+      </ol>
+    </div>
+    <p class="hhint mono" aria-hidden="true"><span class="notouch">[ Scroll to open · drag to turn ]</span><span class="touch">[ Scroll to open · tap a pin ]</span></p>
+  </div>
+</section>
+
+<!-- Round 3 · Season ring: two photographs, one inside temperature. Job: the promise of steady comfort. -->
+<section class="mo two season" id="season" aria-labelledby="season-h">
+  <div class="mstage" data-stage data-pos="50 50" data-mpos="64 50" data-c="66 33" data-mc="67 33">
+    <img class="cover" src="../img/gen/heat-radiator.jpg" srcset="../img/gen/heat-radiator-m.jpg 1200w, ../img/gen/heat-radiator.jpg 2560w" sizes="(orientation:portrait) 178vh, 100vw" alt="A warm room in winter: a cast-iron radiator under a window, snow on the stone wall outside" width="2560" height="1440" loading="lazy" decoding="async">
+    <i class="ring" aria-hidden="true"></i>
+    <img class="cover sB" src="../img/gen/cool-shingle.jpg" srcset="../img/gen/cool-shingle-m.jpg 1200w, ../img/gen/cool-shingle.jpg 2560w" sizes="(orientation:portrait) 178vh, 100vw" alt="A cool white room in summer: a ductless unit high on the wall, a window seat, green marsh outside" width="2560" height="1440" loading="lazy" decoding="async">
+    <div class="glass pane" data-frost="heat-radiator">
+      <p class="mono">[ Inside, all year ]</p>
+      <div class="sRow"><p class="sTemp disp" aria-label="70 degrees">70°</p><p class="mono" id="sOut">[ Outside 88° · July ]</p></div>
+      <h2 class="disp" id="season-h">Outside changes.<br>Inside holds.</h2>
+      <p class="lede">The temperature you set is the temperature you get, in January and in July.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Route chapters -->
+<section class="route" id="heating" style="--bg:#93543A;--bgL:#D3B29D" aria-label="Heating">
+  <div class="curtain portal" data-zoom="22"><div class="cstage" data-stage data-pos="70 50" data-mpos="72 50" data-o="73 65.5" data-mo="73 65.5"><div class="pphoto"><img class="cover" src="../img/gen/dusk-colonial.jpg" srcset="../img/gen/dusk-colonial-m.jpg 1200w, ../img/gen/dusk-colonial.jpg 2560w" sizes="(orientation:portrait) 178vh, 100vw" alt="A white clapboard colonial with black shutters at dusk in early winter, every window lit, snow on the lawn and the stone wall" width="2560" height="1440" loading="lazy" decoding="async"></div><div class="glass pcap" data-frost="dusk-colonial"><p class="mono">[ Keep scrolling: go in ]</p><p>Come in from the cold.</p></div><h2 class="cword disp" style="--n:7" aria-label="Heating"></h2></div></div>
+  <div class="rhero">
+    <p class="rtag mono">[ Route 01 · Heating ]</p>
+    <h3 class="rbig disp" data-split>Heating <img src="../img/boiler-copper.jpg" alt="A new floor-standing boiler with clean copper piping in a basement" loading="lazy"> repair</h3><p class="rsmall" data-rv style="--d:.3s">Furnaces and boilers diagnosed and fixed.</p>
+  </div>
+  <div class="journal">
+    <div class="col" id="svc-conversion" data-rv><p class="mono">[ 02 / 08 ]</p><h4 class="disp">Energy conversion</h4><p class="sub">Oil to gas, oil to propane, or all-electric.</p><i class="vline" data-line></i></div>
+    <div class="col" data-rv style="--d:.12s"><p class="mono">[ 03 / 08 ]</p><h4 class="disp">Geothermal</h4><p class="sub">Ground-source systems installed and maintained.</p><i class="vline" data-line></i></div>
+    <figure class="col tilt" data-rv style="--d:.24s;--ry:-6deg"><img src="../img/old-boiler.jpg" alt="An old green oil boiler with red valves" loading="lazy"><figcaption class="mono">[ The before: an old oil boiler ]</figcaption></figure>
+  </div>
+
+  <!-- Round 3 · Geothermal: the lawn, then the ground under it. Job: show what is otherwise invisible. -->
+  <div class="mo two geo3" id="geo" role="group" aria-labelledby="geo-h">
+    <div class="mstage" data-stage data-pos="50 50" data-mpos="50 50">
+      <img class="cover" src="../img/gen/geo-yard.jpg" srcset="../img/gen/geo-yard-m.jpg 1200w, ../img/gen/geo-yard.jpg 2560w" sizes="(orientation:portrait) 178vh, 100vw" alt="A wide lawn beside a stone farmhouse on an October morning; nothing mechanical is visible" width="2560" height="1440" loading="lazy" decoding="async">
+      <div class="sB gcrop"><img class="cover" src="../img/gen/geo-cutaway.jpg" srcset="../img/gen/geo-cutaway-m.jpg 1200w, ../img/gen/geo-cutaway.jpg 2560w" sizes="(orientation:portrait) 178vh, 100vw" alt="A cutaway through the ground: topsoil, clay, gravel and bedrock, with two loop pipes running down through them and back up" width="2560" height="1440" loading="lazy" decoding="async"></div>
+      <i class="edge" aria-hidden="true"></i>
+      <div class="glass pane" data-frost="geo-yard">
+        <p class="mono">[ Geothermal ]</p>
+        <h2 class="disp" id="geo-h">Warmth from<br>your own ground.</h2>
+        <p class="lede">A loop buried in the yard brings the ground’s steady temperature indoors: heat in winter, cooling in summer.</p>
+        <p class="mono status"><i aria-hidden="true"></i><span id="geoState">[ Below it: the loop ]</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="gridb">
+    <p class="tags mono" data-rv><span>[ Burners ]</span><i></i><span>[ Furnaces ]</span><i></i><span>[ Boiler rooms ]</span></p>
+    <div class="tiles">
+      <figure class="tilt" style="--ry:7deg" data-rv><img src="../img/oil-burner.jpg" alt="An old blue oil boiler with a red burner" loading="lazy"><figcaption class="mono">Oil boiler, red burner</figcaption></figure>
+      <figure class="tilt" data-rv style="--d:.1s"><img src="../img/tech-furnace.jpg" alt="A technician at an open furnace" loading="lazy"><figcaption class="mono">At an open furnace</figcaption></figure>
+      <figure class="tilt" data-rv style="--d:.2s;--ry:-7deg"><img src="../img/boiler-room-white.jpg" alt="Boiler room with white piping, grey boilers and a green pump" loading="lazy"><figcaption class="mono">Boilers, white piping</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="route" id="cooling" style="--bg:#2E4478;--bgL:#AEB8CF" aria-label="Cooling">
+  <div class="curtain portal" data-zoom="12"><div class="cstage" data-stage data-pos="50 50" data-mpos="22 50" data-o="30.5 23" data-mo="30.5 23"><div class="pphoto"><img class="cover" src="../img/gen/air-bedroom.jpg" srcset="../img/gen/air-bedroom-m.jpg 1200w, ../img/gen/air-bedroom.jpg 2560w" sizes="(orientation:portrait) 178vh, 100vw" alt="A sunlit bedroom on a spring morning: white linen, a plant by the window, a steel register in the oak floor" width="2560" height="1440" loading="lazy" decoding="async"></div><div class="glass pcap" data-frost="air-bedroom"><p class="mono">[ Keep scrolling: go in ]</p><p>Now the other half of the year.</p></div><h2 class="cword disp" style="--n:7" aria-label="Cooling"></h2></div></div>
+  <div class="rhero">
+    <p class="rtag mono">[ Route 02 · Cooling ]</p>
+    <h3 class="rbig disp" data-split>Air <img src="../img/condensers-four.jpg" alt="Four central-air condensers on a pad beside an old stone building" loading="lazy"> conditioning</h3><p class="rsmall" data-rv style="--d:.3s">Central air repaired, tuned up or replaced before the heat arrives.</p>
+  </div>
+  <div class="journal">
+    <div class="col" data-rv><p class="mono">[ 05 / 08 ]</p><h4 class="disp">Heat pumps &amp; ductless</h4><p class="sub">Efficient heating and cooling in one system, including ductless mini-splits.</p><i class="vline" data-line></i></div>
+    <div class="col" id="svc-iaq" data-rv style="--d:.12s"><p class="mono">[ 06 / 08 ]</p><h4 class="disp">Indoor air quality</h4><p class="sub">Humidifiers, dehumidifiers and air purifiers.</p><i class="vline" data-line></i></div>
+    <figure class="col tilt" data-rv style="--d:.24s;--ry:-6deg"><img src="../img/tech-furnace-2.jpg" alt="A technician kneeling at a furnace with a meter" loading="lazy" style="object-position:50% 40%"><figcaption class="mono">[ Testing with a meter ]</figcaption></figure>
+  </div>
+
+  <!-- Round 3 · The heat pump: a studio photograph leads in, then a real 3D unit (WebGL) comes apart. Job: knowledge (what each part does, what failing looks like). -->
+  <div class="mo hp3" id="hp" role="group" aria-labelledby="hp-h">
+    <div class="mstage">
+      <div class="hpfig" data-stage data-pos="50 50" data-mpos="50 50">
+        <img class="cover sA" src="../img/gen/hp-studio.jpg" srcset="../img/gen/hp-studio-m.jpg 1200w, ../img/gen/hp-studio.jpg 2560w" sizes="(orientation:portrait) 178vh, 100vw" alt="An outdoor heat pump on a grey pad, photographed in a studio" width="2560" height="1440" loading="lazy" decoding="async">
+        <canvas id="hpc" aria-hidden="true"></canvas>
+        <i class="hpdot" aria-hidden="true"></i>
+      </div>
+      <div class="mcopy">
+        <p class="mono">[ Heat pump · five parts ]</p>
+        <h2 class="disp" id="hp-h">Inside a<br>heat pump.</h2>
+        <p class="lede">Efficient heating and cooling in one system. Here is what each part does, and what you’d notice if it failed.</p>
+      </div>
+      <ol class="hparts"><li class="intro"><span class="does">Efficient heating and cooling in one system. Keep scrolling: it comes apart, and each part says what it does and what you’d notice if it failed.</span></li><li data-pt="50 11" data-mpt="50 11"><span class="mono">[ Top panel and guard ]</span><span class="does">Keeps hands, leaves and snow out of the fan.</span><span class="fail"><span><b>Call us if you notice</b>A rattle on top, or leaves and ice sitting on the grille.</span></span></li><li data-pt="51 24" data-mpt="51 24"><span class="mono">[ Fan ]</span><span class="does">Pulls outdoor air across the coil.</span><span class="fail"><span><b>Call us if you notice</b>The unit hums but the blades don’t turn.</span></span></li><li data-pt="43 44" data-mpt="43 44"><span class="mono">[ Cabinet ]</span><span class="does">Shields the coil and lets air through its louvres.</span><span class="fail"><span><b>Call us if you notice</b>Louvres packed with leaves or snow: the system runs longer for less.</span></span></li><li data-pt="41 73" data-mpt="41 73"><span class="mono">[ Coil ]</span><span class="does">Where the refrigerant takes heat from the outdoor air in winter, and gives heat up in summer.</span><span class="fail"><span><b>Call us if you notice</b>Thick ice that doesn’t clear after a defrost.</span></span></li><li data-pt="53.5 74" data-mpt="53.5 74"><span class="mono">[ Compressor ]</span><span class="does">Pumps the refrigerant that carries heat into the house, or out of it.</span><span class="fail"><span><b>Call us if you notice</b>Hard starts, a tripped breaker, or air that is neither warm nor cool.</span></span></li></ol>
+    </div>
+  </div>
+  <div class="numbers">
+    <div class="num" data-rv><i class="hl"></i><span class="n disp">12</span><span class="mono">[ years in one Greenwich condo ]</span></div>
+    <div class="num" data-rv style="--d:.12s"><i class="hl"></i><span class="n disp">1</span><span class="mono">[ day to restore a dead air-conditioning system ]</span></div>
+    <p class="src" data-rv style="--d:.24s">Both numbers are from one five-star review. <a href="#area">Read it at Greenwich</a>.<span class="mono">Joseph K., Greenwich · Google · 4 months ago</span></p>
+  </div>
+</section>
+
+<section class="route" id="specialty" style="--bg:#5F8482;--bgL:#AFC1C0" aria-label="Specialty and commercial">
+  <div class="curtain portal" data-zoom="9"><div class="cstage" data-stage data-pos="50 50" data-mpos="50 50" data-o="50 71" data-mo="50 71"><div class="pphoto"><img class="cover" src="../img/gen/wine-cellar.jpg" srcset="../img/gen/wine-cellar-m.jpg 1200w, ../img/gen/wine-cellar.jpg 2560w" sizes="(orientation:portrait) 178vh, 100vw" alt="A private wine cellar with walnut racks along both walls and a cooling grille high on the stone end wall" width="2560" height="1440" loading="lazy" decoding="async"></div><div class="glass pcap" data-frost="wine-cellar"><p class="mono">[ Keep scrolling: go in ]</p><p>Some rooms need an exact climate.</p></div><h2 class="cword disp" style="--n:9" aria-label="Specialty"></h2></div></div>
+  <div class="rhero">
+    <p class="rtag mono">[ Route 03 · Specialty &amp; commercial ]</p>
+    <h3 class="rbig disp" data-split>Specialty <img src="../img/tech-pumps.jpg" alt="A technician working on red pump and motor assemblies" loading="lazy"> climates</h3><p class="rsmall" data-rv style="--d:.3s">Wine cellars, indoor pools, stables, collector cars and more.</p>
+  </div>
+  <div class="journal">
+    <div class="col" data-rv><p class="mono">[ 08 / 08 ]</p><h4 class="disp">Commercial HVAC</h4><p class="sub">Rooftop units, building controls, fit-outs and maintenance plans.</p></div>
+    <figure class="col wide tilt" data-rv style="--d:.12s;--ry:-5deg"><img class="ph" src="../img/gen/commercial-roof.jpg" srcset="../img/gen/commercial-roof-m.jpg 1200w, ../img/gen/commercial-roof.jpg 2560w" sizes="(max-width:767px) 100vw, 60vw" alt="Three commercial rooftop units on a brick building at sunset, a harbour town and a steeple beyond" width="2560" height="1440" loading="lazy" decoding="async"><figcaption class="mono">[ Rooftop units over a harbour town ]</figcaption></figure>
+  </div>
+  <!-- Round 3 · Indoor pool: fogged glass clears. Job: what an exact climate means, shown. -->
+  <div class="mo two pool3" id="pool" role="group" aria-labelledby="pool-h">
+    <div class="mstage" data-stage data-pos="50 50" data-mpos="78 50">
+      <img class="cover" src="../img/gen/pool-fog.jpg" srcset="../img/gen/pool-fog-m.jpg 1200w, ../img/gen/pool-fog.jpg 2560w" sizes="(orientation:portrait) 178vh, 100vw" alt="An indoor pool room in winter with its tall windows fogged over" width="2560" height="1440" loading="lazy" decoding="async">
+      <img class="cover sB" src="../img/gen/pool-clear.jpg" srcset="../img/gen/pool-clear-m.jpg 1200w, ../img/gen/pool-clear.jpg 2560w" sizes="(orientation:portrait) 178vh, 100vw" alt="The same pool room with every pane clear, snow and bare oaks outside" width="2560" height="1440" loading="lazy" decoding="async">
+      <div class="glass pane" data-frost="pool-fog">
+        <p class="mono">[ Indoor pools ]</p>
+        <h2 class="disp" id="pool-h">Clear glass,<br>all winter.</h2>
+        <p class="lede">A pool gives off moisture all day. The right equipment takes it out of the air, so the windows stay clear and the room stays dry.</p>
+        <p class="mono status"><i aria-hidden="true"></i><span id="poolState">[ Glass: clear ]</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="hole" id="hole"><img id="holeImg" src="../img/training-room.jpg" alt="Technicians in a classroom training session" loading="lazy"></div>
+  <p class="hole-cap mono">[ In class: technicians at a training session ]</p>
+</section>
+
+
+<!-- 4. Reviews -->
+<section class="sec onphoto" id="reviews" aria-labelledby="rv-h">
+  <div class="fbk" aria-hidden="true"><img src="../img/gen/register-room-frost.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+  <div class="sec-head"><h2 class="disp" id="rv-h" data-rv>Reviews</h2><p class="mono" data-rv style="--d:.1s">[ Google · five stars each ]</p></div>
+  <div class="rv-grid">
+    <figure class="rv" data-rv><blockquote>“Alliance has been my Heating and AC service company for 45 years, in three different homes and my office. Their service and sales departments are professional, honest and reliable.”</blockquote><figcaption class="meta"><i class="hline t"></i><span>Richard G.</span><i class="vline"></i><span><b class="stars" aria-label="5 stars">★★★★★</b>Google · a month ago</span><i class="hline b"></i></figcaption></figure>
+    <figure class="rv" data-rv style="--d:.1s"><blockquote>“I’ve worked with Alliance for many years on projects both large and small, and they’ve consistently delivered. Most recently, they were able to diagnose and resolve an issue in five minutes that another large, reputable company insisted would require replacing all of the control components.”</blockquote><figcaption class="meta"><i class="hline t"></i><span>Christopher C.</span><i class="vline"></i><span><b class="stars" aria-label="5 stars">★★★★★</b>Google · a month ago</span><i class="hline b"></i></figcaption></figure>
+    <figure class="rv" data-rv><blockquote>“Very professional. Did an HVAC replacement in our home and the team was great. We used to do business with another firm, and have switched to Alliance for ongoing maintenance.”</blockquote><figcaption class="meta"><i class="hline t"></i><span>Mark H.</span><i class="vline"></i><span><b class="stars" aria-label="5 stars">★★★★★</b>Google · 2 months ago</span><i class="hline b"></i></figcaption></figure>
+    <figure class="rv" data-rv style="--d:.1s"><blockquote>“I was able to get an appointment for HVAC maintenance on the day that was convenient for me. Service person was prompt and professional.”</blockquote><figcaption class="meta"><i class="hline t"></i><span>Mary C.</span><i class="vline"></i><span><b class="stars" aria-label="5 stars">★★★★★</b>Google · this week</span><i class="hline b"></i></figcaption></figure>
+  </div>
+</section>
+
+<!-- 5. What it costs + proof -->
+<section class="cost onphoto" id="cost" aria-labelledby="cost-h">
+  <div class="fbk" aria-hidden="true"><img src="../img/gen/mech-room-frost.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+  <div class="top">
+    <div data-rv>
+      <h2 class="disp" id="cost-h">What it costs</h2>
+      <p class="line">Every recommendation comes with transparent pricing before work starts. Financing is available through Synchrony for new systems.</p>
+      <p class="lic mono">[ CT HVAC license HTG.0401809-S1 ]</p>
+    </div>
+    <blockquote data-rv style="--d:.15s">“Alliance did not submit the lowest estimate but the premium was worth it for peace of mind.”<cite class="mono">Daphne · Google review · 2 months ago</cite></blockquote>
+  </div>
+  <div class="figs">
+    <i class="hline"></i>
+    <div data-rv><span class="n disp">24/7</span><span class="mono">[ Emergency service ]</span></div>
+    <div data-rv style="--d:.12s"><span class="n disp">A+</span><span class="mono">[ BBB · accredited since 2013 ]</span></div>
+  </div>
+</section>
+
+<!-- 6. How it works -->
+<section class="sec how" id="how" aria-labelledby="how-h">
+  <div class="sec-head"><h2 class="disp" id="how-h" data-rv>How it works</h2><p class="mono" data-rv style="--d:.1s">[ Three steps ]</p></div>
+  <div class="how3">
+    <figure data-rv><img class="ph" src="../img/gen/lineset.jpg" srcset="../img/gen/lineset-m.jpg 1200w, ../img/gen/lineset.jpg 2560w" sizes="(max-width:767px) 100vw, 42vw" alt="A new copper line set and a brass service valve mounted on a cedar-shingle wall in late sun" width="2560" height="1440" loading="lazy" decoding="async"></figure>
+    <ol>
+      <li data-rv><span class="n disp" aria-hidden="true">1</span><div><h3>Call, text or book.</h3><p>Tell us what’s going on and where.</p></div></li>
+      <li data-rv style="--d:.1s"><span class="n disp" aria-hidden="true">2</span><div><h3>We come out and explain.</h3><p>Honest options in plain words; we only suggest what you actually need.</p></div></li>
+      <li data-rv style="--d:.2s"><span class="n disp" aria-hidden="true">3</span><div><h3>Done properly.</h3><p>Shoe covers on, workspace left clean, and a maintenance plan if you want one.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 7. Where we work: the shoreline from the air. Job: local proof. (The true service-area map comes with the full build.) -->
+<section class="mo coast" id="area" aria-labelledby="area-h">
+  <div class="mstage" data-stage data-pos="50 50" data-mpos="50 50">
+    <img class="cover cimg" src="../img/gen/coast-aerial.jpg" srcset="../img/gen/coast-aerial-m.jpg 1200w, ../img/gen/coast-aerial.jpg 2560w" sizes="(orientation:portrait) 178vh, 100vw" alt="A Connecticut-style shoreline from the air in October light: tree-covered neighbourhoods, white steeples and a small harbour" width="2560" height="1440" loading="lazy" decoding="async">
+    <div class="glass cHead" data-frost="coast-aerial">
+      <h2 class="disp" id="area-h">Where we work</h2>
+      <p class="line">Based in Bridgeport and across Connecticut, especially Fairfield and New Haven counties, plus Westchester, Putnam and Dutchess counties in New York.</p>
+    </div>
+    <ul class="glass towns" data-frost="coast-aerial" aria-label="Towns, west to east along the shore, then inland"><li data-t="Greenwich"><i></i>Greenwich</li><li data-t="Stamford"><i></i>Stamford</li><li data-t="Darien"><i></i>Darien</li><li data-t="Norwalk"><i></i>Norwalk</li><li data-t="Westport"><i></i>Westport</li><li data-t="Fairfield"><i></i>Fairfield</li><li data-t="Bridgeport"><i></i>Bridgeport<small>Home base</small></li><li data-t="Trumbull"><i></i>Trumbull</li><li data-t="Danbury"><i></i>Danbury</li><li data-t="Rye"><i></i>Rye<small>New York</small></li></ul>
+    <figure class="glass trev t1" data-frost="coast-aerial"><blockquote>“We have been using Alliance for the last 12 years in Our Condo in Greenwich. This year we had the experience of our air conditioning system having died. … Alliance who did a fabulous job in one day to restore our air-conditioning.”</blockquote><figcaption class="mono"><b class="stars" aria-label="5 stars">★★★★★</b>Joseph K., Greenwich · Google · 4 months ago</figcaption></figure>
+    <figure class="glass trev t2" data-frost="coast-aerial"><blockquote>“We recently had a particularly tricky problem with one of our rooftop units and Alliance got it fixed. They respond to requests and questions quickly and knowledgeably.”</blockquote><figcaption class="mono"><b class="stars" aria-label="5 stars">★★★★★</b>Community Synagogue of Rye · Google · 2 months ago</figcaption></figure>
+  </div>
+</section>
+
+<!-- 8. FAQ -->
+<section class="sec" id="faq" aria-labelledby="faq-h">
+  <div class="sec-head"><h2 class="disp" id="faq-h" data-rv>Questions</h2></div>
+  <div class="faq-list" data-rv>
+    <details><summary><span class="mono">[01]</span><span>Do you handle emergencies?</span><i class="x" aria-hidden="true"></i></summary><p class="a">Yes. Alliance offers 24/7 emergency service; call (203) 335-9464.</p></details>
+    <details><summary><span class="mono">[02]</span><span>Do you install heat pumps and geothermal?</span><i class="x" aria-hidden="true"></i></summary><p class="a">Yes. Alliance is an Energize CT participating heat-pump contractor and a ClimateMaster geothermal dealer.</p></details>
+    <details><summary><span class="mono">[03]</span><span>Can I finance a new system?</span><i class="x" aria-hidden="true"></i></summary><p class="a">Yes, through Synchrony. The team will walk you through options before you decide.</p></details>
+    <details><summary><span class="mono">[04]</span><span>Do you work outside Connecticut?</span><i class="x" aria-hidden="true"></i></summary><p class="a">Yes, in Westchester, Putnam and Dutchess counties in New York.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="foot onphoto">
+  <div class="fbk" aria-hidden="true"><img src="../img/gen/register-frost.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+  <p class="big disp" data-rv>Comfort,<span class="mbr"></span> dialed in.</p>
+  <img class="logo" src="../img/logo-color.png" alt="Alliance Heating &amp; Air Conditioning, Inc. Residential · Commercial Mechanical Contractors" loading="lazy" width="2382" height="642">
+  <p class="info">Alliance Heating &amp; Air Conditioning, Inc. · 25 Brookfield Avenue, Bridgeport, CT 06610<br>(203) 335-9464 · CT HVAC license HTG.0401809-S1</p>
+  <nav aria-label="Footer"><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#area">Service area</a><a href="book/">Book online</a></nav>
+  <div class="corners"><span>[ Residential · Commercial Mechanical Contractors ]</span><span>[ Demo 3 · The House · Colonia Zacamil reference ]</span></div>
+</footer>
+
+<script>
+(function(){
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const io3 = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;          // power3.inOut
+const ioCubic = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;      // ease-in-out-cubic (.645,.045,.355,1 approx)
+const isMobile = () => innerWidth < 768;
+
+/* ---------- 1. Hero: the loader timeline, mapped onto scroll (reversible) ---------- */
+const hero = $('#top'), stage = $('#stage'), bgw = $('#bgw'), bgimg = $('#bgimg'), picw = $('#picw');
+const textL = $('#textL'), textR = $('#textR'), desc = $('#desc'), btn = $('#discover'), cue = $('#cue');
+const labs = [$('#labL'), $('#labR')], feather = $('#feather');
+let G = {};
+function layout() {
+  textL.style.transform = textR.style.transform = 'none';
+  const sr = stage.getBoundingClientRect(), pr = picw.getBoundingClientRect();
+  const W = stage.clientWidth, H = stage.clientHeight;
+  const lr = textL.getBoundingClientRect(), rr = textR.getBoundingClientRect();
+  G = { T: pr.top - sr.top, L: pr.left - sr.left, R: W - (pr.right - sr.left), B: H - (pr.bottom - sr.top), W, H,
+    sEnd: Math.max(.8, pr.width / W + .006, pr.height / H + .006),
+    dL: Math.min(400, lr.left - sr.left - 6), dR: Math.min(400, W - (rr.right - sr.left) - 6),
+    labY: labs.map((l) => H - l.offsetTop) };
+  // scale origin chosen so the van's ALLIANCE lettering lands in the headline slot (image point FX,FY under object-fit:cover)
+  const iw = 2000, ih = 1713, FX = .71, FY = .37, k = Math.max(W / iw, H / ih), dw = iw * k, dh = ih * k;
+  const op = getComputedStyle(bgimg).objectPosition.split(' ').map((v) => parseFloat(v) / 100);
+  const px = (W - dw) * op[0] + FX * dw, py = (H - dh) * op[1] + FY * dh;
+  const cx = G.L + (W - G.L - G.R) / 2, cy = G.T + (H - G.T - G.B) / 2, s = G.sEnd;
+  let ox = (cx - px * s) / (1 - s), oy = (cy - py * s) / (1 - s);
+  // keep the scaled image covering the slot
+  const minX = (W - G.R - W * s) / (1 - s), maxX = G.L / (1 - s);
+  const minY = (H - G.B - H * s) / (1 - s), maxY = G.T / (1 - s);
+  ox = Math.min(Math.max(ox, Math.min(minX, maxX)), Math.max(minX, maxX)); oy = Math.min(Math.max(oy, Math.min(minY, maxY)), Math.max(minY, maxY));
+  G.origin = `${ox.toFixed(1)}px ${oy.toFixed(1)}px`;
+  btn.style.setProperty('--width', btn.offsetWidth + 'px');
+  heroUpdate();
+}
+function heroUpdate() {
+  const span = hero.offsetHeight - stage.offsetHeight;
+  const p = clamp(-hero.getBoundingClientRect().top / span);
+  const c = ioCubic(clamp(p / .6));
+  bgw.style.clipPath = `inset(${G.T * c}px ${G.R * c}px ${G.B * c}px ${G.L * c}px round ${18 * c}px)`;
+  bgw.style.webkitClipPath = bgw.style.clipPath;
+  bgimg.style.transform = `scale(${1 - (1 - G.sEnd) * c})`;
+  bgimg.style.transformOrigin = G.origin;
+  feather.style.opacity = 1 - c;
+  const w = io3(clamp((p - .08) / .55));
+  const o = clamp((p - .3) / .26);
+  if (isMobile()) { textL.style.transform = `translate(0,${-80 * (1 - w)}px)`; textR.style.transform = `translate(0,${80 * (1 - w)}px)`; }
+  else { textL.style.transform = `translate(${-G.dL * (1 - w)}px,0)`; textR.style.transform = `translate(${G.dR * (1 - w)}px,0)`; }
+  textL.style.opacity = textR.style.opacity = o;
+  const o2 = clamp((p - .42) / .3);
+  desc.style.opacity = btn.style.opacity = o2;
+  btn.style.pointerEvents = o2 > .5 ? 'all' : 'none';
+  cue.style.opacity = 1 - clamp(p / .08);
+  labs.forEach((l, i) => l.classList.toggle('onpaper', G.B * c > G.labY[i] + 8));
+}
+
+/* ---------- 2. Pins + gold story card ---------- */
+const GROUPS = [
+  { t: 'Home heating & cooling', line: 'Furnaces, boilers, central air, heat pumps and ductless mini-splits, repaired, tuned up or replaced.', img: 'boiler-service.jpg', alt: 'A technician working on an open high-efficiency boiler with copper piping', pos: '50% 45%', route: 'heating', rn: 'Heating' },
+  { t: 'Indoor air', line: 'Humidifiers, dehumidifiers and air purifiers that make every room feel right.', img: 'combi-boiler-service.jpg', alt: 'A technician servicing an opened wall-hung boiler', pos: '50% 40%', route: 'cooling', rn: 'Cooling' },
+  { t: 'Commercial', line: 'Rooftop units, building automation, tenant fit-outs, new construction and maintenance plans.', img: 'boiler-room-twin.jpg', alt: 'Two grey high-efficiency boilers with white venting in a commercial mechanical room', pos: '50% 60%', route: 'specialty', rn: 'Specialty' },
+  { t: 'Specialty environments', line: 'Exact climates for wine cellars, indoor pools, equestrian arenas, collector cars, museums, greenhouses, clean rooms and computer rooms.', img: 'poolpak-natatorium.jpg', alt: 'A PoolPak indoor-pool dehumidification unit in a mechanical room', pos: '50% 45%', route: 'specialty', rn: 'Specialty' },
+];
+const card = $('#card'), frame = $('#pinframe'), pinsW = $('#pinsW'), pins = $$('.pin');
+let cur = -1, lastPin = null, leaveT;
+pins.forEach((p) => {
+  const g = GROUPS[+p.dataset.g];
+  p.setAttribute('aria-label', g.t + ': open details');
+  p.addEventListener('click', (e) => { e.stopPropagation(); openCard(+p.dataset.g, p); });
+});
+function fill(i) {
+  const g = GROUPS[i];
+  $('#cTitle').textContent = g.t; $('#cRoute').textContent = `(${g.rn} route)`; $('#cLine').textContent = g.line;
+  const im = $('#cPic'); im.src = '../img/' + g.img; im.alt = g.alt; im.style.objectPosition = g.pos;
+  $('#cNum').textContent = String(i + 1).padStart(2, '0') + ' / 04';
+  $('#cGo').href = '#' + g.route; $('#cGoT').textContent = `Open the ${g.rn.toLowerCase()} route`;
+  card.querySelector('.scroller').scrollTop = 0;
+}
+function openCard(i, pinEl) {
+  clearTimeout(leaveT);
+  cur = i; if (pinEl) lastPin = pinEl;
+  const pin = pins[i]; const pr = pin.getBoundingClientRect(), fr = frame.getBoundingClientRect();
+  frame.querySelector('img').style.transformOrigin = `${((pr.left + pr.width / 2 - fr.left) / fr.width) * 100}% ${((pr.top + 18 - fr.top) / fr.height) * 100}%`;
+  frame.classList.add('zoom'); pinsW.classList.add('hidden');
+  fill(i);
+  card.classList.remove('leave', 'enter', 'mounted'); void card.offsetWidth;
+  card.setAttribute('aria-hidden', 'false');
+  requestAnimationFrame(() => { card.classList.add('mounted', 'enter'); $('#cClose').focus({ preventScroll: true }); });
+}
+function closeCard(restore = true) {
+  if (cur < 0) return; cur = -1;
+  card.classList.replace('enter', 'leave'); card.setAttribute('aria-hidden', 'true');
+  leaveT = setTimeout(() => card.classList.remove('leave', 'mounted'), 520);
+  frame.classList.remove('zoom'); pinsW.classList.remove('hidden');
+  if (restore && lastPin) lastPin.focus({ preventScroll: true });
+}
+$('#cClose').addEventListener('click', () => closeCard());
+$('#cNext').addEventListener('click', () => openCard((cur + 1) % 4));
+$('#cPrev').addEventListener('click', () => openCard((cur + 3) % 4));
+$('#cGo').addEventListener('click', () => closeCard(false));
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && cur >= 0) closeCard(); });
+document.addEventListener('click', (e) => { if (cur >= 0 && !card.contains(e.target) && !e.target.closest('.pin')) closeCard(false); });
+new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting && cur >= 0) closeCard(false); }), { threshold: 0 }).observe($('#services'));
+// touch screens: pins open into labelled pills when the photo comes into view (no hover on phones)
+const touch = matchMedia('(hover:none), (pointer:coarse)');
+new IntersectionObserver((es) => es.forEach((e) => { if (touch.matches) frame.classList.toggle('expand', e.isIntersecting); }), { threshold: .45 }).observe(frame);
+
+/* ---------- 3. Curtains: giant word rises in a 55ms stagger, holds, leaves (scroll-triggered, reversible) ---------- */
+const curtains = $$('.curtain').map((c) => {
+  const w = c.querySelector('.cword'); const word = w.getAttribute('aria-label').toUpperCase();
+  w.innerHTML = [...word].map((ch, i) => `<span class="l" aria-hidden="true" style="--i:${i}">${ch}</span>`).join('');
+  return { c, w, st: '', stage: c.querySelector('.cstage'), ph: c.querySelector('.pphoto'), img: c.querySelector('.pphoto img'), cap: c.querySelector('.pcap'), z: '' };
+});
+// portals: the photograph grows around one opening (a door, a window, an aisle) until the page is through it
+function portalLayout() {
+  curtains.forEach((o) => { if (!o.ph) return; const g = coverGeo(o.stage), q = pt(o.stage, 'o'); o.img.style.transformOrigin = `${(g.x0 + q[0] * g.dw).toFixed(1)}px ${(g.y0 + q[1] * g.dh).toFixed(1)}px`; o.z = ''; });
+}
+function curtainUpdate() {
+  const vh = innerHeight;
+  curtains.forEach((o) => {
+    const r = o.c.getBoundingClientRect(); let st;
+    if (o.ph) {
+      const p = clamp(-r.top / Math.max(1, o.c.offsetHeight - o.stage.offsetHeight));
+      if (r.bottom > -60 && r.top < vh + 60) {
+        const t = seg(p, .08, .56), e = t * t * (3 - 2 * t), z = e.toFixed(4);
+        if (z !== o.z) {
+          o.z = z;
+          o.img.style.transform = `scale(${Math.exp(Math.log(+o.c.dataset.zoom || 7) * e).toFixed(4)})`;
+          const op = 1 - seg(p, .44, .56); o.ph.style.opacity = op.toFixed(3); o.ph.style.visibility = op <= 0 ? 'hidden' : 'visible';
+        }
+        const co = (1 - seg(p, .04, .11)).toFixed(3); if (o.cap._o !== co) { o.cap._o = co; o.cap.style.opacity = co; o.cap.style.visibility = co === '0.000' ? 'hidden' : 'visible'; }
+      }
+      st = p < .5 ? 'pre' : r.bottom < vh * .98 ? 'out' : 'in';
+    } else st = r.top > vh * .32 ? 'pre' : r.bottom < vh * .98 ? 'out' : 'in';
+    if (st === o.st) return; o.st = st;
+    o.w.classList.toggle('in', st === 'in'); o.w.classList.toggle('out', st === 'out');
+  });
+}
+
+/* ---------- route hero chars (reference Hero.vue: chars y 100% -> 0, random 10ms stagger) ---------- */
+$$('[data-split]').forEach((el) => {
+  [...el.childNodes].forEach((n) => {
+    if (n.nodeType !== 3) return;
+    const frag = document.createDocumentFragment();
+    n.textContent.split(/(\s+)/).forEach((t) => {
+      if (!t) return;
+      if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(' ')); return; }
+      const w = document.createElement('span'); w.className = 'word'; w.setAttribute('aria-hidden', 'true');
+      [...t].forEach((ch) => { const s = document.createElement('span'); s.className = 'char'; s.textContent = ch; s.style.setProperty('--cd', (Math.random() * .25).toFixed(3) + 's'); w.appendChild(s); });
+      frag.appendChild(w);
+    });
+    n.replaceWith(frag);
+  });
+  el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+});
+
+/* ---------- section-hole: photo drifts 10% -> -10% while the window crosses the screen (scrubbed) ---------- */
+const hole = $('#hole'), holeImg = $('#holeImg');
+function holeUpdate() {
+  const r = hole.getBoundingClientRect(), vh = innerHeight;
+  if (r.bottom < -50 || r.top > vh + 50) return;
+  const t = clamp((vh * .9 - r.top) / (vh * .9 + r.height));
+  holeImg.style.transform = `translate(0,${(10 - 20 * t).toFixed(2)}%)`;
+}
+
+/* ---------- reveals (play once), with a retry when Chrome drops a class-triggered transition ---------- */
+function addIn(el, tries = 0) {
+  el.classList.add('in');
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (tries < 2 && el.getAnimations && el.getAnimations({ subtree: true }).length === 0 && !el.dataset.done) {
+      el.classList.remove('in'); void el.offsetWidth;
+      requestAnimationFrame(() => requestAnimationFrame(() => addIn(el, tries + 1)));
+    } else el.dataset.done = 1;
+  }));
+}
+const rio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { rio.unobserve(e.target); addIn(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+$$('[data-rv], [data-split], [data-line]').forEach((el) => rio.observe(el));
+
+
+/* ================= Round 2: HVAC moments =================
+   Pinned moments use native sticky stages and read progress from the pin's own height (offsetHeight).
+   Everything inside a sticky stage moves with 2D transforms or SVG attributes only. Every moment runs with
+   Reduce Motion on. Nothing redraws unless scroll progress changed. */
+const seg = (p, a, b) => clamp((p - a) / (b - a));
+const eio = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const eo = (t) => 1 - Math.pow(1 - t, 3);
+const pinP = (sec, st) => { const span = sec.offsetHeight - st.offsetHeight; return span > 0 ? clamp(-sec.getBoundingClientRect().top / span) : 0; };
+const MO = [];
+const setT = (el, v) => { if (el._t !== v) { el._t = v; el.setAttribute('transform', v); } };
+const setO = (el, v) => { const s = v.toFixed(3); if (el._o !== s) { el._o = s; el.style.opacity = s; } };
+
+/* ================= Round 3: photographs you scroll into =================
+   Every pinned piece is a native sticky stage whose progress comes from its own offsetHeight. Inside a stage only
+   2D transforms, opacity and clip-path change. Reduce Motion changes nothing. Nothing is written unless progress changed. */
+const coverGeo = (st) => {
+  const [iw, ih] = (st.dataset.dim || '2560x1440').split('x').map(Number), W = st.clientWidth, H = st.clientHeight, k = Math.max(W / iw, H / ih), dw = iw * k, dh = ih * k;
+  const pos = ((isMobile() && st.dataset.mpos) || st.dataset.pos || '50 50').split(' ').map((v) => parseFloat(v) / 100);
+  return { W, H, dw, dh, x0: (W - dw) * pos[0], y0: (H - dh) * pos[1], pos };
+};
+const pt = (el, key) => ((isMobile() && el.dataset['m' + key]) || el.dataset[key] || '50 50').split(' ').map((v) => parseFloat(v) / 100);
+// frosted panes: a pre-blurred copy of the stage photo, placed so it lines up with the sharp photo behind it
+function fitGlass() {
+  $$('[data-stage]').forEach((st) => {
+    const g = coverGeo(st), sr = st.getBoundingClientRect();
+    st.querySelectorAll('img.cover').forEach((im) => { im.style.objectPosition = `${g.pos[0] * 100}% ${g.pos[1] * 100}%`; });
+    st.querySelectorAll('[data-frost]').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      el.style.backgroundSize = `${g.dw.toFixed(1)}px ${g.dh.toFixed(1)}px`;
+      el.style.backgroundPosition = `${(g.x0 - (r.left - sr.left) - 1).toFixed(1)}px ${(g.y0 - (r.top - sr.top) - 1).toFixed(1)}px`;
+    });
+  });
+}
+const frostIO = new IntersectionObserver((es) => es.forEach((e) => {
+  if (!e.isIntersecting) return; frostIO.unobserve(e.target);
+  e.target.querySelectorAll('[data-frost]').forEach((el) => { el.style.backgroundImage = `url(../img/gen/${el.dataset.frost}-frost.jpg)`; });
+  e.target.querySelectorAll('img[loading=lazy]').forEach((im) => { im.loading = 'eager'; });
+}), { rootMargin: '200% 0px 200% 0px' });
+$$('[data-stage]').forEach((st) => frostIO.observe(st));
+
+/* Season ring: the summer photograph opens through a growing ring while the inside temperature stays put */
+(() => {
+  const sec = $('#season'); if (!sec) return;
+  const st = sec.querySelector('.mstage'), b = sec.querySelector('.sB'), ring = sec.querySelector('.ring'), out = $('#sOut');
+  const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July'];
+  let cx = 0, cy = 0, R = 1, last = '';
+  sec._layout = () => { const c = pt(st, 'c'), W = st.clientWidth, H = st.clientHeight; cx = c[0] * W; cy = c[1] * H; R = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) + 8; };
+  MO.push({ sec, st, update(p) {
+    const t = eio(seg(p, .14, .8)), r = t * R;
+    b.style.clipPath = b.style.webkitClipPath = `circle(${r.toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`;
+    ring.style.clipPath = ring.style.webkitClipPath = `circle(${(t > 0 && t < 1 ? r + 5 : 0).toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`;
+    const s = `[ Outside ${Math.round(24 + 64 * t)}° · ${MON[Math.round(t * 6)]} ]`; if (s !== last) { last = s; out.textContent = s; }
+  } });
+})();
+
+/* Geothermal: the lawn lifts away from the bottom edge up and the ground under it shows */
+(() => {
+  const sec = $('#geo'); if (!sec) return;
+  const st = sec.querySelector('.mstage'), b = sec.querySelector('.sB'), edge = sec.querySelector('.edge'), out = $('#geoState'); let last = '';
+  MO.push({ sec, st, update(p) {
+    const t = eio(seg(p, .14, .8)), y = (1 - t) * 100;
+    b.style.clipPath = b.style.webkitClipPath = `inset(${y.toFixed(2)}% 0 0 0)`;
+    edge.style.transform = `translate(0,${((1 - t) * st.clientHeight).toFixed(1)}px)`; setO(edge, t > 0 && t < 1 ? 1 : 0);
+    const s = t < .5 ? '[ Above ground: nothing to see ]' : '[ Below it: the loop ]'; if (s !== last) { last = s; out.textContent = s; }
+  } });
+})();
+
+/* Indoor pool: the fogged glass clears */
+(() => {
+  const sec = $('#pool'); if (!sec) return;
+  const st = sec.querySelector('.mstage'), b = sec.querySelector('.sB'), out = $('#poolState'); let last = '';
+  MO.push({ sec, st, update(p) {
+    const t = eio(seg(p, .14, .8)); setO(b, t);
+    const s = t < .35 ? '[ Glass: fogged ]' : t < .9 ? '[ Glass: clearing ]' : '[ Glass: clear ]'; if (s !== last) { last = s; out.textContent = s; }
+  } });
+})();
+
+/* Where we work: a slow push over the shoreline; towns arrive west to east; two reviews appear at their towns */
+(() => {
+  const sec = $('#area'); if (!sec) return;
+  const st = sec.querySelector('.mstage'), img = sec.querySelector('.cimg'), head = sec.querySelector('.cHead'), towns = $$('.towns li', sec), revs = $$('.trev', sec);
+  let lastK = '';
+  MO.push({ sec, st, update(p) {
+    img.style.transform = `scale(${(1.16 - .16 * eo(p)).toFixed(4)})`;
+    const n = Math.floor(seg(p, .1, .44) * towns.length + .001), m = isMobile();
+    const r1 = p > .5 && (!m || p < .75), r2 = p > .77, key = [n, r1, r2, m].join();
+    if (key === lastK) return; lastK = key;
+    towns[0].parentElement.classList.toggle('in', n > 0);
+    towns.forEach((li, i) => { li.classList.toggle('in', i < n); li.classList.toggle('hot', (r1 && li.dataset.t === 'Greenwich') || (r2 && li.dataset.t === 'Rye')); });
+    revs[0].classList.toggle('in', r1); revs[1].classList.toggle('in', r2);
+    head.style.opacity = m && (r1 || r2) ? 0 : 1; head.style.transition = 'opacity .4s linear';
+  } });
+})();
+
+/* frosted section backdrops drift a little as they cross the screen (JS only where CSS scroll timelines are missing) */
+const driftImgs = CSS.supports && CSS.supports('animation-timeline: view()') ? [] : $$('.fbk img');
+function driftUpdate() {
+  const vh = innerHeight;
+  driftImgs.forEach((im) => {
+    const r = im.parentElement.getBoundingClientRect(); if (r.bottom < -40 || r.top > vh + 40) return;
+    const v = (-5 + 10 * clamp((vh - r.top) / (vh + r.height))).toFixed(2); if (im._v === v) return; im._v = v;
+    im.style.transform = `translate(0,${v}%)`;
+  });
+}
+$$('.housem .button-with-circle').forEach((a) => a.style.setProperty('--width', a.offsetWidth + 'px'));
+
+/* E. Photo tilt fallback where CSS scroll-driven animations are missing */
+const tiltImgs = CSS.supports && CSS.supports('animation-timeline: view()') ? [] : $$('.tilt img');
+function tiltUpdate() {
+  const vh = innerHeight;
+  tiltImgs.forEach((im) => {
+    const r = im.getBoundingClientRect(); if (r.bottom < -40 || r.top > vh + 40) return;
+    const t = eo(clamp((vh - r.top) / (vh * .48 + r.height * .48)));
+    const v = t.toFixed(3); if (im._v === v) return; im._v = v;
+    const ry = parseFloat(getComputedStyle(im.parentElement).getPropertyValue('--ry')) || 0;
+    im.style.transform = t >= 1 ? 'none' : `rotateX(${(8 * (1 - t)).toFixed(2)}deg) rotateY(${(ry * (1 - t)).toFixed(2)}deg) scale(${(.95 + .05 * t).toFixed(4)})`;
+  });
+}
+
+/* G. First-screen rating counters: 4.8 and 132 count up once on entrance */
+function countUp() {
+  const els = $$('[data-count]'); if (!els.length) return;
+  const t0 = performance.now() + 350, dur = 1500;
+  const step = (now) => {
+    const t = eo(clamp((now - t0) / dur));
+    els.forEach((el) => { const n = +el.dataset.count, dec = +(el.dataset.dec || 0); el.textContent = (n * t).toFixed(dec); });
+    if (t < 1) requestAnimationFrame(step);
+  };
+  els.forEach((el) => { el.textContent = (0).toFixed(+(el.dataset.dec || 0)); });
+  requestAnimationFrame(step);
+}
+countUp();
+
+/* one scheduler for all of the above: runs at most once a frame, only after the page scrolled or resized */
+let moQ = 0;
+function moRun() { moQ = 0; MO.forEach((m) => { const p = pinP(m.sec, m.st); if (m.p !== p) { m.p = p; m.update(p); } }); tiltUpdate(); driftUpdate(); }
+function moTick() { if (!moQ) moQ = requestAnimationFrame(moRun); }
+function moLayout() { fitGlass(); portalLayout(); MO.forEach((m) => { m.sec._layout && m.sec._layout(); m.p = -1; }); moRun(); }
+
+/* ---------- loop ---------- */
+function onScroll() { heroUpdate(); curtainUpdate(); holeUpdate(); moTick(); }
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', () => { layout(); moLayout(); onScroll(); });
+layout(); moLayout(); onScroll();
+if (document.fonts) document.fonts.ready.then(() => { layout(); moLayout(); onScroll(); });
+addEventListener('load', () => { layout(); moLayout(); onScroll(); });
+})();
+</script>
+<script>
+/* ================= Round 3 · The House: a real 3D model (three.js) the visitor opens by scrolling =================
+   Job: the services list, as a place. Scroll lifts the roof and floors; the camera settles on five places Alliance works.
+   Lazy: three.js loads about 1.5 screens ahead. Renders only when scroll, drag or size changes (no idle loop).
+   Until (or unless) WebGL is ready, a still of the same model shows and every stop still reads and links. */
+(function () {
+  const sec = document.getElementById('house'); if (!sec) return;
+  const stage = sec.querySelector('.hstage'), canvas = sec.querySelector('#hc');
+  const stops = [...sec.querySelectorAll('.hstop')], pins = [...sec.querySelectorAll('.hpin')], navs = [...sec.querySelectorAll('.hnav button')];
+  const count = sec.querySelector('#hCount');
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
+  const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const phone = () => innerWidth < 768;
+  sec.classList.add('live');
+
+  // camera keyframes: position, target, and how far each layer is lifted [first floor, second floor, attic, roof]
+  const K = [
+    { pos: [22.4, 11.6, 25.4], tgt: [.6, 3.3, 0], ex: [0, 0, 0, 0], wide: 1 },
+    { pos: [12.6, 3.5, 9.2], tgt: [6.6, .9, 1.4], ex: [0, 0, 0, 0] },
+    { pos: [13.6, 20.2, 17.4], tgt: [.2, 6.9, 0], ex: [0, 0, 0, 5.4], wide: 1 },
+    { pos: [-1.3, 10.6, 7.6], tgt: [.5, 6.5, -.3], ex: [0, 0, 0, 5.4] },
+    { pos: [-1.2, 5.9, 5.0], tgt: [-3.0, -1.0, -2.7], ex: [7.8, 11.6, 15.2, 19.6] },
+    { pos: [3.9, 5.9, 5.0], tgt: [2.3, -1.2, -3.0], ex: [7.8, 11.6, 15.2, 19.6] },
+    { pos: [-20.6, 12.2, 26.4], tgt: [-.4, 3.3, 0], ex: [0, 0, 0, 0], wide: 1 },
+  ];
+
+
+  const N = K.length - 1, HOLD = .34, TOTAL = N + HOLD;
+  const stopP = (i) => clamp((i + HOLD * .5) / TOTAL);        // scroll progress at which stop i is at rest
+  let span = 1, W = 1, H = 1, lastP = -1, g = null, loading = false, yaw = 0, active = -1;
+
+  function state(p) {
+    const u = p * TOTAL, i = Math.min(N, Math.floor(u)), f = u - i;
+    if (i >= N) return { a: K[N], b: K[N], t: 0, idx: N };
+    const t = ease(clamp((f - HOLD) / (1 - HOLD)));
+    return { a: K[i], b: K[i + 1], t, idx: t < .5 ? i : i + 1 };
+  }
+  function setActive(i) {
+    if (i === active) return; active = i;
+    stops.forEach((s, k) => s.classList.toggle('on', k === i));
+    pins.forEach((b) => b.classList.toggle('on', +b.dataset.stop === i));
+    navs.forEach((b) => { const on = +b.dataset.stop === i; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    if (count) count.textContent = i >= 1 && i <= 5 ? `[ Stop ${i} of 5 ]` : i === 0 ? '[ Five stops ]' : '[ Closed up again ]';
+  }
+  function apply(p) {
+    const s = state(p); setActive(s.idx);
+    if (g) g.update(s, yaw);
+  }
+  const frame = (force) => { const p = span > 0 ? clamp(-sec.getBoundingClientRect().top / span) : 0; if (!force && p === lastP) return; lastP = p; apply(p); };
+  let pend = false;
+  const tick = () => { if (!pend) { pend = true; requestAnimationFrame(() => { pend = false; frame(false); }); } };
+  addEventListener('scroll', tick, { passive: true });
+  function measure() {
+    span = Math.max(1, sec.offsetHeight - stage.offsetHeight); W = stage.clientWidth; H = stage.clientHeight;
+    if (g) g.resize(); frame(true);
+  }
+  addEventListener('resize', measure); addEventListener('load', measure);
+  if (document.fonts) document.fonts.ready.then(measure);
+  measure();
+
+  // pins and the stop list jump to a stop (the page scrolls there, so the model opens on the way)
+  const go = (i) => scrollTo({ top: sec.getBoundingClientRect().top + scrollY + span * stopP(i) + 2, behavior: 'smooth' });
+  [...pins, ...navs].forEach((b) => b.addEventListener('click', () => go(+b.dataset.stop)));
+
+  // drag sideways to turn the model a little; vertical drags still scroll the page (touch-action: pan-y)
+  let drag = null, back = 0;
+  canvas.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y0: yaw }; cancelAnimationFrame(back); canvas.classList.add('grab'); });
+  addEventListener('pointermove', (e) => { if (!drag) return; yaw = clamp(drag.y0 - (e.clientX - drag.x) * .0045, -.7, .7); frame(true); }, { passive: true });
+  const release = () => {
+    if (!drag) return; drag = null; canvas.classList.remove('grab');
+    const y0 = yaw, t0 = performance.now();
+    const step = (now) => { const t = clamp((now - t0) / 700); yaw = y0 * (1 - ease(t)); frame(true); if (t < 1) back = requestAnimationFrame(step); };
+    back = requestAnimationFrame(step);
+  };
+  addEventListener('pointerup', release); addEventListener('pointercancel', release);
+
+  // lazy-load three.js well before the section arrives, in idle time
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 60));
+  const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); idle(load, { timeout: 1200 }); } }, { rootMargin: '150% 0px 150% 0px' });
+  io.observe(sec);
+  async function load() {
+    if (loading) return; loading = true;
+    try {
+      const T = await import('three');
+      const [{ RoundedBoxGeometry }, { RoomEnvironment }] = await Promise.all([import('three/addons/geometries/RoundedBoxGeometry.js'), import('three/addons/environments/RoomEnvironment.js')]);
+      g = build(T, RoundedBoxGeometry, RoomEnvironment);
+      g.resize(); frame(true);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        sec.classList.add('gl-on');
+        requestAnimationFrame(() => requestAnimationFrame(() => { if (!canvas.getAnimations().length && getComputedStyle(canvas).opacity !== '1') { sec.classList.remove('gl-on'); void canvas.offsetWidth; sec.classList.add('gl-on'); } }));
+      }));
+    } catch (err) { g = null; console.warn('House model unavailable; showing the still.', err && err.message); }
+  }
+
+  function build(T, RBox, RoomEnv) {
+    const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    renderer.outputColorSpace = T.SRGBColorSpace;
+    renderer.toneMapping = T.NeutralToneMapping; renderer.toneMappingExposure = .98;
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
+    const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    const scene = new T.Scene();
+    const pmrem = new T.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnv(), .04).texture; pmrem.dispose();
+    scene.environmentIntensity = .6;
+    scene.add(new T.HemisphereLight(0xffffff, 0xd9d1c5, .5));
+    const key = new T.DirectionalLight(0xfff1e0, 2.1); key.position.set(-11, 22, 15); key.castShadow = true;
+    Object.assign(key.shadow.camera, { left: -17, right: 17, top: 22, bottom: -14, near: 1, far: 70 });
+    key.shadow.mapSize.set(phone() ? 2048 : 4096, phone() ? 2048 : 4096); key.shadow.bias = -.0004; key.shadow.normalBias = .04; key.shadow.radius = 5;
+    const rim = new T.DirectionalLight(0xdfe7ff, .9); rim.position.set(14, 9, -14);
+    const fill = new T.DirectionalLight(0xffffff, .35); fill.position.set(12, 5, 12);
+    const cellar = new T.PointLight(0xffe3c2, 0, 14, 1.6); cellar.position.set(-.5, -.3, .6);
+    scene.add(key, rim, fill, cellar);
+
+    // ---------- textures (drawn once on small canvases) ----------
+    let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    const tex = (w, h, draw, color = true) => {
+      const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+      const t = new T.CanvasTexture(c); if (color) t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = aniso; return t;
+    };
+    const clapDraw = (bump) => (x, w, h) => {
+      const n = 8, bh = h / n;
+      for (let i = 0; i < n; i++) {
+        const gr = x.createLinearGradient(0, i * bh, 0, (i + 1) * bh);
+        if (bump) { gr.addColorStop(0, '#5a5a5a'); gr.addColorStop(.9, '#f4f4f4'); gr.addColorStop(.93, '#000'); gr.addColorStop(1, '#000'); }
+        else { gr.addColorStop(0, '#e9e5de'); gr.addColorStop(.12, '#f6f3ee'); gr.addColorStop(.88, '#faf8f4'); gr.addColorStop(.93, '#8d877d'); gr.addColorStop(1, '#bdb6ab'); }
+        x.fillStyle = gr; x.fillRect(0, i * bh, w, bh);
+      }
+      if (!bump) for (let k = 0; k < 500; k++) { x.fillStyle = `rgba(120,110,95,${rnd() * .05})`; x.fillRect(rnd() * w, rnd() * h, 14 + rnd() * 50, 1); }
+    };
+    const clapMap = tex(256, 256, clapDraw(false)), clapBump = tex(256, 256, clapDraw(true), false);
+    const shingleDraw = (bump) => (x, w, h) => {
+      const rows = 8, rh = h / rows, tw = 64; seed = 21;
+      x.fillStyle = bump ? '#808080' : '#55575c'; x.fillRect(0, 0, w, h);
+      for (let r = 0; r < rows; r++) for (let c = -1; c < w / tw + 1; c++) {
+        const ox = c * tw + (r % 2 ? tw / 2 : 0), v = rnd();
+        if (bump) { const gr = x.createLinearGradient(0, r * rh, 0, (r + 1) * rh); gr.addColorStop(0, '#6a6a6a'); gr.addColorStop(.85, '#e0e0e0'); gr.addColorStop(1, '#101010'); x.fillStyle = gr; x.fillRect(ox + 1, r * rh, tw - 2, rh); }
+        else { const l = 74 + v * 30; x.fillStyle = `rgb(${l},${l + 2},${l + 7})`; x.fillRect(ox + 1, r * rh, tw - 2, rh - 2); x.fillStyle = 'rgba(0,0,0,.28)'; x.fillRect(ox + 1, (r + 1) * rh - 3, tw - 2, 3); }
+      }
+      if (!bump) for (let k = 0; k < 1600; k++) { x.fillStyle = `rgba(${rnd() > .5 ? 255 : 0},${rnd() > .5 ? 255 : 0},${rnd() > .5 ? 255 : 0},.05)`; x.fillRect(rnd() * w, rnd() * h, 1.5, 1.5); }
+    };
+    const shMap = tex(256, 256, shingleDraw(false)), shBump = tex(256, 256, shingleDraw(true), false);
+    const stoneDraw = (bump) => (x, w, h) => {
+      seed = 33; x.fillStyle = bump ? '#202020' : '#9d968b'; x.fillRect(0, 0, w, h);
+      let y = 0; while (y < h) {
+        const rh = 44 + Math.floor(rnd() * 3) * 12; let cx = -rnd() * 60;
+        while (cx < w) {
+          const sw = 60 + rnd() * 90, v = rnd(), tone = rnd();
+          const col = bump ? `rgb(${200 + v * 40},${200 + v * 40},${200 + v * 40})` : tone < .4 ? `rgb(${150 + v * 16},${146 + v * 15},${139 + v * 14})` : tone < .75 ? `rgb(${160 + v * 14},${153 + v * 13},${142 + v * 12})` : `rgb(${140 + v * 14},${139 + v * 14},${137 + v * 14})`;
+          x.fillStyle = col; x.beginPath(); x.roundRect(cx + 3, y + 3, sw - 6, Math.min(rh, h - y) - 6, 7); x.fill();
+          for (const dx of [-w, w]) { x.beginPath(); x.roundRect(cx + 3 + dx, y + 3, sw - 6, Math.min(rh, h - y) - 6, 7); x.fill(); }
+          cx += sw;
+        }
+        y += rh;
+      }
+      if (!bump) for (let k = 0; k < 2500; k++) { x.fillStyle = `rgba(60,55,48,${rnd() * .09})`; x.fillRect(rnd() * w, rnd() * h, 2, 2); }
+    };
+    const stMap = tex(512, 512, stoneDraw(false)), stBump = tex(512, 512, stoneDraw(true), false);
+    const brickDraw = (bump) => (x, w, h) => {
+      seed = 51; x.fillStyle = bump ? '#1a1a1a' : '#c4bbae'; x.fillRect(0, 0, w, h);
+      const rows = 8, rh = h / rows, bw = 64;
+      for (let r = 0; r < rows; r++) for (let c = -1; c < w / bw + 1; c++) {
+        const v = rnd(); x.fillStyle = bump ? '#e8e8e8' : `rgb(${138 + v * 26},${84 + v * 18},${70 + v * 16})`;
+        x.fillRect(c * bw + (r % 2 ? bw / 2 : 0) + 2, r * rh + 2, bw - 4, rh - 4);
+      }
+    };
+    const brMap = tex(256, 256, brickDraw(false)), brBump = tex(256, 256, brickDraw(true), false);
+    const oakMap = tex(512, 512, (x, w, h) => {
+      seed = 77; const n = 12, pw = w / n;
+      for (let i = 0; i < n; i++) { let y = -rnd() * 200; while (y < h) { const len = 180 + rnd() * 220, v = rnd(); x.fillStyle = `rgb(${196 + v * 26},${160 + v * 24},${112 + v * 22})`; x.fillRect(i * pw, y, pw - 1, len - 1); y += len; } }
+      for (let k = 0; k < 900; k++) { x.fillStyle = `rgba(110,75,40,${rnd() * .08})`; x.fillRect(rnd() * w, rnd() * h, 1, 20 + rnd() * 60); }
+    });
+    const lawnMap = tex(256, 256, (x, w, h) => {
+      seed = 91; x.fillStyle = '#9da286'; x.fillRect(0, 0, w, h);
+      for (let k = 0; k < 9000; k++) { const v = rnd(); x.fillStyle = v > .5 ? `rgba(180,184,156,${rnd() * .3})` : `rgba(104,112,88,${rnd() * .3})`; x.fillRect(rnd() * w, rnd() * h, 1.6, 1.6); }
+    });
+    const louverDraw = (bump) => (x, w, h) => {
+      x.fillStyle = bump ? '#fff' : '#f0eee9'; x.fillRect(0, 0, w, h);
+      const fx = 18, fy = 20, pitch = 12, gap = 5;
+      for (let y = fy; y < h - fy; y += pitch) {
+        if (bump) { const gr = x.createLinearGradient(0, y, 0, y + pitch); gr.addColorStop(0, '#d8d8d8'); gr.addColorStop(.6, '#8a8a8a'); gr.addColorStop(.7, '#151515'); gr.addColorStop(1, '#151515'); x.fillStyle = gr; x.fillRect(fx, y, w - 2 * fx, pitch); }
+        else { const gr = x.createLinearGradient(0, y, 0, y + pitch - gap); gr.addColorStop(0, '#fbfaf8'); gr.addColorStop(1, '#cfcac2'); x.fillStyle = gr; x.fillRect(fx, y, w - 2 * fx, pitch - gap); x.fillStyle = '#4d4a46'; x.fillRect(fx, y + pitch - gap, w - 2 * fx, gap); }
+      }
+    };
+    const lvMap = tex(256, 256, louverDraw(false)), lvBump = tex(256, 256, louverDraw(true), false);
+    lvMap.wrapS = lvMap.wrapT = lvBump.wrapS = lvBump.wrapT = T.ClampToEdgeWrapping;
+    const flexMap = tex(64, 16, (x, w, h) => { const gr = x.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, '#b9bcc0'); gr.addColorStop(.5, '#eceef0'); gr.addColorStop(1, '#b9bcc0'); x.fillStyle = gr; x.fillRect(0, 0, w, h); });
+
+    // ---------- materials ----------
+    const M = (o) => new T.MeshStandardMaterial(o);
+    const clap = M({ map: clapMap, bumpMap: clapBump, bumpScale: 2.2, roughness: .62 });
+    const plaster = M({ color: 0xf3f0eb, roughness: .9 });
+    const trim = M({ color: 0xfbfaf7, roughness: .5 });
+    const shingle = M({ map: shMap, bumpMap: shBump, bumpScale: 2.5, roughness: .92 });
+    const stone = M({ map: stMap, bumpMap: stBump, bumpScale: 3, roughness: .95 });
+    const brick = M({ map: brMap, bumpMap: brBump, bumpScale: 2, roughness: .9 });
+    const oak = M({ map: oakMap, roughness: .55 });
+    const ply = M({ color: 0xbfb193, roughness: .9 });
+    const lawn = M({ map: lawnMap, roughness: 1 });
+    const board = M({ color: 0xd6cdbf, roughness: .85 });
+    const concrete = M({ color: 0xb9b6b0, roughness: .9 });
+    const glass = new T.MeshPhysicalMaterial({ color: 0x1f2a3c, roughness: .06, metalness: 0, clearcoat: 1, clearcoatRoughness: .05, envMapIntensity: 1.6 });
+    const navy = M({ color: 0x17245a, roughness: .6 });
+    const red = new T.MeshPhysicalMaterial({ color: 0x991522, roughness: .45, clearcoat: .4, clearcoatRoughness: .35 });
+    const paint = new T.MeshPhysicalMaterial({ color: 0xedeae5, roughness: .5, clearcoat: .3, clearcoatRoughness: .45 });
+    const paintGrey = new T.MeshPhysicalMaterial({ color: 0x9aa1a8, roughness: .45, clearcoat: .35, clearcoatRoughness: .4 });
+    const dark = M({ color: 0x2b2e35, roughness: .5, metalness: .45 });
+    const galv = M({ color: 0xc3c7cb, roughness: .38, metalness: .85 });
+    const foil = M({ color: 0xc9ccd0, roughness: .45, metalness: .8 });
+    const copper = M({ color: 0xc8804f, roughness: .3, metalness: 1 });
+    const brass = M({ color: 0xc9a25a, roughness: .35, metalness: 1 });
+    const iron = M({ color: 0x3a3b3e, roughness: .55, metalness: .7 });
+    const tankM = new T.MeshPhysicalMaterial({ color: 0x4b3d33, roughness: .42, metalness: .5, clearcoat: .3, clearcoatRoughness: .5 });
+    const louver = M({ map: lvMap, bumpMap: lvBump, bumpScale: 1.2, roughness: .55 });
+    const shrub = M({ color: 0x66735a, roughness: 1 });
+
+    // ---------- helpers ----------
+    const sh = (m, cast = true) => { m.castShadow = cast; m.receiveShadow = true; return m; };
+    function box(w, h, d, mat, tile) {
+      const geo = new T.BoxGeometry(w, h, d);
+      if (tile) { const uv = geo.attributes.uv, dims = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]]; for (let f = 0; f < 6; f++) for (let v = 0; v < 4; v++) { const i = f * 4 + v; uv.setXY(i, uv.getX(i) * dims[f][0] / tile, uv.getY(i) * dims[f][1] / tile); } }
+      return sh(new T.Mesh(geo, mat));
+    }
+    const put = (parent, m, x, y, z, ry = 0) => { m.position.set(x, y, z); if (ry) m.rotation.y = ry; parent.add(m); return m; };
+    const cyl = (r, h, mat, seg = 24, r2 = r) => sh(new T.Mesh(new T.CylinderGeometry(r2, r, h, seg), mat));
+    function pipe(parent, pts, r, mat) {                       // straight runs with ball joints
+      for (let i = 0; i < pts.length; i++) {
+        const a = new T.Vector3(...pts[i]);
+        put(parent, sh(new T.Mesh(new T.SphereGeometry(r * 1.02, 12, 8), mat)), a.x, a.y, a.z);
+        if (i === pts.length - 1) break;
+        const b = new T.Vector3(...pts[i + 1]), d = b.clone().sub(a), c = cyl(r, d.length(), mat, 12);
+        c.position.copy(a).addScaledVector(d, .5); c.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); parent.add(c);
+      }
+    }
+    function hose(parent, pts, r, mat) {
+      const curve = new T.CatmullRomCurve3(pts.map((p) => new T.Vector3(...p)), false, 'catmullrom', .5);
+      const geo = new T.TubeGeometry(curve, 48, r, 16, false); const uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) * curve.getLength() / .16);
+      parent.add(sh(new T.Mesh(geo, mat)));
+    }
+    // a wall whose outside face (and only that face) is clapboard
+    function wall(w, h, d, out) {
+      const m = box(w, h, d, null, .92); const mats = Array(6).fill(plaster); mats[out] = clap; mats[2] = trim; m.material = mats; return m;
+    }
+    function win(parent, x, y, z, ry, w = .92, h = 1.5, shut = true) {
+      const gp = new T.Group();
+      put(gp, box(w + .16, h + .16, .07, trim), 0, 0, .02); put(gp, box(w, h, .08, glass), 0, 0, .03);
+      put(gp, box(.035, h, .1, trim), 0, 0, .03); for (const yy of [-h / 6, h / 6, 0]) put(gp, box(w, yy === 0 ? .05 : .03, .1, trim), 0, yy, .03);
+      put(gp, box(w + .26, .06, .16, trim), 0, -h / 2 - .09, .06); put(gp, box(w + .22, .08, .1, trim), 0, h / 2 + .1, .04);
+      if (shut) for (const s of [-1, 1]) { const sx = s * (w / 2 + .08 + w * .22); put(gp, box(w * .44, h + .06, .05, navy), sx, 0, .03); for (let k = -2; k <= 2; k++) put(gp, box(w * .34, .02, .07, navy), sx, k * h * .19, .035); }
+      gp.position.set(x, y, z); gp.rotation.y = ry; parent.add(gp);
+    }
+
+    // ---------- groups ----------
+    const base = new T.Group(), f1 = new T.Group(), f2 = new T.Group(), attic = new T.Group(), roof = new T.Group();
+    scene.add(base, f1, f2, attic, roof);
+    const HW = 5.5, HD = 4, WT = .22;
+
+    // site board with a lawn top and a pit for the basement
+    const siteMat = [board, board, lawn, board, board, board];
+    const site = (w, d, x, z) => { const m = box(w, 3.2, d, null, 1.4); m.material = siteMat; m.castShadow = false; put(base, m, x, -1.6, z); };
+    site(3.4, 15, -7.2, 0); site(5.4, 15, 8.2, 0); site(11, 3.5, 0, 5.75); site(11, 3.5, 0, -5.75);
+    put(base, box(11, .5, 8, board), 0, -2.95, 0);
+    put(base, box(10.3, .12, 7.3, concrete), 0, -2.3, 0);
+    // fieldstone foundation
+    put(base, box(11, 2.9, .36, stone, 1.25), 0, -.95, HD - .18); put(base, box(11, 2.9, .36, stone, 1.25), 0, -.95, -HD + .18);
+    put(base, box(.36, 2.9, 7.28, stone, 1.25), -HW + .18, -.95, 0); put(base, box(.36, 2.9, 7.28, stone, 1.25), HW - .18, -.95, 0);
+    // steel posts for the centre beam
+    for (const x of [-2.6, 0, 2.6]) put(base, cyl(.045, 2.5, galv, 12), x, -1.0, .4);
+    // chimney on the left gable end, front steps, path, shrubs
+    put(base, box(.8, 10.6, 1.35, brick, .64), -HW - .38, 5.3, 0); put(base, box(.96, .14, 1.5, concrete), -HW - .38, 10.67, 0); put(base, box(.5, .3, .9, dark), -HW - .38, 10.85, 0);
+    put(base, box(1.9, .17, .5, stone, 1.6), 0, .085, HD + .25); put(base, box(1.9, .17, .5, stone, 1.6), 0, .255, HD + .25); put(base, box(1.9, .17, .34, stone, 1.6), 0, .085, HD + .67);
+    for (let i = 0; i < 4; i++) put(base, box(1.1, .04, .62, concrete), (i % 2 ? .08 : -.06), .02, HD + 1.35 + i * .72);
+    for (const [x, s] of [[-4.4, .5], [-3.1, .42], [3.1, .44], [4.4, .52], [-1.75, .36], [1.75, .36]]) { const m = sh(new T.Mesh(new T.SphereGeometry(s, 20, 14), shrub)); m.scale.y = .82; put(base, m, x, s * .7, HD + .62); }
+
+    // outdoor heat pump on its pad, with its copper line set into the house
+    const hp = new T.Group(); hp.position.set(6.75, 0, 1.4); base.add(hp);
+    put(hp, box(1.25, .12, 1.25, concrete), 0, .06, 0);
+    const lvm = [louver, louver, paint, paint, louver, louver];
+    const cab = sh(new T.Mesh(new T.BoxGeometry(.9, .86, .9), lvm)); put(hp, cab, 0, .62, 0);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) put(hp, box(.07, .9, .07, paint), sx * .45, .62, sz * .45);
+    put(hp, sh(new T.Mesh(new RBox(1.0, .08, 1.0, 3, .03), paint)), 0, 1.1, 0); put(hp, box(.98, .06, .98, paint), 0, .16, 0);
+    put(hp, cyl(.36, .02, dark, 40), 0, 1.13, 0);
+    for (let i = 1; i <= 5; i++) { const t = sh(new T.Mesh(new T.TorusGeometry(i * .075, .008, 8, 48), dark)); t.rotation.x = Math.PI / 2; put(hp, t, 0, 1.16, 0); }
+    for (let i = 0; i < 8; i++) { const b = box(.76, .012, .012, dark); b.rotation.y = i * Math.PI / 8; put(hp, b, 0, 1.16, 0); }
+    put(hp, cyl(.07, .03, navy, 24), 0, 1.165, 0);
+    pipe(base, [[6.3, .36, 1.1], [5.9, .36, 1.1], [5.9, .36, .5], [5.55, .36, .5]], .022, copper);
+    pipe(base, [[6.3, .46, 1.1], [5.82, .46, 1.1], [5.82, .46, .5], [5.55, .46, .5]], .034, dark);
+
+    // basement: boiler, near-boiler piping, circulators, expansion tank, water heater
+    const B0 = -2.24;
+    const boiler = new T.Group(); boiler.position.set(-4.15, B0, -2.75); base.add(boiler);
+    put(boiler, sh(new T.Mesh(new RBox(.72, 1.02, .82, 3, .04), paintGrey)), 0, .57, 0);
+    put(boiler, box(.6, .5, .03, dark), 0, .42, .42); put(boiler, box(.6, .22, .03, paint), 0, .86, .42); put(boiler, box(.2, .08, .04, navy), -.12, .86, .425);
+    put(boiler, box(.76, .06, .86, dark), 0, .03, 0);
+    pipe(base, [[-4.15, B0 + 1.08, -2.95], [-4.15, B0 + 1.75, -2.95], [-5.0, B0 + 1.95, -2.95]], .085, galv);
+    // supply header along the back wall with three zones, each with a red circulator
+    const hy = B0 + 1.95, hz = -3.42;
+    pipe(base, [[-4.0, B0 + 1.08, -2.55], [-4.0, hy, -2.55], [-4.0, hy, hz], [-.9, hy, hz]], .03, copper);
+    for (const x of [-3.2, -2.5, -1.8]) {
+      pipe(base, [[x, hy, hz], [x, hy + .2, hz], [x, hy + .2, hz + .16], [x, .28, hz + .16]], .022, copper);
+      const c = cyl(.075, .15, red, 20); c.rotation.x = Math.PI / 2; put(base, c, x, hy + .5, hz + .2); put(base, box(.1, .12, .1, dark), x, hy + .5, hz + .32);
+      const v = cyl(.03, .07, brass, 12); put(base, v, x, hy + .82, hz + .16);
+    }
+    pipe(base, [[-3.85, B0 + .22, -2.33], [-3.85, B0 + .22, -2.1], [-1.1, B0 + .22, -2.1], [-1.1, B0 + .22, hz + .1], [-1.1, .28, hz + .1]], .026, copper);
+    put(base, cyl(.16, .46, paintGrey, 24), -1.35, hy - .32, hz + .04); put(base, cyl(.02, .12, brass, 10), -1.35, hy - .04, hz + .04);
+    put(base, cyl(.31, 1.4, paint, 32), -2.9, B0 + .76, -2.85); put(base, cyl(.31, .06, dark, 32), -2.9, B0 + .06, -2.85);
+    pipe(base, [[-2.98, B0 + 1.46, -2.85], [-2.98, hy - .25, -2.85], [-2.98, hy - .25, hz + .1]], .018, copper);
+    pipe(base, [[-2.82, B0 + 1.46, -2.85], [-2.82, hy - .4, -2.85], [-2.82, hy - .4, hz + .1]], .018, copper);
+    // the oil tank, on its legs, with fill and vent pipes and a thin oil line back to the boiler
+    const tank = new T.Group(); tank.position.set(2.9, B0, -3.0); base.add(tank);
+    const ts = new T.Shape(); ts.absarc(0, .82, .34, 0, Math.PI, false); ts.absarc(0, .42, .34, Math.PI, Math.PI * 2, false); ts.closePath();
+    const tg = new T.ExtrudeGeometry(ts, { depth: 1.5, bevelEnabled: true, bevelSize: .03, bevelThickness: .03, bevelSegments: 3, curveSegments: 28 });
+    const tm = sh(new T.Mesh(tg, tankM)); tm.rotation.y = Math.PI / 2; put(tank, tm, -.75, .2, 0);
+    for (const x of [-.6, .6]) for (const z of [-.22, .22]) put(tank, cyl(.022, .3, iron, 10), x, .15, z);
+    pipe(tank, [[-.35, 1.34, 0], [-.35, 2.0, 0], [-.35, 2.0, -.45]], .04, iron); pipe(tank, [[.1, 1.34, 0], [.1, 1.85, 0], [.1, 1.85, -.45]], .03, iron);
+    put(tank, cyl(.035, .14, brass, 12), .45, 1.42, 0);
+    pipe(base, [[2.1, B0 + .1, -3.0], [2.1, B0 + .05, -3.5], [-3.6, B0 + .05, -3.5], [-3.6, B0 + .05, -2.9], [-3.78, B0 + .2, -2.9]], .012, copper);
+
+    // floors: deck, walls, partitions, windows
+    function storey(gp, y0, h, front) {
+      put(gp, box(2 * HW - 2 * WT - .02, .22, 2 * HD - 2 * WT - .02, oak, 1.2), 0, y0 - .11, 0);
+      put(gp, wall(2 * HW, h, WT, 4), 0, y0 + h / 2, HD - WT / 2); put(gp, wall(2 * HW, h, WT, 5), 0, y0 + h / 2, -HD + WT / 2);
+      put(gp, wall(WT, h, 2 * HD - 2 * WT, 0), HW - WT / 2, y0 + h / 2, 0); put(gp, wall(WT, h, 2 * HD - 2 * WT, 1), -HW + WT / 2, y0 + h / 2, 0);
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) put(gp, box(.14, h, .14, trim), sx * (HW + .01), y0 + h / 2, sz * (HD + .01));
+      const wy = y0 + 1.38;
+      for (const x of front) win(gp, x, wy, HD, 0);
+      for (const x of [-3.6, -1.2, 1.2, 3.6]) win(gp, x, wy, -HD, Math.PI);
+      for (const z of [-2.1, 2.1]) { win(gp, HW, wy, z, Math.PI / 2); win(gp, -HW, wy, z, -Math.PI / 2); }
+    }
+    storey(f1, .5, 2.82, [-3.7, -1.9, 1.9, 3.7]);
+    storey(f2, 3.32, 2.69, [-3.7, -1.9, 0, 1.9, 3.7]);
+    put(f1, box(2 * HW - .8, .26, .2, ply), 0, .15, .4);                                    // centre beam under the first floor
+    // front door with its surround
+    const door = new T.Group(); door.position.set(0, 1.58, HD); f1.add(door);
+    put(door, box(1.5, 2.36, .08, trim), 0, 0, .02); put(door, box(.98, 2.08, .1, red), 0, -.1, .03);
+    for (const [px, py] of [[-.22, .45], [.22, .45], [-.22, -.2], [.22, -.2], [-.22, -.82], [.22, -.82]]) put(door, box(.3, py < -.5 ? .4 : .5, .12, red), px, py - .1, .03);
+    put(door, sh(new T.Mesh(new T.SphereGeometry(.04, 12, 8), brass)), .38, -.15, .1); put(door, box(1.76, .16, .22, trim), 0, 1.26, .08); put(door, box(1.9, .07, .3, trim), 0, 1.37, .1);
+    // partitions
+    const part = (gp, w, d, x, z, y0, h = 2.45) => put(gp, box(w, h, d, plaster), x, y0 + h / 2, z);
+    part(f1, .12, 4.6, -1.25, -1.45, .5); part(f1, .12, 4.6, 1.25, -1.45, .5); part(f1, 4.0, .12, 3.25, .2, .5); part(f1, 2.6, .12, -3.9, -.6, .5);
+    part(f2, .12, 7.3, -1.5, 0, 3.32); part(f2, .12, 4.2, 1.5, -1.6, 3.32); part(f2, 3.7, .12, 3.4, .1, 3.32); part(f2, 3.8, .12, -3.4, .3, 3.32);
+
+    // attic deck with the air handler, air cleaner, humidifier and flexible ducts
+    const A0 = 6.01;
+    put(attic, box(2 * HW - 2 * WT - .02, .2, 2 * HD - 2 * WT - .02, ply), 0, A0 - .1, 0);
+    const AZ = -.6, AY = A0 + .5;
+    put(attic, sh(new T.Mesh(new RBox(1.7, .8, .84, 3, .03), paint)), 0, AY, AZ);
+    put(attic, box(.74, .64, .014, paintGrey), .4, AY, AZ + .425); put(attic, box(.74, .64, .014, paintGrey), -.42, AY, AZ + .425);
+    put(attic, box(.03, .1, .03, dark), .7, AY, AZ + .44); put(attic, box(.03, .1, .03, dark), -.12, AY, AZ + .44);
+    for (const x of [-.7, .7]) for (const z of [-.3, .3]) put(attic, box(.12, .1, .12, dark), x, A0 + .05, AZ + z);
+    put(attic, box(.34, .84, .88, paint), -1.04, AY, AZ); put(attic, box(.26, .7, .02, navy), -1.04, AY, AZ + .45);                  // air cleaner cabinet with its filter door
+    put(attic, box(.5, .7, .74, galv), -1.47, AY, AZ);                                                                              // return box
+    put(attic, box(.8, .76, .8, galv), 1.27, AY, AZ);                                                                               // supply plenum
+    put(attic, sh(new T.Mesh(new RBox(.44, .5, .2, 3, .03), paint)), 1.27, AY + .02, AZ + .5); put(attic, box(.32, .3, .02, paintGrey), 1.27, AY + .06, AZ + .605);
+    put(attic, box(.1, .05, .02, navy), 1.27, AY - .16, AZ + .605);                                                                 // humidifier on the supply plenum
+    pipe(attic, [[1.42, AY - .24, AZ + .56], [1.42, A0 + .03, AZ + .56], [1.42, A0 + .03, 1.6], [4.9, A0 + .03, 1.6]], .012, copper);
+    hose(attic, [[1.12, AY + .28, AZ + .5], [.9, AY + .62, AZ + .56], [-.6, AY + .7, AZ + .5], [-1.42, AY + .5, AZ + .3], [-1.47, AY + .36, AZ + .1]], .07, foil);
+    const R = .12;
+    const runs = [
+      [[1.67, AY, AZ - .15], [2.5, AY + .05, AZ - .1], [3.5, A0 + .4, 1.2], [3.9, A0 + .2, 2.35], [3.9, A0 + .14, 2.6]],
+      [[1.67, AY, AZ + .15], [2.3, AY + .02, AZ + .5], [2.1, A0 + .38, 1.7], [1.75, A0 + .2, 2.65], [1.7, A0 + .14, 2.9]],
+      [[1.67, AY + .2, AZ - .15], [2.7, AY + .25, AZ - .5], [3.8, A0 + .4, -1.6], [4.1, A0 + .2, -2.3], [4.1, A0 + .14, -2.5]],
+      [[1.3, AY + .38, AZ - .2], [1.0, AY + .75, AZ - .9], [-1.2, AY + .45, -2.1], [-3.2, A0 + .3, -2.5], [-3.9, A0 + .14, -2.4]],
+      [[1.1, AY + .38, AZ - .2], [.5, AY + .8, AZ - 1.1], [-2.4, AY + .4, -1.9], [-4.2, A0 + .4, -.4], [-3.7, A0 + .22, 2.2], [-3.3, A0 + .14, 2.7]],
+    ];
+    runs.forEach((r) => { const e = r[r.length - 1]; put(attic, box(.4, .16, .3, galv), e[0], A0 + .08, e[2]); hose(attic, r, R, foil); });
+    hose(attic, [[-1.72, AY, AZ], [-2.3, AY + .1, AZ + .3], [-2.7, A0 + .5, .7], [-2.7, A0 + .14, 1.25]], .17, foil);
+    put(attic, box(.6, .14, .6, galv), -2.7, A0 + .07, 1.3);
+
+    // roof: two shingled slopes, ridge cap, clapboard gables
+    const RUN = HD + .36, RISE = 3.0 * RUN / HD, SL = Math.hypot(RUN, RISE), TH = Math.atan2(RISE, RUN), RY = A0 + 3.0 - .1;
+    for (const s of [1, -1]) {
+      const m = box(2 * HW + .8, .14, SL, null, 1.1); m.material = [trim, trim, shingle, trim, trim, trim];
+      m.rotation.x = s * TH; m.position.set(0, RY - RISE / 2 + .09 * Math.cos(TH), s * (RUN / 2 + .09 * Math.sin(TH))); roof.add(m);
+    }
+    const rc = box(2 * HW + .84, .09, .3, shingle, 1.1); put(roof, rc, 0, RY + .12, 0);
+    const gs = new T.Shape(); gs.moveTo(-HD, 0); gs.lineTo(HD, 0); gs.lineTo(0, 3.0 - .12); gs.closePath();
+    const gableClap = clap.clone(); gableClap.map = clapMap.clone(); gableClap.bumpMap = clapBump.clone(); gableClap.map.repeat.set(1 / .92, 1 / .92); gableClap.bumpMap.repeat.set(1 / .92, 1 / .92);
+    for (const s of [1, -1]) {
+      const m = sh(new T.Mesh(new T.ExtrudeGeometry(gs, { depth: WT, bevelEnabled: false }), [plaster, gableClap])); m.material = gableClap;
+      m.rotation.y = Math.PI / 2; m.position.set(s > 0 ? HW - WT : -HW, A0 - .1, 0); roof.add(m);
+      const lv = box(.06, .7, .5, trim); put(roof, lv, s * (HW + .01), A0 + 1.35, 0); for (let k = -2; k <= 2; k++) put(roof, box(.08, .03, .42, paintGrey), s * (HW + .02), A0 + 1.35 + k * .12, 0);
+    }
+
+    // the paper the model stands on: catches one soft shadow
+    const ground = new T.Mesh(new T.PlaneGeometry(90, 90), new T.ShadowMaterial({ opacity: .13 })); ground.rotation.x = -Math.PI / 2; ground.position.y = -3.21; ground.receiveShadow = true; scene.add(ground);
+
+    // ---------- camera and pins ----------
+    const cam = new T.PerspectiveCamera(30, 1, .5, 200);
+    const anchors = [null, [base, 6.75, 1.25, 1.4], [attic, 0, A0 + 1.0, -.6], [attic, 1.27, A0 + .55, 0], [base, -4.15, B0 + 1.2, -2.6], [base, 2.9, B0 + 1.45, -3.0]];
+    const v3 = new T.Vector3(), pos = new T.Vector3(), tgt = new T.Vector3(), off = new T.Vector3(), UP = new T.Vector3(0, 1, 0);
+    let lastEx = '';
+    function resize() {
+      renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(W, H, false);
+      cam.aspect = W / H;
+      if (phone()) cam.setViewOffset(W, H, 0, 118, W, H); else cam.setViewOffset(W, H, -Math.round(W * .17), Math.round(H * -.02), W, H);
+      cam.updateProjectionMatrix();
+    }
+    function update(s, yawNow) {
+      const { a, b, t } = s, ex = a.ex.map((v, i) => lerp(v, b.ex[i], t));
+      f1.position.y = ex[0]; f2.position.y = ex[1]; attic.position.y = ex[2]; roof.position.y = ex[3];
+      cellar.intensity = 26 * clamp(ex[0] / 3);
+      pos.set(lerp(a.pos[0], b.pos[0], t), lerp(a.pos[1], b.pos[1], t), lerp(a.pos[2], b.pos[2], t));
+      tgt.set(lerp(a.tgt[0], b.tgt[0], t), lerp(a.tgt[1], b.tgt[1], t), lerp(a.tgt[2], b.tgt[2], t));
+      // pull the camera back on narrow screens so each stop still fits its region
+      const region = phone() ? W / (H - 300) * .78 : (W * .64) / H, wide = lerp(a.wide || 0, b.wide || 0, t), k = Math.max(1, 1.02 / region) * (1 + (phone() ? .42 : 0) * wide);
+      off.copy(pos).sub(tgt).multiplyScalar(k).applyAxisAngle(UP, yawNow);
+      cam.position.copy(tgt).add(off); cam.lookAt(tgt);
+      const exs = ex.map((v) => v.toFixed(2)).join(); if (exs !== lastEx) { lastEx = exs; renderer.shadowMap.needsUpdate = true; }
+      renderer.render(scene, cam);
+      pins.forEach((el) => {
+        const an = anchors[+el.dataset.stop]; if (!an) return;
+        v3.set(an[1], an[2], an[3]); an[0].localToWorld(v3); v3.project(cam);
+        const x = (v3.x * .5 + .5) * W, y = (-v3.y * .5 + .5) * H, ok = v3.z < 1 && x > 20 && x < W - 20 && y > 70 && y < (phone() ? H - 290 : H - 20);
+        el.classList.toggle('lft', x > W - 190);
+        el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; el.style.visibility = ok ? 'visible' : 'hidden';
+      });
+    }
+    return { update, resize };
+  }
+})();
+</script>
+<script>
+/* ================= Round 3 · Inside a heat pump: a photograph leads in, then the real 3D unit comes apart =================
+   Job: knowledge. Each part says what it does and what you would notice if it failed.
+   Lazy three.js, drawn only when scroll, drag or size changes, pixel ratio capped at 2. The studio photograph is the still:
+   if WebGL is missing it stays, and the five parts still step through in words. */
+(function () {
+  const sec = document.getElementById('hp'); if (!sec) return;
+  const stage = sec.querySelector('.mstage'), fig = sec.querySelector('.hpfig'), canvas = sec.querySelector('#hpc'), photo = sec.querySelector('.sA');
+  const dot = sec.querySelector('.hpdot'), list = sec.querySelector('.hparts'), parts3 = [...sec.querySelectorAll('.hparts li[data-pt]')], intro = sec.querySelector('.hparts .intro');
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
+  const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const seg = (p, a, b) => clamp((p - a) / (b - a));
+  const phone = () => innerWidth < 768;
+  const GROUPS = ['top', 'fan', 'cab', 'coil', 'elec', 'comp'];
+  const LIFT = { top: 1.95, fan: 1.72, cab: 1.52, coil: .84, elec: .06, comp: .04 };
+  const DELAY = { top: 0, fan: .08, cab: .16, coil: .28, elec: .4, comp: .4 }, LEN = .6;
+  const ORDER = ['top', 'fan', 'cab', 'coil', 'comp'];
+  const P_FADE = [.07, .19], P_OPEN = [.2, .5], P_PARTS = .52;
+  let span = 1, W = 1, H = 1, lastP = -1, g = null, loading = false, yaw = 0, cur = -2;
+  sec.classList.add('live');
+
+  function apply(p) {
+    const E = seg(p, P_OPEN[0], P_OPEN[1]), e = {}; GROUPS.forEach((k) => { e[k] = ease(clamp((E - DELAY[k]) / LEN)); });
+    const i = p < P_PARTS ? -1 : Math.min(ORDER.length - 1, Math.floor((p - P_PARTS) / ((.985 - P_PARTS) / ORDER.length)));
+    if (i !== cur) { cur = i; parts3.forEach((li, k) => li.classList.toggle('on', k === i)); intro.classList.toggle('on', i < 0); list.classList.toggle('named', i >= 0); }
+    if (!g) { dot.style.opacity = 0; return; }
+    const f = ease(seg(p, P_FADE[0], P_FADE[1])).toFixed(3);
+    if (canvas._o !== f) { canvas._o = f; canvas.style.opacity = f; photo.style.opacity = (1 - f).toFixed(3); photo.style.visibility = f === '1.000' ? 'hidden' : 'visible'; }
+    const a = g.update(p, E, e, yaw, i);
+    if (a) { dot.style.transform = `translate(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px)`; dot.style.opacity = 1; } else dot.style.opacity = 0;
+  }
+  const frame = (force) => { const p = span > 0 ? clamp(-sec.getBoundingClientRect().top / span) : 0; if (!force && p === lastP) return; lastP = p; apply(p); };
+  let pend = false;
+  addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(() => { pend = false; frame(false); }); } }, { passive: true });
+  function measure() { span = Math.max(1, sec.offsetHeight - stage.offsetHeight); W = fig.clientWidth; H = fig.clientHeight; if (g) g.resize(); cur = -2; frame(true); }
+  addEventListener('resize', measure); addEventListener('load', measure); if (document.fonts) document.fonts.ready.then(measure);
+  measure();
+
+  // drag sideways to turn the unit; vertical drags still scroll the page (touch-action: pan-y)
+  let drag = null, back = 0;
+  canvas.addEventListener('pointerdown', (ev) => { drag = { x: ev.clientX, y0: yaw }; cancelAnimationFrame(back); canvas.classList.add('grab'); });
+  addEventListener('pointermove', (ev) => { if (!drag) return; yaw = clamp(drag.y0 + (ev.clientX - drag.x) * .35, -75, 75); frame(true); }, { passive: true });
+  const release = () => { if (!drag) return; drag = null; canvas.classList.remove('grab'); const y0 = yaw, t0 = performance.now();
+    const step = (now) => { const t = clamp((now - t0) / 700); yaw = y0 * (1 - ease(t)); frame(true); if (t < 1) back = requestAnimationFrame(step); }; back = requestAnimationFrame(step); };
+  addEventListener('pointerup', release); addEventListener('pointercancel', release);
+
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 60));
+  const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); idle(load, { timeout: 1200 }); } }, { rootMargin: '150% 0px 150% 0px' });
+  io.observe(sec);
+  async function load() {
+    if (loading) return; loading = true;
+    try {
+      const T = await import('three');
+      const [{ RoundedBoxGeometry }, { RoomEnvironment }] = await Promise.all([import('three/addons/geometries/RoundedBoxGeometry.js'), import('three/addons/environments/RoomEnvironment.js')]);
+      g = build(T, RoundedBoxGeometry, RoomEnvironment); g.resize(); sec.classList.add('gl-on'); canvas._o = ''; frame(true);
+    } catch (err) { g = null; console.warn('Heat pump 3D unavailable; the photograph stays.', err && err.message); }
+  }
+  function canvasTex(T, w, h, draw, color = true) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+    const t = new T.CanvasTexture(c); if (color) t.colorSpace = T.SRGBColorSpace; return t;
+  }
+
+  function build(T, RBox, RoomEnv) {
+    const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    renderer.outputColorSpace = T.SRGBColorSpace;
+    renderer.toneMapping = T.NeutralToneMapping; renderer.toneMappingExposure = 1.04;
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+    const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    const scene = new T.Scene();
+    const pmrem = new T.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnv(), .035).texture; pmrem.dispose();
+    scene.environmentIntensity = .7;
+    scene.add(new T.HemisphereLight(0xffffff, 0xd9d1c5, .42));
+    const key = new T.DirectionalLight(0xfff1e2, 2.3); key.position.set(-2.2, 6.4, 3.2); key.castShadow = true;
+    Object.assign(key.shadow.camera, { left: -2, right: 2.2, top: 4, bottom: -1.4, near: .5, far: 16 });
+    key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0003; key.shadow.normalBias = .012; key.shadow.radius = 5;
+    const rim = new T.DirectionalLight(0xdfe8ff, 1.25); rim.position.set(3.4, 2.8, -3.6);
+    const fill = new T.DirectionalLight(0xffffff, .3); fill.position.set(3, 1.0, 3.4);
+    scene.add(key, rim, fill);
+
+    // ----- textures -----
+    const finMap = canvasTex(T, 512, 256, (x, w, h) => {
+      x.fillStyle = '#c9cdd3'; x.fillRect(0, 0, w, h);
+      for (let i = 0; i < w; i += 3) { x.fillStyle = i % 6 ? 'rgba(74,82,96,.42)' : 'rgba(255,255,255,.4)'; x.fillRect(i, 0, 1, h); }
+      for (let j = 14; j < h; j += 32) { x.fillStyle = 'rgba(176,108,66,.5)'; x.fillRect(0, j, w, 3); }
+    });
+    finMap.wrapS = finMap.wrapT = T.RepeatWrapping; finMap.repeat.set(2.6, 2.6); finMap.anisotropy = aniso;
+    const finBump = canvasTex(T, 256, 8, (x, w, h) => { for (let i = 0; i < w; i += 4) { x.fillStyle = '#fff'; x.fillRect(i, 0, 2, h); x.fillStyle = '#000'; x.fillRect(i + 2, 0, 2, h); } }, false);
+    finBump.wrapS = finBump.wrapT = T.RepeatWrapping; finBump.repeat.set(7, 1);
+    const PW = 256, PH = 512, FX = 16, FY = 18, PITCH = 13, GAP = 5;
+    const louverMap = canvasTex(T, PW, PH, (x, w, h) => {
+      x.fillStyle = '#f1efeb'; x.fillRect(0, 0, w, h);
+      for (let y = FY; y < h - FY; y += PITCH) {
+        const gr = x.createLinearGradient(0, y, 0, y + PITCH - GAP); gr.addColorStop(0, '#fbfaf8'); gr.addColorStop(1, '#cfcac2');
+        x.fillStyle = gr; x.fillRect(FX, y, w - 2 * FX, PITCH - GAP);
+        x.fillStyle = '#55524d'; x.fillRect(FX, y + PITCH - GAP, w - 2 * FX, GAP);
+        x.fillStyle = '#8f8a82'; x.fillRect(FX, y + PITCH - GAP, w - 2 * FX, 1);
+      }
+      x.strokeStyle = 'rgba(0,0,0,.08)'; x.lineWidth = 2; x.strokeRect(FX - 1, FY - 1, w - 2 * FX + 2, h - 2 * FY + 2);
+    });
+    louverMap.anisotropy = aniso;
+    const louverBump = canvasTex(T, PW, PH, (x, w, h) => {
+      x.fillStyle = '#fff'; x.fillRect(0, 0, w, h);
+      for (let y = FY; y < h - FY; y += PITCH) { const gr = x.createLinearGradient(0, y, 0, y + PITCH); gr.addColorStop(0, '#d8d8d8'); gr.addColorStop(.62, '#8a8a8a'); gr.addColorStop(.7, '#151515'); gr.addColorStop(1, '#151515'); x.fillStyle = gr; x.fillRect(FX, y, w - 2 * FX, PITCH); }
+    }, false);
+    const shadowTex = canvasTex(T, 256, 256, (x, w, h) => {
+      const gr = x.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+      gr.addColorStop(0, 'rgba(0,0,0,.6)'); gr.addColorStop(.45, 'rgba(0,0,0,.4)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      x.fillStyle = gr; x.fillRect(0, 0, w, h);
+    });
+    const grainBump = canvasTex(T, 256, 256, (x, w, h) => {      // fine speckle for the pad and cast parts
+      const d = x.createImageData(w, h); let s = 7;
+      for (let i = 0; i < d.data.length; i += 4) { s = (s * 16807) % 2147483647; const v = 110 + (s % 120); d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+      x.putImageData(d, 0, 0);
+    }, false);
+    grainBump.wrapS = grainBump.wrapT = T.RepeatWrapping; grainBump.repeat.set(4, 4);
+    const brushed = canvasTex(T, 256, 256, (x, w, h) => {        // brushed metal: fine streaks along one axis
+      x.fillStyle = '#888'; x.fillRect(0, 0, w, h); let s = 3;
+      for (let j = 0; j < h; j++) { s = (s * 16807) % 2147483647; const v = 96 + (s % 96); x.fillStyle = `rgb(${v},${v},${v})`; x.fillRect(0, j, w, 1); }
+    }, false);
+    brushed.wrapS = brushed.wrapT = T.RepeatWrapping;
+
+    // ----- materials: painted steel, galvanised and brushed metal, copper and brass in their true colours -----
+    const paint = new T.MeshPhysicalMaterial({ color: 0xedeae5, roughness: .48, metalness: 0, clearcoat: .35, clearcoatRoughness: .4 });
+    const paintGrey = new T.MeshPhysicalMaterial({ color: 0xd9d5ce, roughness: .55, metalness: 0, clearcoat: .2, clearcoatRoughness: .5 });
+    const louver = new T.MeshStandardMaterial({ map: louverMap, bumpMap: louverBump, bumpScale: 1.2, side: T.DoubleSide, roughness: .55, metalness: 0 });
+    const graphite = new T.MeshStandardMaterial({ color: 0x2b2e35, roughness: .5, metalness: .45 });
+    const blade = new T.MeshPhysicalMaterial({ color: 0x25282e, roughness: .42, metalness: .3, clearcoat: .25, clearcoatRoughness: .5 });
+    const wire = new T.MeshStandardMaterial({ color: 0x23262c, roughness: .36, metalness: .72 });
+    const baseMat = new T.MeshStandardMaterial({ color: 0x4a4d54, roughness: .78, metalness: .1, bumpMap: grainBump, bumpScale: .25 });
+    const padMat = new T.MeshStandardMaterial({ color: 0x9d9c99, roughness: .96, metalness: 0, bumpMap: grainBump, bumpScale: .9 });
+    const rubber = new T.MeshStandardMaterial({ color: 0x18191c, roughness: .92, metalness: 0 });
+    const foam = new T.MeshStandardMaterial({ color: 0x1d1e21, roughness: .98, metalness: 0, bumpMap: grainBump, bumpScale: .5 });
+    const navy = new T.MeshPhysicalMaterial({ color: 0x1D2F6B, roughness: .36, metalness: .2, clearcoat: .7, clearcoatRoughness: .25 });
+    const copper = new T.MeshStandardMaterial({ color: 0xdf9a72, roughness: .26, metalness: 1 });
+    const brass = new T.MeshStandardMaterial({ color: 0xd4b06a, roughness: .32, metalness: 1 });
+    const galv = new T.MeshPhysicalMaterial({ color: 0xc3c7cc, roughness: .44, metalness: .9, roughnessMap: brushed, anisotropy: .5 });
+    const steel = new T.MeshPhysicalMaterial({ color: 0xd9dce0, roughness: .28, metalness: 1, roughnessMap: brushed, anisotropy: .7 });
+    const alu = new T.MeshStandardMaterial({ map: finMap, bumpMap: finBump, bumpScale: .6, roughness: .42, metalness: .55 });
+    const board = new T.MeshStandardMaterial({ color: 0x2f6b4a, roughness: .6, metalness: .1 });
+    const plastic = new T.MeshStandardMaterial({ color: 0x141518, roughness: .55, metalness: .05 });
+    const ivory = new T.MeshStandardMaterial({ color: 0xe9e4d8, roughness: .6, metalness: 0 });
+    const wireMat = c => new T.MeshStandardMaterial({ color: c, roughness: .6, metalness: 0 });
+
+    const V = (x, y, z) => new T.Vector3(x, y, z);
+    const mesh = (geo, mat, x = 0, y = 0, z = 0) => { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; return m; };
+    const rod = (a, b, r, mat, seg = 10) => { const d = new T.Vector3().subVectors(b, a), m = mesh(new T.CylinderGeometry(r, r, d.length(), seg), mat);
+      m.position.copy(a).addScaledVector(d, .5); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); return m; };
+    const tube = (pts, r, mat, seg = 56) => mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p => V(...p)), false, 'catmullrom', .35), seg, r, 12), mat);
+    const cyl = (r, h, mat, x, y, z, seg = 28, r2 = r) => mesh(new T.CylinderGeometry(r2, r, h, seg), mat, x, y, z);
+    const cylX = (r, h, mat, x, y, z, seg = 24) => { const m = cyl(r, h, mat, x, y, z, seg); m.rotation.z = Math.PI / 2; return m; };
+
+    const PADH = .095;                                            // pad plus rubber feet
+    const unit = new T.Group(); unit.position.y = PADH; scene.add(unit);
+    const parts = {}; ['base', ...GROUPS].forEach(k => { parts[k] = new T.Group(); unit.add(parts[k]); });
+    const S = .9, HALF = S / 2;
+
+    // composite pad and rubber feet
+    scene.add(mesh(new RBox(1.24, .07, 1.24, 4, .012), padMat, 0, .035, 0));
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) scene.add(mesh(new RBox(.1, .03, .1, 2, .008), rubber, sx * .36, .082, sz * .36));
+
+    // ----- base pan, service valves and the line set -----
+    const BS = parts.base;
+    BS.add(mesh(new RBox(S + .05, .065, S + .05, 4, .016), baseMat, 0, .0325, 0));
+    BS.add(mesh(new RBox(.06, .2, .3, 3, .01), paint, HALF + .005, .165, .12));                 // valve bracket at the service corner
+    const SV = [[.07, .016], [.18, .0095]];                                                      // [z, tube radius]: vapour line, liquid line
+    for (const [z, r] of SV) {
+      BS.add(cylX(r * 2.1, .07, brass, HALF + .075, .15, z, 6));                                  // hex valve body
+      BS.add(cylX(r * 1.5, .03, brass, HALF + .125, .15, z, 20));                                 // flare nut
+      BS.add(cyl(r * 1.15, .05, brass, HALF + .075, .19, z, 16));                                 // stem cap
+      const port = cyl(r * .8, .04, brass, HALF + .075, .15, z + r * 2.4, 12); port.rotation.x = Math.PI / 2; BS.add(port);
+    }
+    const X1 = HALF + .34, GY = -PADH + .012;
+    const pathV = [[HALF + .13, .15, .07], [HALF + .24, .15, .07], [X1, .15, -.02], [X1, .15, -.3], [X1, .13, -.52], [X1 + .02, .02, -.66], [X1 + .02, GY, -.7]];
+    const pathL = [[HALF + .13, .15, .18], [HALF + .28, .15, .18], [X1 + .08, .15, .06], [X1 + .08, .15, -.3], [X1 + .08, .13, -.5], [X1 + .09, .02, -.62], [X1 + .09, GY, -.66]];
+    BS.add(tube(pathV, .016, copper, 80));
+    BS.add(tube(pathV.slice(2), .031, foam, 64));                                                 // insulation on the larger line
+    BS.add(tube(pathL, .0095, copper, 80));
+    BS.add(cyl(.085, .03, baseMat, X1 + .05, GY + .012, -.68, 28));                               // sleeve where the lines go to the house
+
+    // ----- compressor, accumulator, reversing valve and their copper -----
+    const C = parts.comp, CX = -.1, CZ = .02;
+    C.add(cyl(.15, .022, graphite, CX, .076, CZ, 36, .14));
+    for (let i = 0; i < 3; i++) { const a = i * Math.PI * 2 / 3 + .5; C.add(cyl(.024, .03, rubber, CX + Math.cos(a) * .135, .08, CZ + Math.sin(a) * .135, 16)); }
+    C.add(mesh(new T.CapsuleGeometry(.115, .2, 12, 40), navy, CX, .3, CZ));
+    const seam = mesh(new T.TorusGeometry(.1165, .005, 8, 64), navy, CX, .36, CZ); seam.rotation.x = Math.PI / 2; C.add(seam);
+    const band = mesh(new T.TorusGeometry(.1165, .004, 8, 64), graphite, CX, .2, CZ); band.rotation.x = Math.PI / 2; C.add(band);
+    C.add(mesh(new RBox(.085, .08, .05, 3, .014), plastic, CX, .31, CZ + .125));                  // terminal cover
+    const plate = mesh(new T.PlaneGeometry(.07, .045), ivory, CX + .095, .3, CZ + .068); plate.rotation.y = .95; C.add(plate);   // blank nameplate
+    C.add(mesh(new T.CapsuleGeometry(.045, .14, 8, 28), navy, .11, .225, .14));                   // accumulator
+    C.add(cyl(.047, .012, graphite, .11, .12, .14, 24));
+    // reversing valve: brass body, one port on top, three below, pilot valve and solenoid coil
+    const VX = .1, VY = .6, VZ = 0;
+    C.add(cylX(.024, .15, brass, VX, VY, VZ, 28));
+    C.add(cylX(.0255, .012, copper, VX - .078, VY, VZ, 28)); C.add(cylX(.0255, .012, copper, VX + .078, VY, VZ, 28));
+    C.add(cyl(.011, .05, copper, VX, VY + .04, VZ, 14));
+    for (const dx of [-.045, 0, .045]) C.add(cyl(.011, .045, copper, VX + dx, VY - .04, VZ, 14));
+    C.add(cylX(.009, .07, brass, VX - .01, VY + .012, VZ + .034, 16));                            // pilot valve
+    C.add(mesh(new RBox(.04, .042, .034, 2, .006), plastic, VX - .055, VY + .014, VZ + .036));    // solenoid coil
+    C.add(tube([[VX + .02, VY + .012, VZ + .034], [VX + .06, VY + .03, VZ + .03], [VX + .078, VY + .02, VZ + .012]], .0028, copper, 16));
+    C.add(tube([[VX - .02, VY + .004, VZ + .034], [VX - .05, VY - .02, VZ + .04], [VX - .078, VY - .012, VZ + .014]], .0028, copper, 16));
+    C.add(tube([[VX + .005, VY + .004, VZ + .034], [VX + .01, VY - .03, VZ + .03], [VX, VY - .05, VZ + .012]], .0028, copper, 16));
+    // discharge: compressor top to the valve's top port
+    C.add(tube([[CX, .5, CZ], [CX, .6, CZ], [CX + .04, .69, CZ], [VX - .05, .71, VZ], [VX, .69, VZ], [VX, VY + .06, VZ]], .011, copper));
+    // suction: valve centre port to the accumulator, accumulator to the compressor
+    C.add(tube([[VX, VY - .06, VZ], [VX, .5, VZ + .02], [.11, .42, .12], [.11, .34, .14]], .011, copper));
+    C.add(tube([[.11, .125, .14], [.06, .1, .15], [-.01, .13, .12], [-.03, .24, .1]], .009, copper, 32));
+    // to the coil (open joint once the coil lifts away) and to the vapour service valve
+    C.add(tube([[VX - .045, VY - .06, VZ], [VX - .05, .5, -.03], [-.02, .46, -.16], [-.2, .45, -.27], [-.27, .45, -.3]], .011, copper));
+    C.add(cylX(.015, .024, brass, -.275, .45, -.3, 16).rotateY(.35));
+    C.add(tube([[VX + .045, VY - .06, VZ], [VX + .06, .5, .01], [.27, .36, .05], [.36, .2, .07], [HALF - .03, .15, .07]], .011, copper));
+    C.add(tube([[HALF - .03, .15, .18], [.3, .13, .2], [.1, .11, .29], [-.16, .11, .32], [-.26, .14, .32]], .0085, copper, 40));   // liquid line stub to the coil
+    C.add(cylX(.012, .02, brass, -.265, .14, .32, 14));
+
+    // ----- coil: aluminium fins on four sides, copper return bends at two corners, headers -----
+    const K = parts.coil, CI = HALF - .055, CH = .74, CY = .08 + CH / 2;
+    const finGeoA = new T.BoxGeometry(2 * CI, CH, .02), finGeoB = new T.BoxGeometry(.02, CH, 2 * CI);
+    K.add(mesh(finGeoA, alu, 0, CY, CI), mesh(finGeoA, alu, 0, CY, -CI), mesh(finGeoB, alu, CI, CY, 0), mesh(finGeoB, alu, -CI, CY, 0));
+    const bendGeo = new T.TorusGeometry(.016, .0046, 8, 16, Math.PI);
+    for (let i = 0; i < 13; i++) { const y = .12 + i * .054;
+      const b = mesh(bendGeo, copper, -CI - .006, y, CI + .014); b.rotation.set(0, Math.PI / 4, Math.PI / 2); K.add(b);
+      const b2 = mesh(bendGeo, copper, CI + .006, y + .027, -CI - .014); b2.rotation.set(0, Math.PI / 4 + Math.PI, Math.PI / 2); K.add(b2); }
+    K.add(rod(V(-CI + .045, .1, CI - .03), V(-CI + .045, .8, CI - .03), .012, copper, 14));      // vapour header
+    K.add(rod(V(-CI + .08, .1, CI - .03), V(-CI + .08, .6, CI - .03), .007, copper, 12));        // liquid header
+    for (let i = 0; i < 6; i++) K.add(rod(V(-CI + .045, .16 + i * .11, CI - .03), V(-CI + .045, .16 + i * .11, CI - .008), .005, copper, 8));
+    K.add(mesh(new T.BoxGeometry(2 * CI + .034, .02, 2 * CI + .034), galv, 0, .08, 0));
+    K.add(mesh(new T.BoxGeometry(2 * CI + .034, .014, 2 * CI + .034), galv, 0, .08 + CH, 0));
+
+    // ----- electrical: control plate with the run capacitor, contactor and defrost board -----
+    const EL = parts.elec, EX = .3, EY = .36, EZ = -.14;
+    EL.add(mesh(new RBox(.014, .34, .3, 2, .004), galv, EX, EY, EZ));
+    const CAPX = EX + .046, CAPY = EY - .03, CAPZ = EZ + .08;
+    EL.add(cyl(.036, .15, steel, CAPX, CAPY, CAPZ, 40));                                          // capacitor can
+    EL.add(cyl(.0372, .006, steel, CAPX, CAPY + .072, CAPZ, 40)); EL.add(cyl(.03, .008, plastic, CAPX, CAPY + .078, CAPZ, 32));
+    for (const [dx, dz] of [[-.014, -.012], [.014, -.012], [0, .016]]) EL.add(mesh(new T.BoxGeometry(.006, .02, .012), brass, CAPX + dx, CAPY + .09, CAPZ + dz));
+    const strap = mesh(new T.TorusGeometry(.0375, .0035, 6, 40, Math.PI), galv, CAPX - .001, CAPY - .01, CAPZ); strap.rotation.set(Math.PI / 2, 0, -Math.PI / 2); EL.add(strap);
+    const CNX = EX + .034, CNY = EY + .05, CNZ = EZ - .07;
+    EL.add(mesh(new RBox(.055, .075, .06, 2, .006), plastic, CNX, CNY, CNZ));                    // contactor
+    EL.add(mesh(new RBox(.02, .05, .04, 2, .004), ivory, CNX + .03, CNY, CNZ));
+    for (const dy of [-.03, .03]) for (const dz of [-.018, .018]) EL.add(cylX(.006, .008, steel, CNX + .03, CNY + dy, CNZ + dz, 10));
+    EL.add(mesh(new T.BoxGeometry(.006, .1, .12), board, EX + .011, EY - .1, EZ - .07));         // defrost board
+    for (let i = 0; i < 4; i++) EL.add(mesh(new T.BoxGeometry(.012, .016, .016), plastic, EX + .02, EY - .13 + (i % 2) * .05, EZ - .1 + (i >> 1) * .06));
+    const wc = [0xb3261e, 0xd6a514, 0x1a1a1c, 0x2550a8];
+    [[-.014, -.012, -.03, -.018], [.014, -.012, .03, -.018], [0, .016, .03, .018]].forEach(([dx, dz, cy, cz], i) =>
+      EL.add(tube([[CAPX + dx, CAPY + .1, CAPZ + dz], [CAPX + dx, CAPY + .15, CAPZ + dz - .02], [CNX + .05, CNY + cy + .05, CNZ + cz + .06], [CNX + .036, CNY + cy, CNZ + cz]], .0034, wireMat(wc[i]), 28)));
+    EL.add(tube([[CNX + .036, CNY - .03, CNZ + .018], [CNX + .06, CNY - .09, CNZ + .03], [EX + .03, EY - .15, EZ - .02], [EX + .018, EY - .16, EZ - .06]], .0034, wireMat(wc[3]), 28));
+
+    // ----- cabinet: rounded corner posts, louvred side panels, corner service panel -----
+    const B = parts.cab, PY = .065 + .4, PHH = .78;
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) B.add(mesh(new RBox(.085, .8, .085, 4, .03), paint, sx * (HALF - .035), PY, sz * (HALF - .035)));
+    const pg = new T.PlaneGeometry(S - .07, PHH);
+    const side = (x, z, ry) => { const m = mesh(pg, louver, x, PY, z); m.rotation.y = ry; return m; };
+    B.add(side(0, HALF - .02, 0), side(0, -HALF + .02, Math.PI), side(HALF - .02, 0, Math.PI / 2), side(-HALF + .02, 0, -Math.PI / 2));
+    B.add(mesh(new RBox(S + .01, .035, S + .01, 3, .012), paint, 0, .085, 0));
+    B.add(mesh(new RBox(S + .004, .022, S + .004, 3, .008), paint, 0, .852, 0));
+    const panel = new T.Group(); B.add(panel);
+    panel.add(mesh(new RBox(.026, .5, .3, 3, .01), paint, HALF - .005, .5, .25));
+    panel.add(mesh(new T.PlaneGeometry(.1, .06), navy, HALF + .009, .63, .3).rotateY(Math.PI / 2));
+    for (const [y, z] of [[.28, .13], [.28, .37], [.72, .13], [.72, .37]]) panel.add(cylX(.008, .006, steel, HALF + .01, y, z, 12));
+
+    // ----- fan: motor with end bell and mounting arms, shaft, hub with navy cap, three pitched blades -----
+    const F = parts.fan, FY0 = .8, rotor = new T.Group(); rotor.position.y = FY0; F.add(rotor);
+    F.add(cyl(.064, .085, graphite, 0, FY0 + .075, 0, 36));
+    F.add(cyl(.066, .008, steel, 0, FY0 + .05, 0, 36)); F.add(cyl(.066, .008, steel, 0, FY0 + .1, 0, 36));
+    F.add(cyl(.05, .014, galv, 0, FY0 + .124, 0, 32, .04));
+    F.add(cyl(.009, .06, steel, 0, FY0 + .02, 0, 12));
+    for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + Math.PI / 4; F.add(rod(V(Math.cos(a) * .06, FY0 + .105, Math.sin(a) * .06), V(Math.cos(a) * .365, FY0 + .088, Math.sin(a) * .365), .0058, wire, 10)); }
+    rotor.add(cyl(.055, .045, graphite, 0, 0, 0, 32, .05));
+    rotor.add(mesh(new T.SphereGeometry(.03, 24, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), navy, 0, -.022, 0));
+    const bs = new T.Shape(); bs.moveTo(.045, -.028);
+    bs.bezierCurveTo(.13, -.075, .27, -.12, .33, -.06); bs.quadraticCurveTo(.355, .02, .31, .075); bs.bezierCurveTo(.22, .1, .12, .065, .045, .03); bs.closePath();
+    const bladeGeo = new T.ExtrudeGeometry(bs, { depth: .004, bevelEnabled: true, bevelThickness: .002, bevelSize: .002, bevelSegments: 2, curveSegments: 28 });
+    bladeGeo.rotateX(-Math.PI / 2);
+    for (let i = 0; i < 3; i++) { const piv = new T.Group(); piv.rotation.y = i * Math.PI * 2 / 3; const bl = mesh(bladeGeo, blade); bl.rotation.x = .38; piv.add(bl); rotor.add(piv); }
+
+    // ----- top cover with discharge opening, domed wire guard with spokes, navy centre badge -----
+    const P = parts.top, TY = .865;
+    const ts = new T.Shape(), R = .05, A = HALF + .005;
+    ts.moveTo(-A + R, -A); ts.lineTo(A - R, -A); ts.absarc(A - R, -A + R, R, -Math.PI / 2, 0); ts.lineTo(A, A - R); ts.absarc(A - R, A - R, R, 0, Math.PI / 2);
+    ts.lineTo(-A + R, A); ts.absarc(-A + R, A - R, R, Math.PI / 2, Math.PI); ts.lineTo(-A, -A + R); ts.absarc(-A + R, -A + R, R, Math.PI, Math.PI * 1.5);
+    const hole = new T.Path(); hole.absarc(0, 0, .37, 0, Math.PI * 2, true); ts.holes.push(hole);
+    const topGeo = new T.ExtrudeGeometry(ts, { depth: .018, bevelEnabled: true, bevelThickness: .008, bevelSize: .008, bevelSegments: 3, curveSegments: 72 });
+    topGeo.rotateX(-Math.PI / 2);
+    P.add(mesh(topGeo, paint, 0, TY, 0));
+    const rimT = mesh(new T.TorusGeometry(.372, .012, 12, 96), paintGrey, 0, TY + .026, 0); rimT.rotation.x = Math.PI / 2; P.add(rimT);
+    const dome = r => TY + .03 + .05 * (1 - (r / .37) ** 2);
+    for (let r = .075; r <= .36; r += .0235) { const ring = mesh(new T.TorusGeometry(r, .003, 6, 120), wire, 0, dome(r), 0); ring.rotation.x = Math.PI / 2; P.add(ring); }
+    for (let i = 0; i < 8; i++) {
+      const a = i * Math.PI / 4, pts = [];
+      for (let k = 0; k <= 6; k++) { const r = .06 + (.31 * k) / 6; pts.push([Math.cos(a) * r, dome(r) - .004, Math.sin(a) * r]); }
+      P.add(tube(pts, .0045, wire, 24));
+    }
+    P.add(cyl(.075, .016, wire, 0, dome(0) - .004, 0, 40));
+    P.add(cyl(.05, .006, navy, 0, dome(0) + .007, 0, 40));
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) P.add(cyl(.009, .006, steel, sx * (HALF - .04), TY + .029, sz * (HALF - .04), 12));
+
+    // ground: soft contact shadow plus the key light's shadow
+    const contact = new T.Mesh(new T.PlaneGeometry(2.3, 2.3), new T.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: .5 }));
+    contact.rotation.x = -Math.PI / 2; contact.position.y = .001; scene.add(contact);
+    const ground = new T.Mesh(new T.PlaneGeometry(12, 12), new T.ShadowMaterial({ opacity: .07 }));
+    ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+
+
+    // where each named part's gold marker sits (local to that part's group)
+    const ANCH = { top: [parts.top, .2, .9, .3], fan: [parts.fan, .2, .8, .16], cab: [parts.cab, .12, .5, HALF - .01], coil: [parts.coil, .1, .45, CI + .012], comp: [parts.comp, CX + .06, .36, CZ + .1] };
+    const camera = new T.PerspectiveCamera(26, 1, .1, 60), v = new T.Vector3(), D = Math.PI / 180;
+    return {
+      resize() { renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); },
+      update(p, E, e, yawDeg, active) {
+        GROUPS.forEach((k) => { parts[k].position.y = LIFT[k] * e[k]; });
+        panel.position.x = .24 * e.cab; panel.position.y = -.04 * e.cab;
+        parts.elec.position.x = .34 * e.elec; parts.elec.position.z = .1 * e.elec;
+        rotor.rotation.y = -p * Math.PI * 9;
+        unit.updateMatrixWorld(true);
+        // frame what is actually there: the assembled unit fills the stage like the photograph, then the view pulls back as it opens
+        const ph = phone(), tf = Math.tan(camera.fov * D / 2), aspect = W / H, topY = PADH + .95 + LIFT.top * e.top;
+        const k0 = ease(clamp(E * 2.2)), availH = lerp(ph ? 1.2 : 1.3, ph ? .86 : .8, k0), availW = ph ? lerp(1.08, .82, k0) : lerp(.7, .36, k0);
+        const d = Math.max((topY * .5 + .1) / (tf * availH), .86 / (tf * aspect * availW));
+        const az = (36 - 10 * E - yawDeg) * D, el = (29 - 14 * E) * D, cy = topY * .5 - .02;
+        camera.position.set(d * Math.cos(el) * Math.sin(az), cy + d * Math.sin(el), d * Math.cos(el) * Math.cos(az));
+        camera.lookAt(0, cy, 0);
+        camera.setViewOffset(W, H, (.5 - (ph ? .5 : lerp(.515, .47, ease(E)))) * W, (.5 - (ph ? lerp(.56, .5, k0) : lerp(.57, .54, k0))) * H, W, H);
+        renderer.render(scene, camera);
+        if (active < 0) return null;
+        const an = ANCH[ORDER[active]]; v.set(an[1], an[2], an[3]); an[0].localToWorld(v); v.project(camera);
+        return { x: (v.x * .5 + .5) * W, y: (-v.y * .5 + .5) * H };
+      }
+    };
+  }
+})();
+</script>
+</body>
+</html>
