@@ -1,0 +1,78 @@
+/* ===== Round 4 · "Tell us what's wrong": shared base (Colonia Zacamil type and paper, Alliance navy and red) ===== */
+:root{
+  --paper:#EBE6E0; --paper2:#DFD8CF; --ink:#1D2F6B; --red:#D3001F; --gold:#B48E46; --gold-l:#D4C19D;
+  --display:'League Gothic','Heathergreen',Impact,sans-serif;
+  --serif:'Newsreader','Reckless Neue',Georgia,serif;
+  --mono:'Roboto Mono',ui-monospace,monospace;
+  --ease-io:cubic-bezier(.645,.045,.355,1); --p3out:cubic-bezier(.215,.61,.355,1); --p4io:cubic-bezier(.77,0,.175,1);
+  --hdr:72px; --pad:30px;
+  /* season wash: warm in heating season, cool in cooling season (switched by html[data-season]) */
+  --sea:#C9733F; --seaL:#E8CDB8; --seaD:#6E3D29; --wash:#EDE3D8;
+}
+html[data-season=cool]{--sea:#3F6FA8; --seaL:#BFD0E2; --seaD:#22385F; --wash:#E1E6EA}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{font-family:var(--serif);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.disp{font-family:var(--display);font-stretch:75%;font-weight:400;text-transform:uppercase;line-height:.9}
+.mono{font-family:var(--mono);font-size:12px;line-height:15px;text-transform:uppercase;letter-spacing:.01em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:767px){:root{--hdr:60px;--pad:18px}}
+@media (pointer:coarse){.notouch{display:none!important}}
+@media (hover:hover) and (pointer:fine){.touch{display:none!important}}
+html[data-season=heat] .s-cool,html[data-season=cool] .s-heat{display:none!important}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* Header: frosted bar, wordmark left, Call and Book right (the only pair on screen) */
+.hdr{position:fixed;top:0;left:0;right:0;height:var(--hdr);z-index:600;display:flex;align-items:center;justify-content:space-between;padding:0 27px;
+  background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(10px) saturate(1.15);backdrop-filter:blur(10px) saturate(1.15);border-bottom:1px solid rgba(29,47,107,.16)}
+.hdr .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.hdr .brand img{height:30px;width:auto}
+.hdr .back{font-family:var(--mono);font-size:12px;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor}
+.hdr nav{display:flex;gap:10px}
+.pill{height:45px;border-radius:30px;display:flex;align-items:center;font-family:var(--mono);font-size:14px;line-height:18px;text-transform:uppercase;text-decoration:none;white-space:nowrap;position:relative;overflow:hidden;padding:0 20px}
+.pill .lbl{position:relative}
+.pill .lbl:after{content:"";position:absolute;left:50%;bottom:-13px;width:14px;height:6px;background:#fff;border-radius:12px 12px 0 0;transform:translate(-50%,120%);transition:transform .4s var(--ease-io)}
+.pill:hover .lbl:after,.pill:focus-visible .lbl:after{transform:translate(-50%,-2px)}
+.pill.call{background:rgba(211,0,31,.9);color:#fff}
+.pill.book{background:rgba(29,47,107,.88);color:var(--paper)}
+.pill .m{display:none}
+@media (max-width:767px){.hdr{padding:0 14px}.hdr .brand img{height:19px}.hdr nav{gap:7px}.pill{height:38px;font-size:12px;padding:0 14px}.pill .d{display:none}.pill .m{display:inline}.hdr .back{display:none}}
+
+/* the one extra action allowed inside an interactive piece (its result) */
+.pillbtn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;border-radius:30px;font-family:var(--mono);font-size:14px;line-height:18px;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.pillbtn.call{background:var(--red);color:#fff}.pillbtn.book{background:var(--ink);color:var(--paper)}
+@media (max-width:767px){.pillbtn{height:44px;font-size:13px;padding:0 20px}}
+
+/* reveals: hidden only once JS is running */
+html.js [data-rv]{opacity:0;transform:translateY(26px);transition:opacity .8s var(--p3out) var(--d,0s),transform .9s var(--p3out) var(--d,0s)}
+html.js [data-rv].in{opacity:1;transform:none}
+
+/* sections and reading type */
+.sec{padding:150px var(--pad);position:relative}
+@media (max-width:767px){.sec{padding:104px var(--pad)}}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:56px}
+.sec-head h2{font-size:min(125px,13vw);line-height:.86}
+@media (max-width:767px){.sec-head{flex-direction:column;align-items:flex-start;margin-bottom:34px;gap:12px}.sec-head h2{font-size:72px}}
+.stars{color:var(--gold);letter-spacing:.08em}
+
+/* frosted photographs behind reading sections (ready-blurred files, never a live blur) */
+.hasbg{position:relative;overflow:hidden;overflow:clip}
+.hasbg>*{position:relative;z-index:1}
+.hasbg>.fbg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.fbg img{position:absolute;left:0;top:-7%;width:100%;height:114%;object-fit:cover}
+.fbg .veil{position:absolute;inset:0}
+@keyframes drift{from{transform:translateY(-4.5%)}to{transform:translateY(4.5%)}}
+@supports (animation-timeline:view()){html.js [data-drift]{animation:drift linear both;animation-timeline:view()}}
+
+/* footer */
+.foot{padding:120px var(--pad) 30px;text-align:center;color:#F4F0EA}
+.foot .logo{height:86px;width:auto;margin:0 auto 30px;transform-origin:50% 100%}
+.foot .info{font-family:var(--mono);font-size:12px;line-height:20px;text-transform:uppercase}
+.foot nav{display:flex;justify-content:center;gap:28px;margin:30px 0 70px;font-family:var(--mono);font-size:13px;text-transform:uppercase}
+.foot nav a{text-decoration:none;border-bottom:1px solid currentColor}
+.foot .corners{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;line-height:13px;text-transform:uppercase;color:rgba(244,240,234,.8);text-align:left;gap:12px}
+.foot .fbg .veil{background:linear-gradient(to bottom,rgba(16,22,44,.72),rgba(16,22,44,.86))}
+@media (max-width:767px){.foot{padding:84px 20px 20px}.foot .logo{height:auto;width:100%;max-width:330px;margin:0 auto 24px}.foot .info{font-size:11px;line-height:18px}.foot nav{flex-wrap:wrap;gap:14px 22px;margin:26px 0 54px;font-size:12px}.foot .corners{flex-direction:column;gap:6px}}

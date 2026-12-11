@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Alliance Heating &amp; Air Conditioning · Bridgeport, CT (demo: Colonia Zacamil look)</title>
+<meta name="description" content="Heating and cooling repairs, maintenance and new systems across Fairfield and New Haven counties and nearby New York, from a Bridgeport team.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Reference substitutes (as in the library rebuild): Heathergreen -> League Gothic at wdth 75, Reckless Neue -> Newsreader; Roboto Mono is the reference's own face. -->
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic:wdth@75..100&family=Newsreader:opsz,wght@6..72,400&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EBE6E0; --paper2:#DFD8CF; --ink:#1D2F6B; --red:#D3001F; --gold:#B48E46; --gold-l:#D4C19D;
+  --display:'League Gothic','Heathergreen',Impact,sans-serif;
+  --serif:'Newsreader','Reckless Neue',Georgia,serif;
+  --mono:'Roboto Mono',ui-monospace,monospace;
+  --ease-io:cubic-bezier(.645,.045,.355,1); --ease-out:cubic-bezier(.25,1,.5,1); --ease-in:cubic-bezier(.55,.055,.675,.19);
+  --p3out:cubic-bezier(.215,.61,.355,1); --p4out:cubic-bezier(.165,.84,.44,1); --p4io:cubic-bezier(.77,0,.175,1);
+  --hdr:72px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{font-family:var(--serif);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.disp{font-family:var(--display);font-stretch:75%;font-weight:400;text-transform:uppercase;line-height:.9}
+.mono{font-family:var(--mono);font-size:12px;line-height:15px;text-transform:uppercase;letter-spacing:.01em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:767px){:root{--hdr:60px}}
+@media (pointer:coarse){.notouch{display:none!important}}
+@media (hover:hover) and (pointer:fine){.touch{display:none!important}}
+
+/* ---------- Header: frosted bar, wordmark left, reference nav pills right ---------- */
+.hdr{position:fixed;top:0;left:0;right:0;height:var(--hdr);z-index:600;display:flex;align-items:center;justify-content:space-between;padding:0 27px;
+  background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(10px) saturate(1.15);backdrop-filter:blur(10px) saturate(1.15);border-bottom:1px solid rgba(29,47,107,.16)}
+.hdr .brand img{height:30px;width:auto}
+.hdr nav{display:flex;gap:10px}
+.pill{height:45px;border-radius:30px;display:flex;align-items:center;font-family:var(--mono);font-size:14px;line-height:18px;text-transform:uppercase;text-decoration:none;white-space:nowrap;position:relative;overflow:hidden;padding:0 20px}
+.pill .lbl{position:relative}
+.pill .lbl:after{content:"";position:absolute;left:50%;bottom:-13px;width:14px;height:6px;background:#fff;border-radius:12px 12px 0 0;transform:translate(-50%,120%);transition:transform .4s var(--ease-io)}
+.pill:hover .lbl:after,.pill:focus-visible .lbl:after{transform:translate(-50%,-2px)}
+.pill.call{background:rgba(211,0,31,.9);color:#fff}
+.pill.book{background:rgba(29,47,107,.88);color:var(--paper)}
+.pill .m{display:none}
+@media (max-width:767px){.hdr{padding:0 14px}.hdr .brand img{height:19px}.hdr nav{gap:7px}.pill{height:38px;font-size:12px;padding:0 14px}.pill .d{display:none}.pill .m{display:inline}}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* ---------- 1. Hero = the reference loader, scroll-driven (sticky stage, 2D transforms) ---------- */
+.z-hero{position:relative;height:250vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--paper)}
+.bgw{position:absolute;inset:0;animation:bgIn 1s linear both}
+.bgw .sc{position:absolute;inset:0;animation:bgScale 1.8s var(--ease-io) both}
+.bgw img{width:100%;height:100%;object-fit:cover;object-position:60% 34%;transform-origin:50% 50%}
+.bgw .feather{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(to top,rgba(14,18,34,.5),rgba(14,18,34,0))}
+@keyframes bgIn{from{opacity:0}to{opacity:1}}
+@keyframes bgScale{from{transform:scale(1.1)}to{transform:scale(1)}}
+.introduction{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:var(--hdr) 0 16vh;pointer-events:none}
+.title{display:flex;align-items:center;gap:44px;font-family:var(--display);font-stretch:75%;font-weight:400;text-transform:uppercase;color:var(--ink);font-size:min(10vw,150px,17vh);line-height:.88;position:relative}
+.title .tl{text-align:right;opacity:0}
+.title .tr{text-align:left;opacity:0}
+.title .tl>span,.title .tr>span{display:block}
+.picture-w{width:min(40vw,107vh);aspect-ratio:1080/300;flex-shrink:0;position:relative;top:4%}
+.desc{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);width:min(640px,calc(100% - 760px));min-width:420px;text-align:center;font-size:21px;line-height:26px;letter-spacing:-.009em;opacity:0}
+.corner{position:absolute;bottom:35px;color:var(--paper);transition:color .4s linear}
+.corner.l{left:35px}.corner.r{right:35px}
+.corner.onpaper{color:var(--ink)}
+.corner .stars{color:var(--gold);letter-spacing:1px}
+.cue{position:absolute;left:50%;bottom:35px;transform:translateX(-50%);color:var(--paper);font-family:var(--mono);font-size:14px;line-height:18px;text-transform:uppercase}
+.button-with-circle{position:absolute;left:50%;bottom:27vh;transform:translateX(-50%);z-index:2;height:37px;padding:0 62px 0 27px;border-radius:30px;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:16px;line-height:37px;text-decoration:none;white-space:nowrap;overflow:hidden;opacity:0;pointer-events:none;display:inline-block}
+.button-with-circle span{display:inline-block;transition:transform .5s var(--ease-io)}
+.button-circle-w{position:absolute;right:6px;top:6px;transition:transform .5s var(--ease-io)}
+.button-circle{width:25px;height:25px;border-radius:50%;background:var(--paper);position:relative}
+.button-circle:before{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%);transition:transform .4s var(--ease-in)}
+@media (hover:hover) and (pointer:fine){
+  .button-with-circle:hover .button-circle-w{transform:translateX(calc(var(--width) * -1 + 37px))}
+  .button-with-circle:hover span{transform:translateX(27px)}
+  .button-with-circle:hover .button-circle:before{transform:translate(-50%,-50%) scale(1.5)}
+}
+@media (max-width:767px){
+  .introduction{align-items:center;padding:var(--hdr) 24px 250px}
+  .title{flex-direction:column;align-items:stretch;gap:0;width:100%;font-size:min(24vw,13.5svh);line-height:.9}
+  .title .tl,.title .tr{display:flex;justify-content:space-between;text-align:left}
+  .title .tl>span,.title .tr>span{display:inline}
+  .picture-w{width:100%;aspect-ratio:330/175;margin:6px 0 10px;top:0}
+  .bgw img{object-position:85% 30%}
+  .desc{left:24px;right:24px;width:auto;min-width:0;transform:none;bottom:116px;font-size:16px;line-height:21px}
+  .button-with-circle{bottom:62px;font-size:15px}
+  .corner{left:24px!important;right:auto!important;font-size:11px}
+  .corner.l{bottom:36px}.corner.r{bottom:18px}
+  .cue{bottom:68px;font-size:12px}
+}
+
+/* ---------- 2. Services = pins on one real photo + gold story card ---------- */
+.pins-sec{padding:150px 30px 120px;position:relative}
+.ps-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:34px}
+.ps-head h2{font-size:125px;line-height:.86}
+.ps-head .tutline{display:flex;align-items:center;gap:20px;font-size:20px;line-height:24px;letter-spacing:-.009em;padding-bottom:10px}
+.ps-head .tutline i{display:block;width:44px;height:44px;border-radius:50%;background:var(--gold);position:relative;flex-shrink:0}
+.ps-head .tutline i:after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
+.pinframe{position:relative;border-radius:18px;overflow:hidden;height:min(56.25vw,calc(100vh - 250px));min-height:420px;background:var(--paper2)}
+.pinframe>img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;transition:transform 1.2s var(--ease-io)}
+.pinframe.zoom>img{transform:scale(1.12)}
+.pinframe .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 95% at 50% 45%,transparent 60%,rgba(0,0,0,.28) 100%)}
+.pins-w{position:absolute;inset:0;transition:opacity .4s linear}
+.pins-w.hidden{opacity:0}.pins-w.hidden .pin{pointer-events:none}
+.pin{position:absolute;left:var(--x);top:var(--y);margin:-18px 0 0 -18px;height:36px;max-width:36px;border:0;background:none;padding:0;cursor:pointer;white-space:nowrap;transition:max-width .8s var(--ease-io);--width:300px;text-align:left;font:inherit;color:inherit}
+.pin:after{content:"";position:absolute;inset:-12px}
+.pin>div{display:flex;align-items:center;gap:16px;background:var(--gold);border-radius:30px;transform:scale(.6);transform-origin:18px 18px;transition:transform .8s var(--ease-io);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.pin svg{flex-shrink:0;width:36px;height:36px;fill:none}
+.pin span{font-family:var(--mono);font-size:14px;line-height:18px;text-transform:uppercase;color:#fff;padding-right:24px;opacity:0;transition:opacity .4s linear}
+.pin svg circle:last-child{opacity:0;transition:opacity .4s linear}
+.pin.rv{left:auto;right:calc(100% - var(--x));margin:-18px -18px 0 0}
+.pin.rv>div{flex-direction:row-reverse;transform-origin:calc(100% - 18px) 18px}
+.pin.rv span{padding:0 0 0 24px}
+.pin:hover,.pin:focus-visible,.pinframe.expand .pin{max-width:var(--width);z-index:2}
+.pin:hover>div,.pin:focus-visible>div,.pinframe.expand .pin>div{transform:scale(1)}
+.pin:hover span,.pin:focus-visible span,.pinframe.expand .pin span{opacity:1;transition:opacity .4s linear .45s}
+.pin:hover svg circle:last-child,.pin:focus-visible svg circle:last-child,.pinframe.expand .pin svg circle:last-child{opacity:1}
+.pinframe.expand .pin{transition-delay:calc(var(--i) * .12s)}
+.pinframe.expand .pin>div{transition-delay:calc(var(--i) * .12s)}
+.pin:focus-visible{outline:none}.pin:focus-visible>div{outline:2px solid #fff;outline-offset:3px}
+@media (max-width:767px){
+  .pins-sec{padding:104px 15px 90px}
+  .ps-head{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:22px;padding:0 9px}
+  .ps-head h2{font-size:84px}
+  .ps-head .tutline{font-size:16px;line-height:20px;gap:14px;padding:0}
+  .ps-head .tutline i{width:32px;height:32px}
+  .pinframe{height:auto;min-height:0;aspect-ratio:1/1}
+  .pinframe>img{object-position:50% 50%}
+  .pin{left:var(--mx);top:var(--my);height:32px;max-width:32px;margin:-16px 0 0 -16px}
+  .pin.rv{left:var(--mx);right:auto;margin:-16px 0 0 -16px}
+  .pin.mrv{left:auto;right:calc(100% - var(--mx));margin:-16px -16px 0 0}
+  .pin.rv:not(.mrv)>div{flex-direction:row;transform-origin:16px 16px}.pin.rv:not(.mrv) span{padding:0 22px 0 0}
+  .pin.mrv>div{flex-direction:row-reverse;transform-origin:calc(100% - 16px) 16px}.pin.mrv span{padding:0 0 0 20px}
+  .pin svg{width:32px;height:32px}
+  .pin span{font-size:12px}
+  .pin>div{gap:10px}
+}
+
+/* gold story card (reference popin-detail) */
+.popin-detail{position:fixed;top:calc(var(--hdr) + 15px);right:15px;bottom:-15px;width:504px;background:var(--gold);color:var(--paper);border-radius:18px 18px 0 0;z-index:520;overflow:hidden;visibility:hidden;transform:translate(120%,20%) rotate(10deg)}
+.popin-detail.enter{visibility:visible;transition:transform 1.5s var(--ease-out);transform:none}
+.popin-detail.leave{visibility:visible;transition:transform .5s var(--ease-in),visibility 0s .5s;transform:translate(120%,20%) rotate(10deg)}
+.popin-detail header{height:90px;display:flex;align-items:center;padding:0 16px;gap:14px;position:relative}
+.popin-detail header .sp{flex:1}
+.cbtn{width:45px;height:45px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;border:0;flex-shrink:0}
+.cbtn svg{width:16px;height:16px}
+.hline{position:absolute;left:0;right:0;height:1px;background:currentColor;transform-origin:left;opacity:.9}
+.popin-detail header .hline{bottom:0}
+.popin-detail .scroller{position:absolute;inset:90px 0 0 0;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;padding-bottom:40px}
+.popin-detail .scroller::-webkit-scrollbar{display:none}
+.popin-detail h2{font-size:104px;line-height:.86;text-align:center;padding:34px 22px 0}
+.popin-detail .route{text-align:center;font-size:14px;margin:26px 0 24px}
+.popin-detail .pic{margin:0 30px;aspect-ratio:444/270;border-radius:18px;overflow:hidden}
+.popin-detail .pic img{width:100%;height:100%;object-fit:cover}
+.popin-detail blockquote{font-size:30px;line-height:34px;letter-spacing:-.009em;padding:30px 30px 34px}
+.popin-detail .meta{position:relative;display:flex;height:46px;font-family:var(--mono);font-size:14px;text-transform:uppercase}
+.popin-detail .meta div{flex:1;display:flex;align-items:center;justify-content:center}
+.popin-detail .meta .vline{position:absolute;left:50%;top:0;bottom:0;width:1px;background:currentColor;transform-origin:top}
+.popin-detail .meta .hline.t{top:0}.popin-detail .meta .hline.b{bottom:0}
+.popin-detail .go{display:table;margin:30px auto 0;position:relative;left:auto;bottom:auto;transform:none;opacity:1;pointer-events:all;background:#000;color:var(--paper)}
+.popin-detail .go .button-circle:before{background:#000}
+.popin-detail [data-oy]{opacity:0;transform:translateY(120px)}
+.popin-detail.mounted [data-oy]{opacity:1;transform:none;transition:opacity 1s linear var(--dl,0s),transform 1.3s var(--ease-out) var(--dl,0s)}
+.popin-detail [data-hl]{transform:scaleX(0)}.popin-detail.mounted [data-hl]{transform:scaleX(1);transition:transform 1.5s var(--ease-out) .2s}
+.popin-detail [data-vl]{transform:scaleY(0)}.popin-detail.mounted [data-vl]{transform:scaleY(1);transition:transform 1.5s var(--ease-out) .2s}
+@media (max-width:767px){
+  .popin-detail{left:10px;right:10px;width:auto;top:calc(var(--hdr) + 10px);transform:translate(8%,110%) rotate(10deg)}
+  .popin-detail.leave{transform:translate(8%,110%) rotate(10deg)}
+  .popin-detail header{height:70px}.popin-detail .scroller{top:70px}
+  .cbtn{width:40px;height:40px}
+  .popin-detail h2{font-size:68px;padding-top:24px}
+  .popin-detail .route{font-size:12px;margin:18px 0}
+  .popin-detail .pic{margin:0 18px}
+  .popin-detail blockquote{font-size:22px;line-height:26px;padding:22px 18px 24px}
+  .popin-detail .meta{font-size:12px}
+}
+
+/* ---------- 3. Route chapters: colour curtain + vertical magazine ---------- */
+.route{position:relative}
+.curtain{position:relative;height:170vh;background:linear-gradient(to bottom,var(--paper) 0,var(--bgL) 30vh,var(--bgL) calc(100% - 30vh),var(--paper) 100%)}
+.cstage{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cword{color:var(--bg);font-size:min(700px,40vw,calc(88vw / var(--n) / .235));line-height:83%;display:flex;overflow:hidden;padding:.04em 0 .02em;position:relative;top:-3%}
+.cword .l{display:inline-block;transform:translateY(105%);transition:transform 1s var(--p3out) calc(var(--i) * 55ms)}
+.cword.in .l{transform:none}
+.cword.out .l{transform:translateY(-105%);transition:transform 1s var(--p4io) calc(var(--i) * 50ms)}
+@media (max-width:767px){.cword{font-size:min(230px,calc(84vw / var(--n) / .235))}}
+
+.rhero{padding:110px 27px 90px;padding-right:12%}
+.rtag{margin-bottom:28px;color:var(--bg)}
+.rbig{display:inline;font-size:min(330px,31vh);line-height:min(280px,26.5vh);color:var(--ink)}
+.rbig .word{display:inline-block;overflow:hidden;padding-bottom:.05em;vertical-align:bottom}
+.rbig .char{display:inline-block;transform:translateY(100%);transition:transform 1.2s var(--p4out) var(--cd,0s)}
+.rbig.in .char{transform:none}
+.rbig img{display:inline-block;width:min(476px,44vh);aspect-ratio:476/270;object-fit:cover;border-radius:18px;margin:0 .08em;vertical-align:baseline;position:relative;top:3px}
+.rsmall{display:inline-block;vertical-align:top;max-width:min(560px,66vh);font-size:min(50px,5vh);line-height:1.08;letter-spacing:-.009em;margin-left:14px;margin-top:.4em}
+@media (max-width:767px){
+  .rhero{padding:80px 24px 60px}
+  .rbig{display:block;font-size:103px;line-height:90px}
+  .rbig img{width:140px;border-radius:10px;top:0;margin:0 .06em 0 0}
+  .rsmall{display:block;font-size:22px;line-height:26px;margin:22px 0 0;max-width:none}
+}
+.journal{display:flex;padding:40px 30px 90px;position:relative}
+.journal .col{flex:1;padding:0 44px;position:relative;min-width:0}
+.journal .col:first-child{padding-left:0}
+.journal .col:last-child{padding-right:0}
+.journal .vline{position:absolute;right:0;top:-16px;bottom:-16px;width:1px;background:var(--ink);opacity:.35;transform-origin:top;transform:scaleY(0);transition:transform 2s var(--p3out)}
+.journal .vline.in{transform:none}
+.journal h4{font-size:96px;line-height:.88;margin:16px 0 26px}
+.journal .sub{font-size:34px;line-height:38px;letter-spacing:-.009em;max-width:460px}
+.journal figure{flex:0 0 min(420px,30vw)}
+.journal figure img{width:100%;aspect-ratio:420/500;object-fit:cover;border-radius:4px}
+.journal figcaption{margin-top:12px}
+@media (max-width:767px){
+  .journal{flex-direction:column;padding:10px 24px 60px}
+  .journal .col{padding:28px 0 32px}
+  .journal .vline{left:0;right:0;top:auto;bottom:0;width:auto;height:1px;transform:scaleX(0);transform-origin:left}
+  .journal h4{font-size:72px;margin:12px 0 14px}
+  .journal .sub{font-size:24px;line-height:28px}
+  .journal figure{flex:none;padding-top:30px}
+  .journal figure img{aspect-ratio:1/1}
+}
+/* heating: image grid */
+.gridb{padding:20px 30px 120px}
+.gridb .tags{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;gap:10px}
+.gridb .tags i{width:7px;height:7px;border-radius:50%;background:var(--bg);display:block}
+.gridb .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gridb .tiles img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.gridb .tiles figcaption{margin-top:10px}
+@media (max-width:767px){.gridb{padding:10px 24px 90px}.gridb .tiles{gap:8px}.gridb .tiles figcaption{font-size:10px;line-height:13px}.gridb .tags{font-size:10px}}
+/* cooling: numbers block */
+.numbers{background:var(--bgL);padding:110px 30px 120px;display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:0}
+.numbers .num{position:relative;padding:0 40px}
+.numbers .num:first-child{padding-left:0}
+.numbers .num .hl{position:absolute;left:0;top:-22px;width:120px;height:1px;background:var(--bg)}
+.numbers .n{display:block;font-size:220px;line-height:.82;color:var(--bg)}
+.numbers .num .mono{display:block;margin-top:14px;max-width:220px}
+.numbers blockquote{font-size:28px;line-height:33px;letter-spacing:-.009em;padding-left:40px;border-left:1px solid rgba(29,47,107,.35)}
+.numbers cite{display:block;font-style:normal;margin-top:22px}
+@media (max-width:767px){
+  .numbers{grid-template-columns:1fr 1fr;padding:80px 24px 90px;row-gap:50px}
+  .numbers .num{padding:0 12px 0 0}
+  .numbers .n{font-size:150px}
+  .numbers blockquote{grid-column:1/-1;padding:0;border:0;font-size:22px;line-height:27px}
+}
+/* specialty: section-hole window with scrubbed drift */
+.hole{position:relative;height:84vh;border:solid var(--paper);border-width:100px 150px 125px;overflow:hidden;background:#222}
+.hole img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover}
+.hole-cap{text-align:center;margin:-96px 0 0;padding-bottom:120px;position:relative}
+@media (max-width:767px){.hole{height:50vh;border-width:30px}.hole-cap{margin-top:-16px;padding:0 24px 90px}}
+
+/* ---------- 4. Reviews (card/quote language, stacked) ---------- */
+.sec{padding:150px 30px}
+@media (max-width:767px){.sec{padding:104px 24px}}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:56px}
+.sec-head h2{font-size:125px;line-height:.86}
+@media (max-width:767px){.sec-head{flex-direction:column;align-items:flex-start;margin-bottom:34px;gap:12px}.sec-head h2{font-size:84px}}
+.rv-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px 60px}
+.rv blockquote{font-size:30px;line-height:35px;letter-spacing:-.009em;padding-bottom:30px}
+.rv .meta{position:relative;display:flex;height:46px;font-family:var(--mono);font-size:12px;text-transform:uppercase}
+.rv .meta span{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8px}
+.rv .meta .hline{background:var(--ink);opacity:.5}.rv .meta .hline.t{top:0}.rv .meta .hline.b{bottom:0}
+.rv .meta .vline{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--ink);opacity:.5}
+.rv .meta .stars{color:var(--gold);margin-right:6px;letter-spacing:1px}
+@media (max-width:767px){.rv-grid{grid-template-columns:1fr;gap:54px}.rv blockquote{font-size:22px;line-height:27px;padding-bottom:22px}.rv .meta{font-size:10.5px}}
+
+/* ---------- 5. What it costs + proof (gold, reference last-section feel) ---------- */
+.cost{background:linear-gradient(to bottom,var(--gold-l) 55%,#CDB68A 110%);padding:150px 30px 130px}
+.cost .top{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.cost h2{font-size:125px;line-height:.86;margin-bottom:30px}
+.cost .line{font-size:25px;line-height:30px;letter-spacing:-.009em;max-width:560px}
+.cost .lic{margin-top:26px}
+.cost blockquote{font-size:44px;line-height:48px;letter-spacing:-.012em}
+.cost cite{display:block;font-style:normal;margin-top:24px}
+.figs{display:grid;grid-template-columns:1fr 1fr;margin-top:110px;position:relative}
+.figs .hline{top:0;background:var(--ink);opacity:.45}
+.figs>div{padding:34px 40px 0 0;position:relative}
+.figs>div+div{padding-left:40px;border-left:1px solid rgba(29,47,107,.45)}
+.figs .n{display:block;font-size:180px;line-height:.82}
+.figs .mono{display:block;margin-top:14px}
+@media (max-width:767px){
+  .cost{padding:104px 24px 90px}
+  .cost .top{grid-template-columns:1fr;gap:50px}
+  .cost h2{font-size:84px;margin-bottom:20px}
+  .cost .line{font-size:20px;line-height:25px}
+  .cost blockquote{font-size:28px;line-height:32px}
+  .figs{margin-top:60px}.figs>div{padding:26px 10px 0 0}.figs>div+div{padding-left:18px}
+  .figs .n{font-size:118px}
+  .figs .mono{font-size:10.5px;line-height:14px}
+}
+
+/* ---------- 6. How it works (reference tutorial squares + rules) ---------- */
+.how .center{display:flex;justify-content:space-between;align-items:stretch}
+.how .lr{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px;padding:20px 30px}
+.how .sep{width:1px;background:rgba(29,47,107,.18)}
+.how svg{width:120px;height:auto;overflow:visible}
+.how h3{font-size:30px;line-height:34px;font-weight:400;letter-spacing:-.009em}
+.how p{font-size:19px;line-height:24px;letter-spacing:-.009em;max-width:330px;margin:10px auto 0;opacity:.85}
+@media (max-width:767px){.how .center{flex-direction:column}.how .sep{width:100%;height:1px;margin:10px 0}.how .lr{flex-direction:row;text-align:left;align-items:flex-start;gap:18px;padding:22px 0}.how svg{width:64px;flex-shrink:0}.how h3{font-size:23px;line-height:27px}.how p{font-size:16px;line-height:21px;margin:6px 0 0}}
+
+/* ---------- 7. Service area + empty framed map slot ---------- */
+.area .rows{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-bottom:60px}
+.area .line{font-size:25px;line-height:30px;letter-spacing:-.009em}
+.area .towns{font-family:var(--mono);font-size:13px;line-height:24px;text-transform:uppercase}
+.maphole{border:solid var(--paper);border-width:0;background:var(--paper2);border-radius:18px;height:62vh;min-height:380px;display:flex;align-items:center;justify-content:center;position:relative;outline:1px solid rgba(29,47,107,.25);outline-offset:-1px}
+.maphole:before{content:"";position:absolute;inset:26px;border:1px dashed rgba(29,47,107,.35);border-radius:10px}
+@media (max-width:767px){.area .rows{grid-template-columns:1fr;gap:26px;margin-bottom:36px}.area .line{font-size:20px;line-height:25px}.area .towns{font-size:12px;line-height:21px}.maphole{height:52vh;min-height:300px}.maphole:before{inset:14px}}
+
+/* ---------- 8. FAQ ---------- */
+.faq-list{border-top:1px solid rgba(29,47,107,.4)}
+.faq-list details{border-bottom:1px solid rgba(29,47,107,.4)}
+.faq-list summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:90px 1fr 40px;align-items:center;padding:26px 0;font-size:30px;line-height:34px;letter-spacing:-.009em}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary .x{width:30px;height:30px;border-radius:50%;background:var(--ink);position:relative;justify-self:end}
+.faq-list summary .x:before,.faq-list summary .x:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.6px;background:var(--paper);transform:translate(-50%,-50%);transition:transform .4s var(--ease-io)}
+.faq-list summary .x:after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq-list details[open] summary .x:after{transform:translate(-50%,-50%) rotate(0)}
+.faq-list .a{padding:0 40px 30px 90px;font-size:20px;line-height:26px;max-width:900px}
+@media (max-width:767px){.faq-list summary{grid-template-columns:44px 1fr 34px;font-size:21px;line-height:25px;padding:20px 0}.faq-list .a{padding:0 0 22px 44px;font-size:17px;line-height:23px}}
+
+/* ---------- Footer: paper + mono corners ---------- */
+.foot{padding:120px 30px 30px;text-align:center;position:relative;border-top:1px solid rgba(29,47,107,.2)}
+.foot .big{font-size:min(300px,19vw);line-height:.85}
+.foot .logo{height:64px;width:auto;margin:60px auto 30px}
+.foot .mbr{display:none}
+.foot .info{font-family:var(--mono);font-size:12px;line-height:20px;text-transform:uppercase}
+.foot nav{display:flex;justify-content:center;gap:28px;margin:30px 0 80px;font-family:var(--mono);font-size:13px;text-transform:uppercase}
+.foot nav a{text-decoration:none;border-bottom:1px solid currentColor}
+.foot .corners{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;line-height:13px;text-transform:uppercase;color:rgba(29,47,107,.8);text-align:left}
+@media (max-width:767px){.foot{padding:90px 20px 20px}.foot .big{font-size:27vw}.foot .mbr{display:block}.foot .logo{height:auto;width:100%;max-width:330px;margin:40px auto 24px}.foot .info{font-size:11px;line-height:18px}.foot nav{flex-wrap:wrap;gap:14px 22px;margin:26px 0 54px;font-size:12px}.foot .corners{flex-direction:column;gap:6px}}
+
+/* ---------- Reveal helper (reference: rise + fade, play once) ---------- */
+html.js [data-rv]{opacity:0;transform:translateY(60px);transition:opacity .9s linear var(--d,0s),transform 1.4s var(--p3out) var(--d,0s)}
+html.js [data-rv].in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <a class="brand" href="#top" aria-label="Alliance Heating &amp; Air Conditioning, back to top"><img src="../img/wordmark-color.png" alt="Alliance" width="2382" height="369"></a>
+  <nav aria-label="Contact">
+    <a class="pill call" href="tel:+12033359464"><span class="lbl"><span class="d">Call (203) 335-9464</span><span class="m">Call</span></span></a>
+    <a class="pill book" href="book/"><span class="lbl">Book online</span></a>
+  </nav>
+</header>
+
+<main>
+<!-- 1. Loader as a scroll-driven first screen -->
+<section class="z-hero" id="top">
+  <div class="stage" id="stage">
+    <div class="bgw" id="bgw"><div class="sc"><img id="bgimg" src="../img/van-street.jpg" alt="A silver Alliance Heating &amp; Air Conditioning van parked on a street" fetchpriority="high"></div><div class="feather" id="feather"></div></div>
+    <div class="introduction">
+      <h1 class="title" aria-label="We come to Fairfield County">
+        <span class="tl" id="textL" aria-hidden="true"><span>We come</span> <span>to</span></span>
+        <span class="picture-w" id="picw" aria-hidden="true"></span>
+        <span class="tr" id="textR" aria-hidden="true"><span>Fairfield</span> <span>County</span></span>
+      </h1>
+    </div>
+    <p class="desc" id="desc">Repairs, maintenance and new systems for homes and businesses across Fairfield and New Haven counties and nearby New York, from a Bridgeport team that has done this since 1979.</p>
+    <a class="button-with-circle" id="discover" href="#services"><span>Discover services</span><div class="button-circle-w"><div class="button-circle"></div></div></a>
+    <p class="cue" id="cue" aria-hidden="true">[ scroll ]</p>
+    <p class="corner l mono" id="labL">[Heating &amp; cooling · Bridgeport, Connecticut]</p>
+    <p class="corner r mono" id="labR">[<span class="stars" aria-hidden="true">★★★★★</span> 4.8 on Google from 132 reviews]</p>
+  </div>
+</section>
+
+<!-- 2. Services: pins on the team photo -> gold story card -->
+<section class="pins-sec" id="services" aria-labelledby="svc-h">
+  <div class="ps-head">
+    <h2 class="disp" id="svc-h" data-rv>Services</h2>
+    <p class="tutline" data-rv style="--d:.1s"><span class="notouch">Click on a pin</span><span class="touch">Tap a pin</span><i aria-hidden="true"></i><span>to learn more</span></p>
+  </div>
+  <div class="pinframe" id="pinframe" data-rv style="--d:.15s">
+    <img src="../img/team-building.jpg" alt="The Alliance team, about fifty people in grey company shirts, in front of their stone-and-clapboard building" loading="lazy">
+    <div class="vig"></div>
+    <div class="pins-w" id="pinsW">
+      <button class="pin" data-g="0" style="--x:14%;--y:28%;--mx:6%;--my:9%;--i:0;--width:310px"><div><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="1.4" stroke-width="2.4" stroke="#EBE6E0"/><circle cx="18" cy="18" r="15" stroke-width="1" stroke="#EBE6E0"/></svg><span>Home heating &amp; cooling</span></div></button>
+      <button class="pin mrv" data-g="1" style="--x:40%;--y:17%;--mx:94%;--my:23%;--i:1;--width:200px"><div><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="1.4" stroke-width="2.4" stroke="#EBE6E0"/><circle cx="18" cy="18" r="15" stroke-width="1" stroke="#EBE6E0"/></svg><span>Indoor air</span></div></button>
+      <button class="pin rv" data-g="2" style="--x:66%;--y:33%;--mx:6%;--my:37%;--i:2;--width:200px"><div><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="1.4" stroke-width="2.4" stroke="#EBE6E0"/><circle cx="18" cy="18" r="15" stroke-width="1" stroke="#EBE6E0"/></svg><span>Commercial</span></div></button>
+      <button class="pin rv mrv" data-g="3" style="--x:88%;--y:21%;--mx:94%;--my:51%;--i:3;--width:310px"><div><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="1.4" stroke-width="2.4" stroke="#EBE6E0"/><circle cx="18" cy="18" r="15" stroke-width="1" stroke="#EBE6E0"/></svg><span>Specialty environments</span></div></button>
+    </div>
+  </div>
+</section>
+
+<aside class="popin-detail" id="card" role="dialog" aria-modal="false" aria-labelledby="cTitle" aria-hidden="true">
+  <header>
+    <button class="cbtn" id="cPrev" data-oy style="--dl:.2s" aria-label="Previous service group"><svg viewBox="0 0 16 16"><path d="M15 8H2M7 3 2 8l5 5" stroke="#000" stroke-width="1.6" fill="none"/></svg></button>
+    <button class="cbtn" id="cNext" data-oy style="--dl:.25s" aria-label="Next service group"><svg viewBox="0 0 16 16"><path d="M1 8h13M9 3l5 5-5 5" stroke="#000" stroke-width="1.6" fill="none"/></svg></button>
+    <span class="sp"></span>
+    <button class="cbtn" id="cClose" data-oy style="--dl:.3s" aria-label="Close"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3 3 13" stroke="#000" stroke-width="1.8"/></svg></button>
+    <i class="hline" data-hl></i>
+  </header>
+  <div class="scroller">
+    <h2 class="disp" id="cTitle" data-oy></h2>
+    <p class="route mono" id="cRoute" data-oy style="--dl:.3s"></p>
+    <div class="pic" data-oy style="--dl:.45s"><img id="cPic" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""></div>
+    <blockquote id="cLine" data-oy style="--dl:.5s"></blockquote>
+    <div class="meta"><i class="hline t" data-hl></i><div data-oy style="--dl:.5s">Alliance</div><i class="vline" data-vl></i><div data-oy style="--dl:.5s" id="cNum"></div><i class="hline b" data-hl></i></div>
+    <a class="button-with-circle go" id="cGo" href="#heating" data-oy style="--dl:.5s"><span id="cGoT">Open the route</span><div class="button-circle-w"><div class="button-circle"></div></div></a>
+  </div>
+</aside>
+
+<!-- 3. Route chapters -->
+<section class="route" id="heating" style="--bg:#93543A;--bgL:#D3B29D" aria-label="Heating">
+  <div class="curtain"><div class="cstage"><h2 class="cword disp" style="--n:7" aria-label="Heating"></h2></div></div>
+  <div class="rhero">
+    <p class="rtag mono">[ Route 01 · Heating ]</p>
+    <h3 class="rbig disp" data-split>Heating <img src="../img/boiler-copper.jpg" alt="A new floor-standing boiler with clean copper piping in a basement" loading="lazy"> repair</h3><p class="rsmall" data-rv style="--d:.3s">Furnaces and boilers diagnosed and fixed.</p>
+  </div>
+  <div class="journal">
+    <div class="col" data-rv><p class="mono">[ 02 / 08 ]</p><h4 class="disp">Energy conversion</h4><p class="sub">Oil to gas, oil to propane, or all-electric.</p><i class="vline" data-line></i></div>
+    <div class="col" data-rv style="--d:.12s"><p class="mono">[ 03 / 08 ]</p><h4 class="disp">Geothermal</h4><p class="sub">Ground-source systems installed and maintained.</p><i class="vline" data-line></i></div>
+    <figure class="col" data-rv style="--d:.24s"><img src="../img/old-boiler.jpg" alt="An old green oil boiler with red valves" loading="lazy"><figcaption class="mono">[ The before: an old oil boiler ]</figcaption></figure>
+  </div>
+  <div class="gridb">
+    <p class="tags mono" data-rv><span>[ Burners ]</span><i></i><span>[ Furnaces ]</span><i></i><span>[ Boiler rooms ]</span></p>
+    <div class="tiles">
+      <figure data-rv><img src="../img/oil-burner.jpg" alt="An old blue oil boiler with a red burner" loading="lazy"><figcaption class="mono">Oil boiler, red burner</figcaption></figure>
+      <figure data-rv style="--d:.1s"><img src="../img/tech-furnace.jpg" alt="A technician at an open furnace" loading="lazy"><figcaption class="mono">At an open furnace</figcaption></figure>
+      <figure data-rv style="--d:.2s"><img src="../img/boiler-room-white.jpg" alt="Boiler room with white piping, grey boilers and a green pump" loading="lazy"><figcaption class="mono">Boilers, white piping</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="route" id="cooling" style="--bg:#2E4478;--bgL:#AEB8CF" aria-label="Cooling">
+  <div class="curtain"><div class="cstage"><h2 class="cword disp" style="--n:7" aria-label="Cooling"></h2></div></div>
+  <div class="rhero">
+    <p class="rtag mono">[ Route 02 · Cooling ]</p>
+    <h3 class="rbig disp" data-split>Air <img src="../img/condensers-four.jpg" alt="Four central-air condensers on a pad beside an old stone building" loading="lazy"> conditioning</h3><p class="rsmall" data-rv style="--d:.3s">Central air repaired, tuned up or replaced before the heat arrives.</p>
+  </div>
+  <div class="journal">
+    <div class="col" data-rv><p class="mono">[ 05 / 08 ]</p><h4 class="disp">Heat pumps &amp; ductless</h4><p class="sub">Efficient heating and cooling in one system, including ductless mini-splits.</p><i class="vline" data-line></i></div>
+    <div class="col" data-rv style="--d:.12s"><p class="mono">[ 06 / 08 ]</p><h4 class="disp">Indoor air quality</h4><p class="sub">Humidifiers, dehumidifiers and air purifiers.</p><i class="vline" data-line></i></div>
+    <figure class="col" data-rv style="--d:.24s"><img src="../img/tech-furnace-2.jpg" alt="A technician kneeling at a furnace with a meter" loading="lazy" style="object-position:50% 40%"><figcaption class="mono">[ Testing with a meter ]</figcaption></figure>
+  </div>
+  <div class="numbers">
+    <div class="num" data-rv><i class="hl"></i><span class="n disp">12</span><span class="mono">[ years in one Greenwich condo ]</span></div>
+    <div class="num" data-rv style="--d:.12s"><i class="hl"></i><span class="n disp">1</span><span class="mono">[ day to restore a dead air-conditioning system ]</span></div>
+    <blockquote data-rv style="--d:.24s">“We have been using Alliance for the last 12 years in Our Condo in Greenwich. This year we had the experience of our air conditioning system having died. … Alliance who did a fabulous job in one day to restore our air-conditioning.”<cite class="mono"><span style="color:var(--bg)">★★★★★</span> Joseph K., Greenwich · Google · 4 months ago</cite></blockquote>
+  </div>
+</section>
+
+<section class="route" id="specialty" style="--bg:#5F8482;--bgL:#AFC1C0" aria-label="Specialty and commercial">
+  <div class="curtain"><div class="cstage"><h2 class="cword disp" style="--n:9" aria-label="Specialty"></h2></div></div>
+  <div class="rhero">
+    <p class="rtag mono">[ Route 03 · Specialty &amp; commercial ]</p>
+    <h3 class="rbig disp" data-split>Specialty <img src="../img/tech-pumps.jpg" alt="A technician working on red pump and motor assemblies" loading="lazy"> climates</h3><p class="rsmall" data-rv style="--d:.3s">Wine cellars, indoor pools, stables, collector cars and more.</p>
+  </div>
+  <div class="journal">
+    <div class="col" data-rv><p class="mono">[ 08 / 08 ]</p><h4 class="disp">Commercial HVAC</h4><p class="sub">Rooftop units, building controls, fit-outs and maintenance plans.</p></div>
+  </div>
+  <div class="hole" id="hole"><img id="holeImg" src="../img/training-room.jpg" alt="Technicians in a classroom training session" loading="lazy"></div>
+  <p class="hole-cap mono">[ In class: technicians at a training session ]</p>
+</section>
+
+<!-- 4. Reviews -->
+<section class="sec" id="reviews" aria-labelledby="rv-h">
+  <div class="sec-head"><h2 class="disp" id="rv-h" data-rv>Reviews</h2><p class="mono" data-rv style="--d:.1s">[ Google · five stars each ]</p></div>
+  <div class="rv-grid">
+    <figure class="rv" data-rv><blockquote>“Alliance has been my Heating and AC service company for 45 years, in three different homes and my office. Their service and sales departments are professional, honest and reliable.”</blockquote><figcaption class="meta"><i class="hline t"></i><span>Richard G.</span><i class="vline"></i><span><b class="stars" aria-label="5 stars">★★★★★</b>Google · a month ago</span><i class="hline b"></i></figcaption></figure>
+    <figure class="rv" data-rv style="--d:.1s"><blockquote>“I’ve worked with Alliance for many years on projects both large and small, and they’ve consistently delivered. Most recently, they were able to diagnose and resolve an issue in five minutes that another large, reputable company insisted would require replacing all of the control components.”</blockquote><figcaption class="meta"><i class="hline t"></i><span>Christopher C.</span><i class="vline"></i><span><b class="stars" aria-label="5 stars">★★★★★</b>Google · a month ago</span><i class="hline b"></i></figcaption></figure>
+    <figure class="rv" data-rv><blockquote>“We recently had a particularly tricky problem with one of our rooftop units and Alliance got it fixed. They respond to requests and questions quickly and knowledgeably.”</blockquote><figcaption class="meta"><i class="hline t"></i><span>Community Synagogue of Rye</span><i class="vline"></i><span><b class="stars" aria-label="5 stars">★★★★★</b>Google · 2 months ago</span><i class="hline b"></i></figcaption></figure>
+    <figure class="rv" data-rv style="--d:.1s"><blockquote>“I was able to get an appointment for HVAC maintenance on the day that was convenient for me. Service person was prompt and professional.”</blockquote><figcaption class="meta"><i class="hline t"></i><span>Mary C.</span><i class="vline"></i><span><b class="stars" aria-label="5 stars">★★★★★</b>Google · this week</span><i class="hline b"></i></figcaption></figure>
+  </div>
+</section>
+
+<!-- 5. What it costs + proof -->
+<section class="cost" id="cost" aria-labelledby="cost-h">
+  <div class="top">
+    <div data-rv>
+      <h2 class="disp" id="cost-h">What it costs</h2>
+      <p class="line">Every recommendation comes with transparent pricing before work starts. Financing is available through Synchrony for new systems.</p>
+      <p class="lic mono">[ CT HVAC license HTG.0401809-S1 ]</p>
+    </div>
+    <blockquote data-rv style="--d:.15s">“Alliance did not submit the lowest estimate but the premium was worth it for peace of mind.”<cite class="mono">Daphne · Google review · 2 months ago</cite></blockquote>
+  </div>
+  <div class="figs">
+    <i class="hline"></i>
+    <div data-rv><span class="n disp">24/7</span><span class="mono">[ Emergency service ]</span></div>
+    <div data-rv style="--d:.12s"><span class="n disp">A+</span><span class="mono">[ BBB · accredited since 2013 ]</span></div>
+  </div>
+</section>
+
+<!-- 6. How it works -->
+<section class="sec how" id="how" aria-labelledby="how-h">
+  <div class="sec-head"><h2 class="disp" id="how-h" data-rv>How it works</h2><p class="mono" data-rv style="--d:.1s">[ Three steps ]</p></div>
+  <div class="center">
+    <div class="lr" data-rv><svg viewBox="0 0 95 96" fill="none" aria-hidden="true"><circle cx="47.4" cy="48" r="35.9" stroke="#1D2F6B" stroke-width="2"/><text x="47.4" y="56" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="22" fill="#1D2F6B">01</text><path fill="#1D2F6B" fill-opacity=".5" d="M44.3 5.5h6.4L47.5 0l-3.2 5.5ZM50.7 90.5h-6.4L47.5 96l3.2-5.5ZM89.2 44.9v6.4l5.6-3.2-5.6-3.2ZM5.5 51.3v-6.4L0 48.1l5.5 3.2Z"/></svg><div><h3>Call, text or book.</h3><p>Tell us what’s going on and where.</p></div></div>
+    <div class="sep"></div>
+    <div class="lr" data-rv style="--d:.12s"><svg viewBox="0 0 95 96" fill="none" aria-hidden="true"><circle cx="47.4" cy="48" r="35.9" stroke="#1D2F6B" stroke-width="2"/><text x="47.4" y="56" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="22" fill="#1D2F6B">02</text><path fill="#1D2F6B" fill-opacity=".5" d="M44.3 5.5h6.4L47.5 0l-3.2 5.5ZM50.7 90.5h-6.4L47.5 96l3.2-5.5ZM89.2 44.9v6.4l5.6-3.2-5.6-3.2ZM5.5 51.3v-6.4L0 48.1l5.5 3.2Z"/></svg><div><h3>We come out and explain.</h3><p>Honest options in plain words; we only suggest what you actually need.</p></div></div>
+    <div class="sep"></div>
+    <div class="lr" data-rv style="--d:.24s"><svg viewBox="0 0 95 96" fill="none" aria-hidden="true"><circle cx="47.4" cy="48" r="35.9" stroke="#1D2F6B" stroke-width="2"/><text x="47.4" y="56" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="22" fill="#1D2F6B">03</text><path fill="#1D2F6B" fill-opacity=".5" d="M44.3 5.5h6.4L47.5 0l-3.2 5.5ZM50.7 90.5h-6.4L47.5 96l3.2-5.5ZM89.2 44.9v6.4l5.6-3.2-5.6-3.2ZM5.5 51.3v-6.4L0 48.1l5.5 3.2Z"/></svg><div><h3>Done properly.</h3><p>Shoe covers on, workspace left clean, and a maintenance plan if you want one.</p></div></div>
+  </div>
+</section>
+
+<!-- 7. Service area -->
+<section class="sec area" id="area" aria-labelledby="area-h">
+  <div class="sec-head"><h2 class="disp" id="area-h" data-rv>Where we work</h2></div>
+  <div class="rows">
+    <p class="line" data-rv>Based in Bridgeport and across Connecticut, especially Fairfield and New Haven counties, plus Westchester, Putnam and Dutchess counties in New York.</p>
+    <p class="towns" data-rv style="--d:.1s">Bridgeport · Fairfield · Westport · Norwalk · Darien · Stamford · Greenwich · Danbury · Trumbull</p>
+  </div>
+  <div class="maphole" data-rv><p class="mono">[ Service-area map goes here ]</p></div>
+</section>
+
+<!-- 8. FAQ -->
+<section class="sec" id="faq" aria-labelledby="faq-h">
+  <div class="sec-head"><h2 class="disp" id="faq-h" data-rv>Questions</h2></div>
+  <div class="faq-list" data-rv>
+    <details><summary><span class="mono">[01]</span><span>Do you handle emergencies?</span><i class="x" aria-hidden="true"></i></summary><p class="a">Yes. Alliance offers 24/7 emergency service; call (203) 335-9464.</p></details>
+    <details><summary><span class="mono">[02]</span><span>Do you install heat pumps and geothermal?</span><i class="x" aria-hidden="true"></i></summary><p class="a">Yes. Alliance is an Energize CT participating heat-pump contractor and a ClimateMaster geothermal dealer.</p></details>
+    <details><summary><span class="mono">[03]</span><span>Can I finance a new system?</span><i class="x" aria-hidden="true"></i></summary><p class="a">Yes, through Synchrony. The team will walk you through options before you decide.</p></details>
+    <details><summary><span class="mono">[04]</span><span>Do you work outside Connecticut?</span><i class="x" aria-hidden="true"></i></summary><p class="a">Yes, in Westchester, Putnam and Dutchess counties in New York.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p class="big disp" data-rv>Comfort,<span class="mbr"></span> dialed in.</p>
+  <img class="logo" src="../img/logo-color.png" alt="Alliance Heating &amp; Air Conditioning, Inc. Residential · Commercial Mechanical Contractors" loading="lazy" width="2382" height="642">
+  <p class="info">Alliance Heating &amp; Air Conditioning, Inc. · 25 Brookfield Avenue, Bridgeport, CT 06610<br>(203) 335-9464 · CT HVAC license HTG.0401809-S1</p>
+  <nav aria-label="Footer"><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#area">Service area</a><a href="book/">Book online</a></nav>
+  <div class="corners"><span>[ Residential · Commercial Mechanical Contractors ]</span><span>[ Demo · Colonia Zacamil reference ]</span></div>
+</footer>
+
+<script>
+(function(){
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const io3 = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;          // power3.inOut
+const ioCubic = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;      // ease-in-out-cubic (.645,.045,.355,1 approx)
+const isMobile = () => innerWidth < 768;
+
+/* ---------- 1. Hero: the loader timeline, mapped onto scroll (reversible) ---------- */
+const hero = $('#top'), stage = $('#stage'), bgw = $('#bgw'), bgimg = $('#bgimg'), picw = $('#picw');
+const textL = $('#textL'), textR = $('#textR'), desc = $('#desc'), btn = $('#discover'), cue = $('#cue');
+const labs = [$('#labL'), $('#labR')], feather = $('#feather');
+let G = {};
+function layout() {
+  textL.style.transform = textR.style.transform = 'none';
+  const sr = stage.getBoundingClientRect(), pr = picw.getBoundingClientRect();
+  const W = stage.clientWidth, H = stage.clientHeight;
+  const lr = textL.getBoundingClientRect(), rr = textR.getBoundingClientRect();
+  G = { T: pr.top - sr.top, L: pr.left - sr.left, R: W - (pr.right - sr.left), B: H - (pr.bottom - sr.top), W, H,
+    sEnd: Math.max(.8, pr.width / W + .006, pr.height / H + .006),
+    dL: Math.min(400, lr.left - sr.left - 6), dR: Math.min(400, W - (rr.right - sr.left) - 6),
+    labY: labs.map((l) => H - l.offsetTop) };
+  // scale origin chosen so the van's ALLIANCE lettering lands in the headline slot (image point FX,FY under object-fit:cover)
+  const iw = 2000, ih = 1713, FX = .71, FY = .37, k = Math.max(W / iw, H / ih), dw = iw * k, dh = ih * k;
+  const op = getComputedStyle(bgimg).objectPosition.split(' ').map((v) => parseFloat(v) / 100);
+  const px = (W - dw) * op[0] + FX * dw, py = (H - dh) * op[1] + FY * dh;
+  const cx = G.L + (W - G.L - G.R) / 2, cy = G.T + (H - G.T - G.B) / 2, s = G.sEnd;
+  let ox = (cx - px * s) / (1 - s), oy = (cy - py * s) / (1 - s);
+  // keep the scaled image covering the slot
+  const minX = (W - G.R - W * s) / (1 - s), maxX = G.L / (1 - s);
+  const minY = (H - G.B - H * s) / (1 - s), maxY = G.T / (1 - s);
+  ox = Math.min(Math.max(ox, Math.min(minX, maxX)), Math.max(minX, maxX)); oy = Math.min(Math.max(oy, Math.min(minY, maxY)), Math.max(minY, maxY));
+  G.origin = `${ox.toFixed(1)}px ${oy.toFixed(1)}px`;
+  btn.style.setProperty('--width', btn.offsetWidth + 'px');
+  heroUpdate();
+}
+function heroUpdate() {
+  const span = hero.offsetHeight - stage.offsetHeight;
+  const p = clamp(-hero.getBoundingClientRect().top / span);
+  const c = ioCubic(clamp(p / .6));
+  bgw.style.clipPath = `inset(${G.T * c}px ${G.R * c}px ${G.B * c}px ${G.L * c}px round ${18 * c}px)`;
+  bgw.style.webkitClipPath = bgw.style.clipPath;
+  bgimg.style.transform = `scale(${1 - (1 - G.sEnd) * c})`;
+  bgimg.style.transformOrigin = G.origin;
+  feather.style.opacity = 1 - c;
+  const w = io3(clamp((p - .08) / .55));
+  const o = clamp((p - .3) / .26);
+  if (isMobile()) { textL.style.transform = `translate(0,${-80 * (1 - w)}px)`; textR.style.transform = `translate(0,${80 * (1 - w)}px)`; }
+  else { textL.style.transform = `translate(${-G.dL * (1 - w)}px,0)`; textR.style.transform = `translate(${G.dR * (1 - w)}px,0)`; }
+  textL.style.opacity = textR.style.opacity = o;
+  const o2 = clamp((p - .42) / .3);
+  desc.style.opacity = btn.style.opacity = o2;
+  btn.style.pointerEvents = o2 > .5 ? 'all' : 'none';
+  cue.style.opacity = 1 - clamp(p / .08);
+  labs.forEach((l, i) => l.classList.toggle('onpaper', G.B * c > G.labY[i] + 8));
+}
+
+/* ---------- 2. Pins + gold story card ---------- */
+const GROUPS = [
+  { t: 'Home heating & cooling', line: 'Furnaces, boilers, central air, heat pumps and ductless mini-splits, repaired, tuned up or replaced.', img: 'boiler-service.jpg', alt: 'A technician working on an open high-efficiency boiler with copper piping', pos: '50% 45%', route: 'heating', rn: 'Heating' },
+  { t: 'Indoor air', line: 'Humidifiers, dehumidifiers and air purifiers that make every room feel right.', img: 'combi-boiler-service.jpg', alt: 'A technician servicing an opened wall-hung boiler', pos: '50% 40%', route: 'cooling', rn: 'Cooling' },
+  { t: 'Commercial', line: 'Rooftop units, building automation, tenant fit-outs, new construction and maintenance plans.', img: 'boiler-room-twin.jpg', alt: 'Two grey high-efficiency boilers with white venting in a commercial mechanical room', pos: '50% 60%', route: 'specialty', rn: 'Specialty' },
+  { t: 'Specialty environments', line: 'Exact climates for wine cellars, indoor pools, equestrian arenas, collector cars, museums, greenhouses, clean rooms and computer rooms.', img: 'poolpak-natatorium.jpg', alt: 'A PoolPak indoor-pool dehumidification unit in a mechanical room', pos: '50% 45%', route: 'specialty', rn: 'Specialty' },
+];
+const card = $('#card'), frame = $('#pinframe'), pinsW = $('#pinsW'), pins = $$('.pin');
+let cur = -1, lastPin = null, leaveT;
+pins.forEach((p) => {
+  const g = GROUPS[+p.dataset.g];
+  p.setAttribute('aria-label', g.t + ': open details');
+  p.addEventListener('click', (e) => { e.stopPropagation(); openCard(+p.dataset.g, p); });
+});
+function fill(i) {
+  const g = GROUPS[i];
+  $('#cTitle').textContent = g.t; $('#cRoute').textContent = `(${g.rn} route)`; $('#cLine').textContent = g.line;
+  const im = $('#cPic'); im.src = '../img/' + g.img; im.alt = g.alt; im.style.objectPosition = g.pos;
+  $('#cNum').textContent = String(i + 1).padStart(2, '0') + ' / 04';
+  $('#cGo').href = '#' + g.route; $('#cGoT').textContent = `Open the ${g.rn.toLowerCase()} route`;
+  card.querySelector('.scroller').scrollTop = 0;
+}
+function openCard(i, pinEl) {
+  clearTimeout(leaveT);
+  cur = i; if (pinEl) lastPin = pinEl;
+  const pin = pins[i]; const pr = pin.getBoundingClientRect(), fr = frame.getBoundingClientRect();
+  frame.querySelector('img').style.transformOrigin = `${((pr.left + pr.width / 2 - fr.left) / fr.width) * 100}% ${((pr.top + 18 - fr.top) / fr.height) * 100}%`;
+  frame.classList.add('zoom'); pinsW.classList.add('hidden');
+  fill(i);
+  card.classList.remove('leave', 'enter', 'mounted'); void card.offsetWidth;
+  card.setAttribute('aria-hidden', 'false');
+  requestAnimationFrame(() => { card.classList.add('mounted', 'enter'); $('#cClose').focus({ preventScroll: true }); });
+}
+function closeCard(restore = true) {
+  if (cur < 0) return; cur = -1;
+  card.classList.replace('enter', 'leave'); card.setAttribute('aria-hidden', 'true');
+  leaveT = setTimeout(() => card.classList.remove('leave', 'mounted'), 520);
+  frame.classList.remove('zoom'); pinsW.classList.remove('hidden');
+  if (restore && lastPin) lastPin.focus({ preventScroll: true });
+}
+$('#cClose').addEventListener('click', () => closeCard());
+$('#cNext').addEventListener('click', () => openCard((cur + 1) % 4));
+$('#cPrev').addEventListener('click', () => openCard((cur + 3) % 4));
+$('#cGo').addEventListener('click', () => closeCard(false));
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && cur >= 0) closeCard(); });
+document.addEventListener('click', (e) => { if (cur >= 0 && !card.contains(e.target) && !e.target.closest('.pin')) closeCard(false); });
+new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting && cur >= 0) closeCard(false); }), { threshold: 0 }).observe($('#services'));
+// touch screens: pins open into labelled pills when the photo comes into view (no hover on phones)
+const touch = matchMedia('(hover:none), (pointer:coarse)');
+new IntersectionObserver((es) => es.forEach((e) => { if (touch.matches) frame.classList.toggle('expand', e.isIntersecting); }), { threshold: .45 }).observe(frame);
+
+/* ---------- 3. Curtains: giant word rises in a 55ms stagger, holds, leaves (scroll-triggered, reversible) ---------- */
+const curtains = $$('.curtain').map((c) => {
+  const w = c.querySelector('.cword'); const word = w.getAttribute('aria-label').toUpperCase();
+  w.innerHTML = [...word].map((ch, i) => `<span class="l" aria-hidden="true" style="--i:${i}">${ch}</span>`).join('');
+  return { c, w, st: '' };
+});
+function curtainUpdate() {
+  const vh = innerHeight;
+  curtains.forEach((o) => {
+    const r = o.c.getBoundingClientRect();
+    const st = r.top > vh * .32 ? 'pre' : r.bottom < vh * .98 ? 'out' : 'in';
+    if (st === o.st) return; o.st = st;
+    o.w.classList.toggle('in', st === 'in'); o.w.classList.toggle('out', st === 'out');
+  });
+}
+
+/* ---------- route hero chars (reference Hero.vue: chars y 100% -> 0, random 10ms stagger) ---------- */
+$$('[data-split]').forEach((el) => {
+  [...el.childNodes].forEach((n) => {
+    if (n.nodeType !== 3) return;
+    const frag = document.createDocumentFragment();
+    n.textContent.split(/(\s+)/).forEach((t) => {
+      if (!t) return;
+      if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(' ')); return; }
+      const w = document.createElement('span'); w.className = 'word'; w.setAttribute('aria-hidden', 'true');
+      [...t].forEach((ch) => { const s = document.createElement('span'); s.className = 'char'; s.textContent = ch; s.style.setProperty('--cd', (Math.random() * .25).toFixed(3) + 's'); w.appendChild(s); });
+      frag.appendChild(w);
+    });
+    n.replaceWith(frag);
+  });
+  el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+});
+
+/* ---------- section-hole: photo drifts 10% -> -10% while the window crosses the screen (scrubbed) ---------- */
+const hole = $('#hole'), holeImg = $('#holeImg');
+function holeUpdate() {
+  const r = hole.getBoundingClientRect(), vh = innerHeight;
+  if (r.bottom < -50 || r.top > vh + 50) return;
+  const t = clamp((vh * .9 - r.top) / (vh * .9 + r.height));
+  holeImg.style.transform = `translate(0,${(10 - 20 * t).toFixed(2)}%)`;
+}
+
+/* ---------- reveals (play once), with a retry when Chrome drops a class-triggered transition ---------- */
+function addIn(el, tries = 0) {
+  el.classList.add('in');
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (tries < 2 && el.getAnimations && el.getAnimations({ subtree: true }).length === 0 && !el.dataset.done) {
+      el.classList.remove('in'); void el.offsetWidth;
+      requestAnimationFrame(() => requestAnimationFrame(() => addIn(el, tries + 1)));
+    } else el.dataset.done = 1;
+  }));
+}
+const rio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { rio.unobserve(e.target); addIn(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+$$('[data-rv], [data-split], [data-line]').forEach((el) => rio.observe(el));
+
+/* ---------- loop ---------- */
+function onScroll() { heroUpdate(); curtainUpdate(); holeUpdate(); }
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', () => { layout(); onScroll(); });
+layout(); onScroll();
+if (document.fonts) document.fonts.ready.then(() => { layout(); onScroll(); });
+addEventListener('load', () => { layout(); onScroll(); });
+})();
+</script>
+</body>
+</html>

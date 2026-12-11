@@ -1,0 +1,10 @@
+.in-head{padding:calc(var(--hdr) + 90px) 30px 70px}
+.in-head h1{font-size:min(190px,21vh,13vw);line-height:.84;margin:20px 0 26px}
+.in-head .line,.in-end .line{font-size:25px;line-height:31px;letter-spacing:-.009em;max-width:640px}
+.in-head a{text-decoration:none}
+.in-end{padding:130px 30px 130px}
+.in-end h2{font-size:min(140px,15vh,10vw);line-height:.84;margin-bottom:24px}
+.in-end .acts{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.in-end .pillx.call{background:var(--red);color:#fff}.in-end .pillx.book{background:var(--ink);color:var(--paper)}
+.in-foot{text-align:left}.flogo-s{width:min(420px,80%);height:auto;margin-bottom:30px}
+@media (max-width:767px){.in-head{padding:calc(var(--hdr) + 60px) 24px 50px}.in-head h1{font-size:80px}.in-head .line,.in-end .line{font-size:19px;line-height:24px}.in-end{padding:90px 24px}.in-end h2{font-size:70px}}
